@@ -1,0 +1,475 @@
+{
+  "format": "results/1",
+  "game": {
+    "id": "proto-0",
+    "module": "CCNue",
+    "version": "proto",
+    "scenario": {
+      "code": "B001",
+      "name": "Rolica (French First Position)",
+      "date": "17 August 1808"
+    },
+    "format": "standard",
+    "players": 2,
+    "options": {
+      "deck": "BASE"
+    },
+    "actions": 876
+  },
+  "time": {
+    "start": null,
+    "end": null,
+    "elapsedS": null,
+    "playedS": null,
+    "sessions": null
+  },
+  "sides": {
+    "TOP": {
+      "name": "British",
+      "players": []
+    },
+    "BOTTOM": {
+      "name": "French",
+      "players": []
+    }
+  },
+  "result": {
+    "outcome": "win",
+    "winner": "BOTTOM",
+    "reason": "banners",
+    "reasonKey": "log.winsWith",
+    "target": 5,
+    "banners": {
+      "TOP": 2,
+      "BOTTOM": 5
+    },
+    "bannerReasons": {
+      "TOP": {},
+      "BOTTOM": {}
+    },
+    "sideTurns": 188
+  },
+  "forces": {
+    "TOP": {
+      "start": {
+        "units": 14,
+        "blocks": 51,
+        "leaders": 3
+      },
+      "end": {
+        "units": 11,
+        "blocks": 39,
+        "leaders": 1
+      },
+      "lost": {
+        "units": 3,
+        "blocks": 12,
+        "leaders": 2
+      }
+    },
+    "BOTTOM": {
+      "start": {
+        "units": 9,
+        "blocks": 35,
+        "leaders": 2
+      },
+      "end": {
+        "units": 8,
+        "blocks": 25,
+        "leaders": 1
+      },
+      "lost": {
+        "units": 1,
+        "blocks": 10,
+        "leaders": 1
+      }
+    }
+  },
+  "dice": {
+    "TOP": {
+      "rolls": 20,
+      "dice": 36,
+      "hits": 9,
+      "expectedHits": 11.5,
+      "luck": -2.5,
+      "luckPer100Dice": -6.94,
+      "faces": {
+        "INFANTRY": 22,
+        "CAVALRY": 9,
+        "ARTILLERY": 14,
+        "FLAG": 15,
+        "SABRE": 13
+      },
+      "byPurpose": {
+        "ranged": {
+          "rolls": 9,
+          "dice": 18,
+          "hits": 2,
+          "expectedHits": 4.5
+        },
+        "melee": {
+          "rolls": 6,
+          "dice": 10,
+          "hits": 5,
+          "expectedHits": 4.33
+        },
+        "first-strike": {
+          "rolls": 3,
+          "dice": 3,
+          "hits": 1,
+          "expectedHits": 1.0
+        },
+        "battle-back": {
+          "rolls": 2,
+          "dice": 5,
+          "hits": 1,
+          "expectedHits": 1.67
+        }
+      },
+      "byTurn": [
+        {
+          "sideTurn": 10,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 15,
+          "dice": 2,
+          "hits": 1,
+          "expectedHits": 1.0
+        },
+        {
+          "sideTurn": 28,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 32,
+          "dice": 3,
+          "hits": 0,
+          "expectedHits": 0.5
+        },
+        {
+          "sideTurn": 47,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 73,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 85,
+          "dice": 2,
+          "hits": 0,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 109,
+          "dice": 3,
+          "hits": 1,
+          "expectedHits": 1.0
+        },
+        {
+          "sideTurn": 110,
+          "dice": 3,
+          "hits": 1,
+          "expectedHits": 1.0
+        },
+        {
+          "sideTurn": 114,
+          "dice": 3,
+          "hits": 0,
+          "expectedHits": 0.5
+        },
+        {
+          "sideTurn": 116,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.17
+        },
+        {
+          "sideTurn": 118,
+          "dice": 2,
+          "hits": 0,
+          "expectedHits": 0.67
+        },
+        {
+          "sideTurn": 124,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 133,
+          "dice": 2,
+          "hits": 2,
+          "expectedHits": 1.0
+        },
+        {
+          "sideTurn": 135,
+          "dice": 1,
+          "hits": 1,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 145,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 153,
+          "dice": 4,
+          "hits": 0,
+          "expectedHits": 1.33
+        },
+        {
+          "sideTurn": 154,
+          "dice": 2,
+          "hits": 2,
+          "expectedHits": 0.67
+        },
+        {
+          "sideTurn": 181,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.5
+        },
+        {
+          "sideTurn": 187,
+          "dice": 1,
+          "hits": 1,
+          "expectedHits": 0.5
+        }
+      ],
+      "leaderChecks": {
+        "rolled": 0,
+        "leadersHit": 0
+      },
+      "flagsRolled": 10
+    },
+    "BOTTOM": {
+      "rolls": 19,
+      "dice": 48,
+      "hits": 15,
+      "expectedHits": 18.17,
+      "luck": -3.17,
+      "luckPer100Dice": -6.6,
+      "faces": {
+        "INFANTRY": 19,
+        "CAVALRY": 19,
+        "ARTILLERY": 15,
+        "FLAG": 12,
+        "SABRE": 7
+      },
+      "byPurpose": {
+        "ranged": {
+          "rolls": 6,
+          "dice": 13,
+          "hits": 4,
+          "expectedHits": 2.67
+        },
+        "melee": {
+          "rolls": 9,
+          "dice": 26,
+          "hits": 6,
+          "expectedHits": 11.67
+        },
+        "battle-back": {
+          "rolls": 3,
+          "dice": 8,
+          "hits": 5,
+          "expectedHits": 3.5
+        },
+        "first-strike": {
+          "rolls": 1,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.33
+        }
+      },
+      "byTurn": [
+        {
+          "sideTurn": 10,
+          "dice": 2,
+          "hits": 1,
+          "expectedHits": 0.67
+        },
+        {
+          "sideTurn": 18,
+          "dice": 4,
+          "hits": 2,
+          "expectedHits": 1.33
+        },
+        {
+          "sideTurn": 27,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 45,
+          "dice": 2,
+          "hits": 1,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 47,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.5
+        },
+        {
+          "sideTurn": 73,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.5
+        },
+        {
+          "sideTurn": 97,
+          "dice": 4,
+          "hits": 0,
+          "expectedHits": 2.0
+        },
+        {
+          "sideTurn": 110,
+          "dice": 5,
+          "hits": 2,
+          "expectedHits": 1.83
+        },
+        {
+          "sideTurn": 116,
+          "dice": 5,
+          "hits": 0,
+          "expectedHits": 2.5
+        },
+        {
+          "sideTurn": 118,
+          "dice": 3,
+          "hits": 1,
+          "expectedHits": 1.5
+        },
+        {
+          "sideTurn": 135,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.5
+        },
+        {
+          "sideTurn": 138,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.17
+        },
+        {
+          "sideTurn": 146,
+          "dice": 2,
+          "hits": 1,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 153,
+          "dice": 5,
+          "hits": 1,
+          "expectedHits": 0.83
+        },
+        {
+          "sideTurn": 180,
+          "dice": 4,
+          "hits": 2,
+          "expectedHits": 2.0
+        },
+        {
+          "sideTurn": 181,
+          "dice": 1,
+          "hits": 0,
+          "expectedHits": 0.33
+        },
+        {
+          "sideTurn": 188,
+          "dice": 6,
+          "hits": 4,
+          "expectedHits": 2.5
+        }
+      ],
+      "leaderChecks": {
+        "rolled": 0,
+        "leadersHit": 0
+      },
+      "flagsRolled": 8
+    }
+  },
+  "cards": {
+    "TOP": {
+      "played": {
+        "ASSAULT_CENTER": 2,
+        "ASSAULT_LEFT": 2,
+        "ASSAULT_RIGHT": 5,
+        "ATTACK_CENTER": 9,
+        "ATTACK_LEFT": 5,
+        "ATTACK_RIGHT": 4,
+        "BAYONET_CHARGE": 2,
+        "BOMBARD": 3,
+        "CAVALRY_CHARGE": 6,
+        "COORDINATED_ADVANCE": 1,
+        "COUNTER_ATTACK": 4,
+        "ELAN": 4,
+        "FIRE_AND_HOLD": 3,
+        "FIRST_STRIKE": 3,
+        "FLANK_ATTACK": 3,
+        "FORCE_MARCH": 4,
+        "FORWARD": 1,
+        "GIVE_THEM_COLD_STEEL": 1,
+        "LA_GRANDE_MANOEUVRE": 2,
+        "LEADERSHIP": 2,
+        "PROBE_CENTER": 6,
+        "PROBE_LEFT": 10,
+        "PROBE_RIGHT": 2,
+        "RALLY": 2,
+        "SCOUT_CENTER": 2,
+        "SCOUT_LEFT": 2,
+        "SCOUT_RIGHT": 3,
+        "SHORT_SUPPLY": 1
+      }
+    },
+    "BOTTOM": {
+      "played": {
+        "ASSAULT_CENTER": 3,
+        "ASSAULT_LEFT": 4,
+        "ASSAULT_RIGHT": 3,
+        "ATTACK_CENTER": 5,
+        "ATTACK_LEFT": 7,
+        "ATTACK_RIGHT": 9,
+        "BAYONET_CHARGE": 3,
+        "BOMBARD": 2,
+        "CAVALRY_CHARGE": 3,
+        "COORDINATED_ADVANCE": 4,
+        "COUNTER_ATTACK": 4,
+        "ELAN": 1,
+        "FIRE_AND_HOLD": 2,
+        "FIRST_STRIKE": 3,
+        "FLANK_ATTACK": 1,
+        "FORCE_MARCH": 2,
+        "FORWARD": 1,
+        "GIVE_THEM_COLD_STEEL": 1,
+        "LA_GRANDE_MANOEUVRE": 1,
+        "LEADERSHIP": 3,
+        "PROBE_CENTER": 6,
+        "PROBE_LEFT": 6,
+        "PROBE_RIGHT": 8,
+        "RALLY": 2,
+        "RECON_IN_FORCE": 2,
+        "SCOUT_CENTER": 4,
+        "SCOUT_RIGHT": 2,
+        "SHORT_SUPPLY": 2
+      }
+    }
+  },
+  "extra": {}
+}

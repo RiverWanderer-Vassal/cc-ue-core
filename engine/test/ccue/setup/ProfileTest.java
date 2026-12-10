@@ -1,0 +1,49 @@
+package ccue.setup;
+
+import java.util.*;
+
+/** The Quick setup's profile and words (no display). Run: java -cp <out> ccue.setup.ProfileTest (prints ALL OK). */
+public class ProfileTest {
+  static int bad;
+  static void check(boolean ok, String what) { if (!ok) { bad++; System.out.println("FAIL: " + what); } }
+  public static void main(String[] a) {
+    Profile d = new Profile();
+    check(d.equals(Profile.DEFAULTS), "a new profile is the defaults");
+    check(d.soloMode == Profile.SoloMode.NORMAL && d.automation == Profile.Automation.STANDARD && d.show == Profile.Show.STANDARD && d.help == Profile.BoardHelp.FULL && d.sound == Profile.Sound.ON, "defaults are today's settings");
+    check(Profile.Automation.values()[0] == Profile.Automation.HANDS_ON, "no Manual level (Mark, 22 Nov 2026)");
+    Profile p = d.copy();
+    p.soloMode = Profile.SoloMode.CDG; p.automation = Profile.Automation.FULL; p.sound = Profile.Sound.KEY_MOMENTS; p.displayName = "Mark B; =100% sure"; p.discord = "river"; p.results = true;
+    Profile q = Profile.decode(p.encode());
+    check(q.equals(p), "encode and decode round trip: " + p.encode());
+    check(q.displayName.equals("Mark B; =100% sure"), "escaped name kept: " + q.displayName);
+    check(p.changedFrom(d).equals(Arrays.asList("automation", "sound", "soloMode", "displayName", "discord", "results")), "changed fields: " + p.changedFrom(d));
+    check(d.changedFrom(d.copy()).isEmpty(), "nothing changed");
+    Profile old = Profile.decode("automation=MANUAL;show=BRISK;future=1;units=HEXES");
+    check(old.automation == Profile.Automation.STANDARD && old.show == Profile.Show.BRISK && old.units == Profile.Units.BLOCKS, "unknown values and fields ignored");
+    check(Profile.decode(null).equals(d) && Profile.decode("skipped").equals(d), "empty or skipped: defaults");
+    // every word the pages use has English
+    List<String> keys = new ArrayList<>(Arrays.asList("setup.title", "setup.welcome.text", "setup.step", "setup.aboutButton", "setup.summary.head"));
+    for (Enum<?>[] vs : new Enum<?>[][] { Profile.Experience.values(), Profile.Style.values(), Profile.Automation.values(), Profile.BoardHelp.values(), Profile.Show.values(), Profile.Units.values(), Profile.Opponent.values(), Profile.Screen.values() })
+      for (Enum<?> v : vs) { String f = field(v); keys.add("setup." + f + "." + v.name()); keys.add("setup." + f + "." + v.name() + ".text"); keys.add("setup." + f + ".head"); }
+    for (Profile.Earlier e : Profile.Earlier.values()) if (e != Profile.Earlier.ANY) { keys.add("setup.experience." + e.name()); keys.add("setup.experience." + e.name() + ".text"); }
+    for (Profile.Sound s : Profile.Sound.values()) keys.add("setup.sound." + s.name());
+    for (Profile.SoloMode s : Profile.SoloMode.values()) keys.add("setup.solo." + s.name());
+    for (String f : Profile.FIELDS) keys.add("setup.field." + f);
+    for (String k : keys) check(SetupStrings.EN.containsKey(k), "English for " + k);
+    check(SetupStrings.t((k, x) -> k, "setup.step", 2, 8).equals("Question 2 of 8"), "fallback with arguments");
+    check(SetupStrings.t((k, x) -> k, "setup.experience.VASSAL").equals("I've played it on Vassal"), "apostrophe: " + SetupStrings.t((k, x) -> k, "setup.experience.VASSAL"));
+    check(SetupStrings.t((k, x) -> k, "setup.experience.ASSISTED", "the v5 module").equals("I've played on Vassal and prefer the v5 module"), "earlier module named");
+    Profile v5 = new Profile(); v5.experience = Profile.Experience.VASSAL; v5.earlier = Profile.Earlier.ASSISTED;
+    check(Profile.decode(v5.encode()).equals(v5) && Profile.decode("experience=VASSAL").earlier == Profile.Earlier.ANY, "earlier stored; older answers read as any");
+    Profile desk = new Profile(); desk.screen = Profile.Screen.DESKTOP;
+    check(Profile.decode(desk.encode()).screen == Profile.Screen.DESKTOP && Profile.decode("units=BLOCKS").screen == Profile.Screen.LAPTOP, "screen stored; older answers read as laptop");
+    check(SetupStrings.EN.containsKey("setup.screen.note"), "screen note");
+    check(SetupStrings.t((k, x) -> "Fragen", "setup.title").equals("Fragen"), "the game's words first");
+    System.out.println(bad == 0 ? "ALL OK" : bad + " FAILED");
+    if (bad > 0) System.exit(1);
+  }
+  static String field(Enum<?> v) {
+    if (v instanceof Profile.BoardHelp) return "help";
+    String n = v.getClass().getSimpleName(); return Character.toLowerCase(n.charAt(0)) + n.substring(1);
+  }
+}

@@ -1,0 +1,5 @@
+build/
+art/
+*.vmod
+*.class
+.DS_Store

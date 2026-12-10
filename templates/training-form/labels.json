@@ -1,0 +1,32 @@
+[
+ {
+  "name": "training",
+  "color": "0052cc",
+  "description": "A player's comments on the computer opponent"
+ },
+ {
+  "name": "to-review",
+  "color": "fbca04",
+  "description": "New training report"
+ },
+ {
+  "name": "case-added",
+  "color": "0e8a16",
+  "description": "The position is now a test the computer must pass"
+ },
+ {
+  "name": "bot-fixed",
+  "color": "1d76db",
+  "description": "The computer now plays it better"
+ },
+ {
+  "name": "disagree",
+  "color": "d93f0b",
+  "description": "We think the computer's move stands: to discuss"
+ },
+ {
+  "name": "data-only",
+  "color": "c5def5",
+  "description": "Nothing to fix; kept as training data"
+ }
+]
