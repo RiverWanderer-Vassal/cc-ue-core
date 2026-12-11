@@ -47,10 +47,17 @@ public class BotStepBarTest {
     check(bar.paceButton(1).isSelected() && !bar.paceButton(0).isSelected(), "Normal ticked");
     bar.paceButton(2).doClick(0);
     check(pace[0] == 2 && bar.paceButton(2).isSelected() && SeatPlayers.paceMs == SeatPlayers.PACE_MS[2], "Fast chosen");
+    int upH = bar.getPreferredSize().height;
     toPlay[0] = false; bar.refresh();
-    check(!bar.isVisible(), "hidden when the computer has nothing to do");
+    check(!bar.shown() && bar.isVisible(), "hidden when the computer has nothing to do, its room kept");
+    check(bar.getPreferredSize().height == upH, "same height hidden: " + upH + " -> " + bar.getPreferredSize().height);
+    bar.setKeepRoom(false);
+    check(!bar.isVisible(), "setKeepRoom(false): hidden altogether");
+    bar.setKeepRoom(true);
+    check(bar.isVisible() && !bar.shown(), "setKeepRoom(true): room again");
     toPlay[0] = true; thinking[0] = true; bar.refresh();
-    check(bar.isVisible() && bar.words().contains("thinking"), "thinking: " + bar.words());
+    check(bar.isVisible() && bar.shown() && bar.words().contains("thinking"), "thinking: " + bar.words());
+    check(bar.getPreferredSize().height == upH, "same height shown again");
     // words wrap: a narrow bar grows taller, never cut
     JPanel host = new JPanel(new BorderLayout()); host.add(bar);
     bar.setSize(new Dimension(380, 200)); bar.doLayout();
