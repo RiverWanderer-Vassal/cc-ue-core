@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.94.0 (13 Dec 2026): test reports leave out the v4 copy of the log
+Mark, 13 Dec 2026: "there is not a need to attach the v4 log". CCN's Laon test report carried the game's `_v4.vlog` (the same game in the classic module's format, 133 KB of its 158 KB), which also met a relay bug (fairplay-service 0.6.17, PR #50).
+- **`ccue.vassal.TestReport`**: new `v4Copy(name)` (a name ending `_v4.vlog`) and `reportFile(name)` (`zipType` and not `v4Copy`). `zip(...)` takes only `reportFile`s, from the folder and from the extra entries the game hands it, so a game's own list of files can't add one either. The report offered after Vassal closed mid-game (`TestReportPrompt`) now picks files by `reportFile` too (before, it took every file of the game but the kept report).
+- **Games:** bump; nothing else to change. Test: `ccue.vassal.TestReportTest`.
+
 ## v0.93.0 (13 Dec 2026): reports only from the module, with only the module's own files
 Mark, 13 Dec 2026: "don't allow anonymous, arbitrary attachments" With fairplay-service 0.6.11 (the relay checks every file) and vassal-module-issues #117 (no browser forms).
 - **`ccue.vassal.IssueReporter`**: Send report is the only button (with Copy details and Cancel). Gone: "Prepare files and open GitHub", "Open on GitHub instead", the GitHub form addresses (`prepare`, `problemUrl`, `requestUrl`), and **Other files / Add… / Remove** (the player's own files). The report carries only the module's files: this game's log, a saved game made now and the debug details (one zip), and a picture of the window. A failed send keeps the folder and offers **Try again** (`ui.report.sendKept`, `ui.report.retry`). English for every word it uses is in `IssueReporter.EN` (a game without `ui.report.*` relay keys, such as CCN, gets English until translated). New `IssueReporter.openRequest(host, "[Scenario] ")`: the window with Request chosen and a title begun, for a game's own request items (CCN's Help › Submit). `Host.form()` now has a default; `Host.relayModule()` must be given (without it the window says the module can't send reports). An error's own report says `ui.bug.autoReported` (no "add to it there": outsiders can't comment on the tracker now).
