@@ -34,6 +34,13 @@ public class FairPlaySignInCheck {
     check(ban.banned() && !ban.signIn() && !ban.capacity(), "403 banned: banned");
     check(!new DiceService.Refused(403, "wrong token for this seat").banned(), "another 403 is not a ban");
 
+    ccue.ui.Strings none = (k, x) -> k, mine = (k, x) -> k.equals("ui.signin.menu") ? "Mit Discord anmelden…" : k;
+    check(FairPlaySignIn.t(none, "ui.signin.menu").equals("Sign in with Discord…"), "a module without the words gets English");
+    check(FairPlaySignIn.t(mine, "ui.signin.menu").equals("Mit Discord anmelden…"), "a module's own word wins");
+    check(FairPlaySignIn.t(none, "ui.signin.signedInAs", "Mark").equals("Signed in with Discord as Mark."), "arguments filled in");
+    check(FairPlaySignIn.t(none, "ui.fairplay.banned").contains("module's maintainer"), "apostrophes kept");
+    check(FairPlaySignIn.why(none, si).equals("sign in with Discord to use Fair Play dice") && FairPlaySignIn.why(none, ban).contains("banned"), "why: our words for sign-in and bans");
+
     String url = System.getProperty("ccue.diceUrl");
     if (url == null) { System.out.println("(online part SKIPPED: no -Dccue.diceUrl)"); finish(); return; }
     url = url.replaceAll("/+$", "");
