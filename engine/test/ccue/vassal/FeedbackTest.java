@@ -37,8 +37,6 @@ public final class FeedbackTest {
     check(!f.get("feedback").contains(home) && f.get("feedback").contains("~/x"), "home folder hidden");
     Map<String, String> r = Feedback.asRequest(f);
     check(r.get("request").startsWith("**Scenarios and maps feedback: The map or terrain is wrong**") && r.get("request").contains("Where: Quatre Bras (101)") && r.containsKey("environment"), "as a request: " + r);
-    String url = Feedback.githubUrl(Feedback.TUTORIAL, "other", "x", r.get("request"));
-    check(url.contains("template=request.yml") && url.contains("&module=") && !url.contains("@"), "GitHub form without email");
 
     // the relay: kind feedback with the email; a 400 on the kind falls back to request
     List<String> bodies = new ArrayList<>();

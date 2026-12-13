@@ -1,5 +1,7 @@
 # Issue reporting (rules for every UE module)
 
+> **Only the module reports, only with its own files** (Mark, 13 Dec 2026: "I don't want to entertain the possibility of malicious attachments"; core v0.93.0, fairplay-service 0.6.11, vassal-module-issues #117). Every report, request, feedback and test report goes through the relay from the module. There is no GitHub form in the browser, no "Open on GitHub instead", and no **Add…** for the player's own files: a report carries only this game's log, a saved game made now, the debug details (zipped together) and a picture of the window. The relay checks every file (`src/filecheck.js`: real PNG/JPEG; zips of `.vlog`/`.vsav` Vassal game files and `.txt`/`.times`/`.seats`/`.undo`/`.why`/`.md` text only) and refuses anything else. The tracker has no issue forms or blank issues, and an interaction limit (collaborators only, six months, renewed) stops outsiders opening issues or commenting. If the relay can't be reached, the report stays in its folder and **Try again** sends it. The web page `/report` takes text only, for a module that won't open. Older text below about GitHub forms is history.
+
 Source: project doc `claude/ue-core-services-handover.md`. **Code: `ccue.vassal.IssueReporter` in core from v0.12.0** (Mark, 19 Nov 2026: "move it to core then"), taken from CCSB's and CCM's copy with the privacy note added. Every game uses core's class with its own `Host`, and drops its copy on the bump. Reference `BugReports` (the error handler and the `Host`): `ccmedieval-ue` `vassal/src/ccmue/vassal/BugReports.java`, or CCN's from 0.1.186.
 
 ## Where reports go
@@ -10,7 +12,7 @@ Source: project doc `claude/ue-core-services-handover.md`. **Code: `ccue.vassal.
 - Until the tracker answers 200 (missing or private), errors stay with VASSAL's own dialog; once it is public, reports switch over with no rebuild.
 
 ## Without a GitHub account (Mark, 9 Nov 2026)
-Anyone must be able to report, with or without a GitHub account. Reports go through a relay on the fairplay service, which opens the issue in `vassal-module-issues` for them. The GitHub form stays as a second route for players who have an account.
+Anyone must be able to report, with or without a GitHub account. Reports go through a relay on the fairplay service, which opens the issue in `vassal-module-issues` for them. From v0.93.0 it is the only route (above).
 
 - **Relay:** `POST /reports` on the fairplay service (multipart): the same fields as the forms (`module`, `kind` problem or request, a title, `what-happened`, `steps`, `scenario`, `environment`, `debug`, `error`), the game-files zip and the screenshots, and an optional contact email.
   - The service opens the issue through the GitHub API with a fine-grained token that can only write issues in `vassal-module-issues` (a Worker secret, never in a module or repo). The body follows the form's layout, so triage and the `needs-files` workflow work unchanged; labels as the form gives them, plus `via-relay`.

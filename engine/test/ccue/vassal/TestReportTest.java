@@ -25,10 +25,13 @@ public final class TestReportTest {
     Files.write(new File(dir, "G1.vlog").toPath(), new byte[] { 1, 2, 3 });
     Files.write(new File(dir, "G2.vlog").toPath(), new byte[] { 4 });
     Files.write(new File(dir, "G1 test report.zip").toPath(), new byte[] { 5 });
+    Files.write(new File(dir, "G1 Report.html").toPath(), "<script>".getBytes(StandardCharsets.UTF_8));   // only module game/text files go
+    Files.write(new File(dir, "G1 end.jpg").toPath(), new byte[] { 6 });
+    Files.write(new File(dir, "G1.seats").toPath(), "1\tTOP\t*".getBytes(StandardCharsets.UTF_8));
     byte[] zip = TestReport.zip(dir, "G1", Collections.singletonMap("debug details.txt", "d".getBytes(StandardCharsets.UTF_8)));
     Map<String, String> in = new TreeMap<>();
     try (ZipInputStream z = new ZipInputStream(new java.io.ByteArrayInputStream(zip))) { ZipEntry e; while ((e = z.getNextEntry()) != null) in.put(e.getName(), new String(z.readAllBytes(), StandardCharsets.UTF_8)); }
-    check(in.keySet().equals(new TreeSet<>(Arrays.asList("G1 chat.txt", "G1.vlog", "debug details.txt"))), "zip holds " + in.keySet());
+    check(in.keySet().equals(new TreeSet<>(Arrays.asList("G1 chat.txt", "G1.seats", "G1.vlog", "debug details.txt"))), "zip holds " + in.keySet());
     check(in.get("G1 chat.txt").equals("logged to ~/Documents/x.vlog"), "chat scrubbed: " + in.get("G1 chat.txt"));
     // the record of games sent
     File rec = new File(dir, ".test-reports.txt");
@@ -37,7 +40,9 @@ public final class TestReportTest {
     check(TestReport.sent(rec, k1) && !TestReport.sent(rec, k2), "recorded as sent");
     // kept when it can't be sent
     String kept = TestReport.keep(new File(dir, "G1 test report.zip"), "T", Collections.singletonMap("what-happened", "at " + home), zip, null);
-    check(kept != null && new File(kept).length() > zip.length, "kept " + kept);
+    boolean holds = false;
+    if (kept != null) try (java.util.zip.ZipFile zf = new java.util.zip.ZipFile(kept)) { holds = zf.getEntry("game files.zip") != null && zf.getEntry("report.txt") != null; }
+    check(holds, "kept " + kept);
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     System.exit(fails == 0 ? 0 : 1);
   }
