@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.95.0 (14 Dec 2026): Fair Play with Discord sign-in, and bans
+Mark, 13 Dec 2026 (hand-off "Fair Play updates to adopt" from the Vassal Modules project; fairplay-service 0.6.15+, live 0.6.16). `docs/fair-play.md`, rule 14.
+- **`ccue.vassal.DiceService.newGame`** sends the player's secret when they are signed in with Discord (`DiceService.player`, default: the `AccountIdentity` account identity's service secret; null, so nothing sent, when not signed in). The service then knows who started the game, so a ban reaches it.
+- **`DiceService.Refused`**: `signIn()` (401: the module is in the service's `REQUIRE_SIGNIN`), `banned()` (403 "banned"), `daily()` (429 naming today: an address's daily share); `capacity()` now includes `daily()`, and `roll` no longer waits out a daily share. The constructor is public (tests).
+- **`ccue.vassal.FairPlaySignIn`** (new; Mark, 13 Dec 2026: "add discord sign in to all"): `window(near, strings, signedIn)` is Tools › Sign in with Discord… for a game without a Discord window of its own (status, Sign in with Discord, Unlink, Refresh; closing it checks the sign-in); `refused(e, near, strings, signedIn)` handles a refused new game or roll (sign-in offered once a session, a ban said in the chat once a session; returns true when handled); `why(strings, e)` for a "not used ({0})" line; `checkAtStart()`; `t(strings, key, args)` with English in `EN` where the module has no word (`ui.signin.*`, `ui.fairplay.*`).
+- **Games:** bump. Where a game starts service games (`DiceService.newGame`: new games, turn-based rooms, registering a solo game), handle `signIn()` by starting without the service (rolls here, marked not secured) and offering the Discord sign-in window once a session, and `banned()` with a plain chat line once a session and the same fallback; a refused roll that is `banned()` says so instead of "could not be reached". CCA, CCM and CCSB (no Discord window of their own): add Tools › Sign in with Discord… (`FairPlaySignIn.window`), call `FairPlaySignIn.checkAtStart()` once the dice URL preference is applied, and route refused new games and rolls through `FairPlaySignIn.refused`. CCN keeps its own window (`ServerPlay.discordNotes`) and `FairPlayRefusals`. All four modules can then go on the service's `REQUIRE_SIGNIN`. Test: `ccue.vassal.FairPlaySignInCheck`.
+
 ## v0.94.0 (13 Dec 2026): test reports leave out the v4 copy of the log
 Mark, 13 Dec 2026: "there is not a need to attach the v4 log". CCN's Laon test report carried the game's `_v4.vlog` (the same game in the classic module's format, 133 KB of its 158 KB), which also met a relay bug (fairplay-service 0.6.17, PR #50).
 - **`ccue.vassal.TestReport`**: new `v4Copy(name)` (a name ending `_v4.vlog`) and `reportFile(name)` (`zipType` and not `v4Copy`). `zip(...)` takes only `reportFile`s, from the folder and from the extra entries the game hands it, so a game's own list of files can't add one either. The report offered after Vassal closed mid-game (`TestReportPrompt`) now picks files by `reportFile` too (before, it took every file of the game but the kept report).
@@ -712,7 +719,6 @@ Taken from the candidates CCN sent on 13 Nov (`docs/seeding.md`, #71–#83), the
 - **"for VASSAL" in the module's own title line** (Mark, 13 Nov 2026): "Ultimate Edition for VASSAL · vX.Y.Z" where the module shows its name with its version, and "Ultimate Edition for VASSAL" heading the About credits, as CCN UE does; the module name (Game Library, server) is unchanged. **Games, at their next release:** change the title line and the credits heading (`docs/standards.md`, Title line). CCN already does.
 - **Unavailable menu items are greyed out, not hidden** (`docs/standards.md`): Help › Rules greys the other formats' rules in a game. **Games:** at their next change to a menu.
 
-
 ## v0.7.0 (12 Nov 2026): the computer seat
 - **`ccue.seat`** (engine): a computer player can take a seat in any UE game, from the bot thread's proposal (#69), with CCN UE's loop and seat registry (ccnapoleonics-ue #270/#274) made game-neutral.
   - `SeatPlayer<G, A>`: a player offering levels (STANDARD, …), with a `Seat` per side. `SeatPlayer.of(id, version, builtFor, bots, label)` wraps the game's own `ccue.ai.Bot`s, and `Seat.of(bot)` wraps one. A seat's Random comes from the game record (`Coaching.botRandom` keyed on the start action), so saves and logs replay its choices.
@@ -868,7 +874,6 @@ These are the common UE elements found in Mark's CCN playtest of 5 Nov 2026. Wha
 8. **Hands:** Auto, Column or Rows; select a card by its position in the hand.
 9. **The small UI rules:** toggles, no duplicate buttons, decline by moving on, Default Action prompt, pieces keep their size, ready and finished markers, About version.
 10. **Rules matrix testing** against the module's own reference tables.
-
 
 ### Seed (PR #1)
 - New: `SeatControl`, `TableNotes`, `GuideWindow` (thin seat interface, S10).
