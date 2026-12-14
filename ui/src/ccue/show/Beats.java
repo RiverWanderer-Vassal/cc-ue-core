@@ -34,12 +34,10 @@ public final class Beats {
 
   /** Beat {@code id} starts now, caused by {@code cause} (null: none). */
   public synchronized void start(String id, String cause) { start(id, cause, now.getAsLong()); }
-  /** Beat {@code id} starts at {@code at} (ms, the same clock), caused by {@code cause}: for a beat scheduled ahead. */
-  public synchronized void start(String id, String cause, long at) { if (on) beats.put(id, new Beat(id, cause, at)); }
-  /** Beat {@code id} ends now. */
-  public synchronized void end(String id) { end(id, now.getAsLong()); }
-  /** Beat {@code id} ends at {@code at}. */
-  public synchronized void end(String id, long at) { Beat b = on ? beats.get(id) : null; if (b != null) b.end = at; }
+  private synchronized void start(String id, String cause, long at) { if (on) beats.put(id, new Beat(id, cause, at)); }
+  /** Beat {@code id} ends now. Only what is seen as it happens is recorded (from the paint or the animation's own
+   *  end), never a time planned ahead, so the check tests the screen, not the plan. */
+  public synchronized void end(String id) { Beat b = on ? beats.get(id) : null; if (b != null) b.end = now.getAsLong(); }
   /** A beat that starts and ends at once (a count changed, a prompt's buttons offered). */
   public synchronized void instant(String id, String cause) { start(id, cause); end(id); }
 

@@ -30,7 +30,8 @@ public final class StepQueue<S> {
   private final Consumer<S> apply;
   private final int backlog, gapMs;
   private final LongSupplier now;
-  private long last = Long.MIN_VALUE / 2;
+  private long last = Long.MIN_VALUE / 2, headSince = Long.MIN_VALUE;
+  private long maxWaitMs = 9000;
   private javax.swing.Timer timer;
   private boolean useTimer = true;
   private BooleanSupplier enabled = () -> true;
@@ -44,6 +45,9 @@ public final class StepQueue<S> {
   }
   /** Whether steps wait their turn at all (off: each applied as it comes, e.g. with animation off). Default on. */
   public StepQueue<S> enabledWhen(BooleanSupplier on) { enabled = on == null ? () -> true : on; return this; }
+  /** The longest a step waits for the board (a safety net if the board never says it is done; default 9 s, as the old
+   *  holds): then it is applied anyway. */
+  public StepQueue<S> maxWait(long ms) { maxWaitMs = ms; return this; }
   /** No Swing timer: the owner calls {@link #tick()} (tests, films). */
   public StepQueue<S> manual() { useTimer = false; return this; }
   /** Run after each step is applied (from the queue or at once): a recorder, a refresh. */
@@ -52,14 +56,17 @@ public final class StepQueue<S> {
   /** A step comes in: applied now if nothing waits and the board has shown the last, else queued. */
   public void offer(S step) {
     if (!enabled.getAsBoolean()) { flush(); applyNow(step); return; }
-    if (!waiting.isEmpty() || busy()) { waiting.add(step); start(); return; }
+    if (!waiting.isEmpty() || busy()) { if (waiting.isEmpty()) headSince = now.getAsLong(); waiting.add(step); start(); return; }
     applyNow(step);
   }
   /** Steps are waiting (a board counts itself busy meanwhile, so whatever waits on it waits for them too). */
   public boolean waiting() { return !waiting.isEmpty(); }
   public int size() { return waiting.size(); }
-  /** Every waiting step applied now, in order. */
-  public void flush() { stop(); while (!waiting.isEmpty()) applyNow(waiting.poll()); }
+  /** Every waiting step applied now, in order. A step that throws leaves the rest waiting, the timer still running. */
+  public void flush() {
+    try { while (!waiting.isEmpty()) applyNow(waiting.poll()); }
+    finally { if (waiting.isEmpty()) stop(); else { headSince = now.getAsLong(); start(); } }
+  }
   /** The waiting steps dropped (the game replaced by a load that holds them, or another game). */
   public void clear() { stop(); waiting.clear(); }
 
@@ -67,10 +74,13 @@ public final class StepQueue<S> {
   public void tick() {
     if (waiting.isEmpty()) { stop(); return; }
     if (waiting.size() > backlog) { flush(); return; }
-    if (busy()) return;
-    applyNow(waiting.poll());
-    if (waiting.isEmpty()) stop();
+    if (busy() && now.getAsLong() - headSince < maxWaitMs) return;
+    S s = waiting.poll(); headSince = now.getAsLong();
+    try { applyNow(s); }
+    finally { if (waiting.isEmpty()) stop(); }
   }
+  /** How long the next step has waited (ms), 0 when none waits. */
+  public long headWaited() { return waiting.isEmpty() ? 0 : now.getAsLong() - headSince; }
 
   private boolean busy() { return gate.showing() || now.getAsLong() - last < gapMs; }
   private void applyNow(S s) { last = now.getAsLong(); apply.accept(s); onApplied.run(); }

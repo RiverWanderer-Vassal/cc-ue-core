@@ -58,14 +58,23 @@ public final class Shown {
     }
     if (waits.isEmpty()) stop();
   }
-  /** A load, an undo or a jump: what has been reached runs now, what lay beyond the game as it now stands is dropped. */
-  public void jump() {
+  /**
+   * A load, an undo or a jump: what has been reached runs now; what lay beyond the game as it now stands (an undo took
+   * the step back) can no longer be shown and is dropped. Returns how many were dropped, so a caller that must know
+   * (a prompt waiting on a step taken back) can rebuild what it showed.
+   */
+  public int jump() {
     int n = applied.getAsInt();
     List<Wait> run = new ArrayList<>();
     for (Wait w : waits) if (w.step <= n) run.add(w);
+    int dropped = waits.size() - run.size();
     waits.clear(); stop();
     for (Wait w : run) w.r.run();
+    return dropped;
   }
+  /** The board's busy flag as this signal sees it, for a host that still asks one (core's ComputerSeat.Host.busy,
+   *  HandOver.Host.busy): busy until everything applied has been shown. One signal, not a second timer of its own. */
+  public java.util.function.BooleanSupplier busy() { return () -> !shown(applied.getAsInt()); }
 
   private void start() {
     if (!useTimer) return;
