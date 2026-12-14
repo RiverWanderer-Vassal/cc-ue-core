@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## Standards, 14 Dec 2026 (docs only, no release)
+- **Sub-options marked under their parent; no contradictory ticks** (standards.md, play and screen standards; Mark, 14 Dec 2026: "make it core"): in display menus and Preferences, a sub-option sits directly under its parent with the └ mark and is greyed while the parent is off; two ticks that can contradict each other become one choice of several under a greyed heading; options are named for what they switch, with short labels. No option is removed and no preference key changes. CCN did it in 0.1.383 (ccnapoleonics-ue #28). **Games:** CCA, CCM, CCSB: go through every display menu and Preferences tab at your next build, map each sub-option to its parent (CCN: `ViewOptions.PARENT`), mark and grey it, and merge contradictory pairs (sound on + key moments, hover full + minimal, dice counts + board-game pace, dice shown + where they go).
+
 ## v0.95.0 (14 Dec 2026): Fair Play with Discord sign-in, and bans
 Mark, 13 Dec 2026 (hand-off "Fair Play updates to adopt" from the Vassal Modules project; fairplay-service 0.6.15+, live 0.6.16). `docs/fair-play.md`, rule 14.
 - **`ccue.vassal.DiceService.newGame`** sends the player's secret when they are signed in with Discord (`DiceService.player`, default: the `AccountIdentity` account identity's service secret; null, so nothing sent, when not signed in). The service then knows who started the game, so a ban reaches it.
