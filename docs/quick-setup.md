@@ -50,11 +50,11 @@ Manual and the automation levels are core: every UE module offers them with core
 | Assisted | Double-click always skips to the next phase; Tactician from the hand; ask before waste off |
 | Full auto | As Assisted, plus end a phase with nothing left to do (new, game-side). Auto retreat with one path and auto-answered card windows already run. |
 | Help: Full ★ / Light / Clean | Order rings, dice counts, move signs, arrows, card hints, hover Full / Summary / None, card zoom |
-| Show: Cinematic / Standard ★ / Brisk / None | Battle close-up (and CCA's parts), dice to table or tray, combat animation, combat window, move animation, ringed dice |
+| Show: Cinematic / Standard ★ / Brisk / None | Dice to table or tray, combat animation, combat window, move animation, ringed dice. **Never the battle close-up (combat zoom), its "in figures" part or the Figures view** (Mark, 16 Dec 2026: "these settings should only be enabled manually in a kind of expert mode"; standards.md, "Zoom and figures are switched on by hand"): no level sets them, and the level is read back without them |
 | Sound | The module's `SOUND`; Key moments is new, game-side |
-| Units | CCN `ccnue.PIECES`; CCA `FIGURES`; CCSB `FIGURES` (no Labels) |
+| Units | CCN `ccnue.PIECES`; CCA `FIGURES`; CCSB `FIGURES` (no Labels). Blocks ★; Figures only when the player picks it here (no other answer, earlier module or style sets it) |
 | Where you play | Laptop: today's defaults; Desktop: the game's choice (CCN: chat on the right). Then `ScreenLayouts` per set of screens |
 | Solo play | CCN `DEFAULT_SOLO_MODE` (Standard, Power of Three; no CDG yet); CCA the start panel's solo cards (open, CDG, Power of Three) |
 | Usual opponent | CCN `DEFAULT_SIDE`, `DEFAULT_OPPONENT`, `DEFAULT_WHERE`; CCA `ccaue.START_CHOICE`; CCSB `ccsbue.START_CHOICE` (same form) |
 
-**CCSB (0.0.13, `CcsbQuickSetup`):** as CCA for Automation (double-click NONE / UNDOABLE / ALWAYS; Full auto plays as Assisted until a phase can end by itself), Help (`ORDER_HINTS`, `DICE_PREVIEW`, `ARROWS`, `TOOLTIPS`, `CARD_ZOOM`), Show (`BATTLE_CLOSEUP`, `DICE_ON_BOARD`, `RING_DICE`, `ANIMATION`, `COMBAT_WINDOW`, `MOVE_ANIM`), Sound (`SOUND`; no Key moments yet), Units (`FIGURES`), board game's pace (Hands on, `DICE_PREVIEW` off, chat on the right). No solo card systems; no earlier module named.
+**CCSB (0.0.13, `CcsbQuickSetup`):** as CCA for Automation (double-click NONE / UNDOABLE / ALWAYS; Full auto plays as Assisted until a phase can end by itself), Help (`ORDER_HINTS`, `DICE_PREVIEW`, `ARROWS`, `TOOLTIPS`, `CARD_ZOOM`), Show (`DICE_ON_BOARD`, `RING_DICE`, `ANIMATION`, `COMBAT_WINDOW`, `MOVE_ANIM`; never `BATTLE_CLOSEUP`, from 16 Dec 2026), Sound (`SOUND`; no Key moments yet), Units (`FIGURES`), board game's pace (Hands on, `DICE_PREVIEW` off, chat on the right). No solo card systems; no earlier module named.
