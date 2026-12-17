@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.97.0 (17 Dec 2026): light graphics on slow computers
+Mark, 17 Dec 2026: on computers without the horsepower, turn the intensive graphics off and grey out the option to switch them on; judged by measuring the drawing speed. New standard row **Light graphics on slow computers** (standards.md).
+- **`ccue.ui.GraphicsPower`**: `light()` (are the heavy options off now?), `judgedSlow()`, `Mode` AUTO / FULL / LIGHT (`setMode`), `measure(w, h, painter, done)` (a background, low-priority thread: one warm-up drawing, five timed, the second quickest against `SLOW_MEASURE_MS` 50 ms), `typicalFrame(w, h)` (a battlefield-like drawing for games that cannot draw their own off the screen), `frame(nanos)` (real paints; after 90, the median against `SLOW_FRAME_MS` 60 ms, once per session), `restore(saved)` + `setSaver(...)` (a slow verdict from real frames is remembered), `reason()` (hover for a greyed item), `summary()` (error log, test report), listeners.
+- **Games:** bump. Name the heavy options; make the option check answer off for them while `light()`, and grey them (with `reason()` as the hover) in the Display menu and Preferences, keeping the saved choice; add Preferences › Graphics (Automatic / Full / Light; a hidden key for the saved verdict); call `measure` a few seconds after start-up with the screen size in device pixels, and `frame` from the battlefield's paint while something moves (never in a film); write `summary()` to the error log. Test: `ccue.ui.GraphicsPowerTest`.
+
 ## v0.96.1 (16 Dec 2026): zoom and figures are switched on by hand
 Mark, 16 Dec 2026: "Please confirm that no \"preferred mode\"'s default setting enables combat animations with zoom or switching view to figures"; "these settings should only be enabled manually in a kind of expert mode". New standard row **Zoom and figures are switched on by hand** (standards.md); `docs/quick-setup.md` Show row.
 - **`ccue.setup.SetupStrings`**: the Show levels no longer promise battle close-ups (Cinematic: "Dice thrown onto the table with the deciding dice ringed, combat animation, moves animated hex by hex."; Brisk: "Dice in the tray, moves go straight there.").
