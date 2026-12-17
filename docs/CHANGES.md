@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## Standards, 17 Dec 2026 (docs only, no release)
+- **The line of sight on top** (standards.md, play and screen standards; Mark, 17 Dec 2026: "LoS label and indication line / arrows should always be uppermost", "(core ruling)"): the LoS thread (line, shades, crosses, end marks, label) is the last thing drawn on the battlefield, above pieces, dice, cards, animations and retreat labels; tilted, it is painted on the board after the upright pieces. `ccue.ui.LosThread` is unchanged: only where the game calls it. CCN did it in 0.1.394 (ccnapoleonics-ue #41, `harness/LosOnTopShot`). **Games:** CCA (tilted view drew it before the pieces), CCM (dice counts, animations and the combat window drew over it) and CCSB (landing marks drew over it): call `paintLosThreads` last, in each view; done by PR in each repo, riding with the next build.
+
 ## v0.96.1 (16 Dec 2026): zoom and figures are switched on by hand
 Mark, 16 Dec 2026: "Please confirm that no \"preferred mode\"'s default setting enables combat animations with zoom or switching view to figures"; "these settings should only be enabled manually in a kind of expert mode". New standard row **Zoom and figures are switched on by hand** (standards.md); `docs/quick-setup.md` Show row.
 - **`ccue.setup.SetupStrings`**: the Show levels no longer promise battle close-ups (Cinematic: "Dice thrown onto the table with the deciding dice ringed, combat animation, moves animated hex by hex."; Brisk: "Dice in the tray, moves go straight there.").
