@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.99.1 (18 Dec 2026): "Settings", not "Preferences", on Macs from macOS 13
+Mark, 18 Dec 2026: Vassal's Preferences are called "Settings" in the Mac application menu from macOS 13 (Ventura), so tooltips and prompts must say so. Same change as vassal-base v0.17.0 (`vbase.ui.Settings`).
+- **`ccue.setup.Settings`**: `name()` is "Settings" on macOS 13+ and "Preferences" elsewhere; `where()` is "Settings (Cmd+,)" / "Preferences (Cmd+,)" on a Mac and "File › Preferences" otherwise. The dialog itself is still titled "Preferences".
+- Switched in core: `SetupStrings` (Quick setup welcome, ids note, summary), `GraphicsPower.reason()`.
+- **Games:** bump, then replace every player-facing "Preferences" (tooltips, prompts, guides, changelog lines from now on) with `Settings.name()` / `Settings.where()`. Menu and tab names inside the dialog stay as they are.
+
 ## v0.99.0 (19 Dec 2026): the module's icon on Windows and Linux
 Mark, 18 Dec 2026: "Make the vassal icons (Mac Doc) and Vassal+ tools cross-platform" (he said "Go." to the proposal https://claude.ai/artifact/UnrkRpVfEiqMWC7MnNpYP1). Same change as vassal-base v0.16.0 (`vbase.vassalfix`).
 - **`ccue.vassal.DockIcon`**: off a Mac, `install()` now sets the module's tile on the Player window and on every frame or dialog opened after it (`windowIcons(tile, logo)`: 16, 20, 24, 32, 40, 48, 64, 96, 128 and 256 px, cropped to the tile's edge, Vassal's badge from 32 px), so the Windows taskbar, Linux docks, Alt-Tab and title bars show the module, not Vassal. Mac unchanged.
