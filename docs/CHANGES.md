@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.100.0 (19 Dec 2026): the film's progress window
+Mark, 18 Dec 2026, of the "Video" window with "Making the video: step 874 of 880" written across its bar: "video making caption should be above the bar !! what might be a better name and more useful caption ?", then "Making Video for Vassal: Waterloo - and the rest as you suggest". Standards row "The film's progress window".
+- **`ccue.film.FilmProgress`**: the window shown while a film is made. Titled "Making Video for Vassal: <battle>"; the caption above the bar ("Turn 12 of 14 · about 2 minutes left", "Adding the music and sound…", "Game 1 of 2 · …"); Stop beside it. `feed(line)` takes the film maker's output lines (true for its own: `PROGRESS`, `TURN`, `STAGE`), `game(i, n)` for a match, `joining()` while a match's films are joined, `close()`. Its words are `film.progress.*` (English in `FilmProgress.EN`; pass the game's translator). `FilmProgress.State` is the caption and bar without a window.
+- **`ccue.film.FilmRun`** prints `STAGE titles|battle|ending|sound` and `TURN t n` (on each new turn) beside `PROGRESS`. **`FilmRun.Host`** gains `turn(int step)` and `turns()` (default 0: the caption says "Filming the battle").
+- **Games:** bump; replace the film's own progress dialog with `FilmProgress` (feed it every line the film's process prints, before your own `VIDEO`/`ERROR` handling), implement `Host.turn`/`turns` where the film runs on `FilmRun`, and add the `film.progress.*` keys to your translations. A film maker not on `FilmRun` (CCA's) works with PROGRESS lines alone and may print `STAGE`/`TURN` itself. Test: `ccue.film.FilmProgressTest` (its window part with xvfb-run).
+
 ## v0.99.1 (18 Dec 2026): "Settings", not "Preferences", on Macs from macOS 13
 Mark, 18 Dec 2026: Vassal's Preferences are called "Settings" in the Mac application menu from macOS 13 (Ventura), so tooltips and prompts must say so. Same change as vassal-base v0.17.0 (`vbase.ui.Settings`).
 - **`ccue.setup.Settings`**: `name()` is "Settings" on macOS 13+ and "Preferences" elsewhere; `where()` is "Settings (Cmd+,)" / "Preferences (Cmd+,)" on a Mac and "File › Preferences" otherwise. The dialog itself is still titled "Preferences".
