@@ -34,6 +34,19 @@ public final class DockIconTest {
     int nbc = nb.getRGB(cx, cx);
     check(((nbc >> 16) & 255) < 40, "no badge when no logo");
 
+    java.util.List<java.awt.Image> icons = DockIcon.windowIcons(tile, logo);
+    check(icons.size() == DockIcon.WINDOW_SIZES.length, "a window icon at every size Windows and Linux ask for");
+    boolean sized = true;
+    for (int i = 0; i < icons.size(); i++) sized &= icons.get(i).getWidth(null) == DockIcon.WINDOW_SIZES[i];
+    check(sized, "each window icon at its size");
+    BufferedImage w256 = (BufferedImage) icons.get(icons.size() - 1), w16 = (BufferedImage) icons.get(0), w32 = (BufferedImage) icons.get(3);
+    check(alpha(w256, 128, 3) == 255 && alpha(w256, 3, 128) == 255, "window icon fills its square (no Apple grid margin)");
+    check(alpha(w256, 0, 0) < 40, "window icon keeps rounded corners");
+    int p16 = w16.getRGB(12, 12), pale = 0;
+    for (int y = 20; y < 32; y++) for (int x = 20; x < 32; x++) { int q = w32.getRGB(x, y); if (((q >> 16) & 255) > 200 && ((q >> 8) & 255) > 200) pale++; }
+    check(((p16 >> 16) & 255) < 60, "no badge on the smallest window icons");
+    check(pale > 10, "badge on window icons from 32 px");
+
     DockIcon.install((BufferedImage) null);   // a module without a tile: nothing happens
     if (a.length > 0) javax.imageio.ImageIO.write(d, "png", new java.io.File(a[0]));
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
