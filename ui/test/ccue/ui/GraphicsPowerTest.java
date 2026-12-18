@@ -20,7 +20,7 @@ public class GraphicsPowerTest {
     double slow = GraphicsPower.measureNow(40, 30, g -> sleep(70));
     check(slow >= 70 && GraphicsPower.light(), "a slow drawing makes it light (" + slow + " ms)");
     check(told.get() == 1, "listeners told once");
-    check(GraphicsPower.reason().contains("Preferences"), "the hover says where to change it");
+    check(GraphicsPower.reason().contains(ccue.setup.Settings.name()), "the hover says where to change it");
 
     GraphicsPower.setMode(GraphicsPower.Mode.FULL);
     check(!GraphicsPower.light() && GraphicsPower.judgedSlow(), "Full: never light, the verdict kept");
