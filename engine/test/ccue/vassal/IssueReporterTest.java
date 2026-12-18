@@ -36,6 +36,15 @@ public class IssueReporterTest {
     for (String other : new String[] { "G10.vlog", "G10.why", "G1_v4.vlog", "G1.mp4", "G1 test report.zip" }) Files.write(new File(dir, other).toPath(), new byte[] { 1 });
     List<String> comp = new ArrayList<>(); for (File f : IssueReporter.companions(log)) comp.add(f.getName());
     check(comp.equals(java.util.Arrays.asList("G1 chat.txt", "G1.why")), "the log's companions: its .why and chat, nothing else: " + comp);
+    // a game opened again to play on: its second session's log in the game's own folder; the first session (where the computer
+    // played and gave its reasons) goes too, after this session's files; not another game's folder
+    File gd = new File(dir, "CCNGB1-EmilVsBernaBot-a1b2c3"); gd.mkdirs();
+    for (String n : new String[] { "CCNGB1-EmilVsBernaBot-a1b2c3.vlog", "CCNGB1-EmilVsBernaBot-a1b2c3.why", "CCNGB1-EmilVsBernaBot-a1b2c3_v4.vlog",
+                                   "CCNGB1-EmilVsBernaBot-a1b2c3-2.vlog", "CCNGB1-EmilVsBernaBot-a1b2c3-2.times", "CCNGB1-EmilVsBernaBot-a1b2c3 end.jpg" })
+      Files.write(new File(gd, n).toPath(), new byte[] { 2 });
+    List<String> c2 = new ArrayList<>(); for (File f : IssueReporter.companions(new File(gd, "CCNGB1-EmilVsBernaBot-a1b2c3-2.vlog"))) c2.add(f.getName());
+    check(c2.equals(java.util.Arrays.asList("CCNGB1-EmilVsBernaBot-a1b2c3-2.times", "CCNGB1-EmilVsBernaBot-a1b2c3.vlog", "CCNGB1-EmilVsBernaBot-a1b2c3.why")), "a later session: its own files, then the first session's log and reasons: " + c2);
+    check(IssueReporter.named("G1-2.vlog", "G1") && !IssueReporter.named("G10.vlog", "G1") && !IssueReporter.named("G1-x.vlog", "G1"), "names of a game's files");
     IssueReporter.Host host = new IssueReporter.Host() {
       public String shortName() { return "CCN UE"; }
       public String fullName() { return "Commands & Colors: Napoleonics UE"; }
