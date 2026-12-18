@@ -28,13 +28,14 @@ public final class TestReportTest {
     Files.write(new File(dir, "G1 Report.html").toPath(), "<script>".getBytes(StandardCharsets.UTF_8));   // only module game/text files go
     Files.write(new File(dir, "G1 end.jpg").toPath(), new byte[] { 6 });
     Files.write(new File(dir, "G1.seats").toPath(), "1\tTOP\t*".getBytes(StandardCharsets.UTF_8));
+    Files.write(new File(dir, "G1.why").toPath(), "3\tFRENCH\tMOVE\tadvance".getBytes(StandardCharsets.UTF_8));   // the computer's reasons go (Mark, 18 Dec 2026)
     Files.write(new File(dir, "G1_v4.vlog").toPath(), new byte[] { 7 });   // the classic copy of the log: never sent (Mark, 13 Dec 2026)
     Map<String, byte[]> extra = new java.util.LinkedHashMap<>();
     extra.put("debug details.txt", "d".getBytes(StandardCharsets.UTF_8)); extra.put("G1_v4.vlog", new byte[] { 8 });
     byte[] zip = TestReport.zip(dir, "G1", extra);
     Map<String, String> in = new TreeMap<>();
     try (ZipInputStream z = new ZipInputStream(new java.io.ByteArrayInputStream(zip))) { ZipEntry e; while ((e = z.getNextEntry()) != null) in.put(e.getName(), new String(z.readAllBytes(), StandardCharsets.UTF_8)); }
-    check(in.keySet().equals(new TreeSet<>(Arrays.asList("G1 chat.txt", "G1.seats", "G1.vlog", "debug details.txt"))), "zip holds " + in.keySet());
+    check(in.keySet().equals(new TreeSet<>(Arrays.asList("G1 chat.txt", "G1.seats", "G1.vlog", "G1.why", "debug details.txt"))), "zip holds " + in.keySet());
     check(TestReport.v4Copy("x_V4.vlog") && !TestReport.reportFile("G1_v4.vlog") && TestReport.reportFile("G1.vlog"), "v4 copies left out");
     check(in.get("G1 chat.txt").equals("logged to ~/Documents/x.vlog"), "chat scrubbed: " + in.get("G1 chat.txt"));
     // the record of games sent
