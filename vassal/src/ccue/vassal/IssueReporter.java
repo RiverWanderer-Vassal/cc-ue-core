@@ -112,7 +112,7 @@ public final class IssueReporter {
       { "ui.report.whatHappened", "What happened? (and what you expected)" },
       { "ui.report.steps", "Steps to make it happen again (optional):" },
       { "ui.report.requestText", "Your question or request:" },
-      { "ui.report.log", "Game log ({0}): replays the game exactly, every roll included" },
+      { "ui.report.log", "Game log ({0}) and its companion files (the computer opponent''s reasons, times, chat): replays the game exactly, every roll included" },
       { "ui.report.noLog", "Game log: none for this game (automatic logging is off, or no game is open)" },
       { "ui.report.save", "Saved game: the game as it is now" },
       { "ui.report.noGame", "Saved game: no game is open" },
@@ -256,7 +256,7 @@ public final class IssueReporter {
       dir = new File(host.reportsFolder(), new SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(new Date()));
       if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException(dir.getPath());
       List<File> zipped = new ArrayList<>(); File tmpSave = null;
-      if (log != null && log.isFile()) zipped.add(log);
+      if (log != null && log.isFile()) { zipped.add(log); zipped.addAll(companions(log)); }
       if (save) { tmpSave = new File(dir, "Saved game.vsav"); writeSave(tmpSave); zipped.add(tmpSave); }
       if (shot != null) pictures.add(picture(shot, dir));
       String debug = isRequest ? null : host.debugDetails();
@@ -374,6 +374,31 @@ public final class IssueReporter {
     } finally { zw.close(); }
   }
 
+  /**
+   * The log's companion files that go with it (Mark, 18 Dec 2026: the computer opponent's reasons must reach the bot's
+   * developers): the files beside the log named after it, of a {@link TestReport#reportFile} kind, such as
+   * "&lt;game&gt;.why" (the computer's reasons for each of its choices), ".times", ".seats", ".undo" and " chat.txt", as a
+   * test report carries them; never the v4 copy, the film, pictures or a kept report. Within {@link TestReport#ZIP_LIMIT}
+   * with the log, so the zip stays under the relay's limit.
+   */
+  static List<File> companions(File log) {
+    List<File> out = new ArrayList<>();
+    File[] in = log.getParentFile() == null ? null : log.getParentFile().listFiles();
+    if (in == null) return out;
+    java.util.Arrays.sort(in);
+    String base = LogNames.beside(log, "").getName();
+    long total = log.length();
+    for (File f : in) {
+      String n = f.getName();
+      if (!f.isFile() || f.equals(log) || !n.startsWith(base) || n.length() == base.length() || !TestReport.reportFile(n)) continue;
+      char next = n.charAt(base.length());
+      if (next != '.' && next != ' ' && next != '_') continue;   // "G1.why", "G1 chat.txt"; not another game's "G10.vlog"
+      if (total + f.length() > TestReport.ZIP_LIMIT) continue;
+      out.add(f); total += f.length();
+    }
+    return out;
+  }
+
   static void zip(List<File> files, File z) throws IOException {
     try (ZipOutputStream out = new ZipOutputStream(Files.newOutputStream(z.toPath()))) {
       List<String> names = new ArrayList<>();
@@ -382,8 +407,7 @@ public final class IssueReporter {
         while (names.contains(n)) n = f.getName().replaceFirst("(\\.[^.]*)?$", " (" + (k++) + ")$1");
         names.add(n);
         out.putNextEntry(new ZipEntry(n));
-        if (RosterScrub.gameFile(n)) out.write(RosterScrub.scrub(Files.readAllBytes(f.toPath())));   // the players' VASSAL passwords out of the copy (fair-play.md rule 11)
-        else Files.copy(f.toPath(), out);
+        out.write(TestReport.scrub(n, Files.readAllBytes(f.toPath())));   // the players' VASSAL passwords out of game files (fair-play.md rule 11), the home folder out of text files
         out.closeEntry();
       }
     }

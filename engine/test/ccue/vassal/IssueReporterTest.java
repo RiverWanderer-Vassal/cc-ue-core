@@ -30,6 +30,12 @@ public class IssueReporterTest {
 
     File dir = Files.createTempDirectory("ir").toFile();
     File log = new File(dir, "G1.vlog"); Files.write(log.toPath(), new byte[] { 'P', 'K', 3, 4 });
+    // the log's companions (Mark, 18 Dec 2026: the computer's reasons go with a report); not another game's, the v4 copy or a film
+    Files.write(new File(dir, "G1.why").toPath(), "3\tFRENCH\tMOVE\tadvance on the objective\n".getBytes(StandardCharsets.UTF_8));
+    Files.write(new File(dir, "G1 chat.txt").toPath(), ("Log: " + System.getProperty("user.home") + "/G1.vlog\n").getBytes(StandardCharsets.UTF_8));
+    for (String other : new String[] { "G10.vlog", "G10.why", "G1_v4.vlog", "G1.mp4", "G1 test report.zip" }) Files.write(new File(dir, other).toPath(), new byte[] { 1 });
+    List<String> comp = new ArrayList<>(); for (File f : IssueReporter.companions(log)) comp.add(f.getName());
+    check(comp.equals(java.util.Arrays.asList("G1 chat.txt", "G1.why")), "the log's companions: its .why and chat, nothing else: " + comp);
     IssueReporter.Host host = new IssueReporter.Host() {
       public String shortName() { return "CCN UE"; }
       public String fullName() { return "Commands & Colors: Napoleonics UE"; }
@@ -80,7 +86,10 @@ public class IssueReporterTest {
       byte[] zip = files.get("CCN-UE%20game%20files.zip"); if (zip == null) zip = files.get("CCN-UE game files.zip");
       List<String> in = new ArrayList<>();
       if (zip != null) try (ZipInputStream z = new ZipInputStream(new java.io.ByteArrayInputStream(zip))) { ZipEntry e; while ((e = z.getNextEntry()) != null) in.add(e.getName()); }
-      check(in.size() == 2 && in.contains("G1.vlog") && in.contains("Debug details.txt") && in.stream().allMatch(TestReport::zipType), "zip holds only module files: " + in);
+      check(in.size() == 4 && in.contains("G1.vlog") && in.contains("G1.why") && in.contains("G1 chat.txt") && in.contains("Debug details.txt") && in.stream().allMatch(TestReport::zipType), "zip holds the log, its .why and chat, and the debug details, only module files: " + in);
+      if (zip != null) try (ZipInputStream z = new ZipInputStream(new java.io.ByteArrayInputStream(zip))) {
+        ZipEntry e; while ((e = z.getNextEntry()) != null) if (e.getName().equals("G1 chat.txt")) { String c = new String(z.readAllBytes(), StandardCharsets.UTF_8); check(c.contains("~/G1.vlog") && !c.contains(System.getProperty("user.home")), "home folder out of the chat copy: " + c); }
+      }
       check(!fell[0], "sent, so no error dialog");
     } finally { s.stop(0); }
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
