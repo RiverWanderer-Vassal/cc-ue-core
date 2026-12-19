@@ -69,7 +69,7 @@ public final class SetupStrings {
 
       { "setup.units.head", "How would you like the units drawn?" },
       { "setup.units.BLOCKS", "Blocks" }, { "setup.units.BLOCKS.text", "Wooden blocks with the unit''s label, as in the box." },
-      { "setup.units.FIGURES", "Figures" }, { "setup.units.FIGURES.text", "Painted figures on bases in each side''s colour." },
+      { "setup.units.FIGURES", "Figures" }, { "setup.units.FIGURES.text", "Painted soldiers, horses and guns stand in each hex in place of the blocks." },
       { "setup.units.LABELS", "Labels" }, { "setup.units.LABELS.text", "Blocks with a tag above them, as in the v4 module." },
 
       { "setup.screen.head", "Where do you usually play?" },
