@@ -43,6 +43,16 @@ public class ProfileTest {
     check(Profile.decode(desk.encode()).screen == Profile.Screen.DESKTOP && Profile.decode("units=BLOCKS").screen == Profile.Screen.LAPTOP, "screen stored; older answers read as laptop");
     check(SetupStrings.EN.containsKey("setup.screen.note"), "screen note");
     check(SetupStrings.t((k, x) -> "Fragen", "setup.title").equals("Fragen"), "the game's words first");
+    // One look page (Mark, 19 Dec 2026): Ultimate Edition / Like the v4 module / Customise
+    java.util.function.Predicate<Profile.Units> all = u -> true, noLabels = u -> u != Profile.Units.LABELS;
+    check(new Profile().lookOf(false, all) == Profile.Look.UE && Profile.DEFAULTS.look == Profile.Look.UE, "the defaults are the Ultimate Edition look");
+    Profile v = new Profile(); v.lookPreset(Profile.Look.V4, false, all);
+    check(v.style == Profile.Style.TABLE && v.automation == Profile.Automation.HANDS_ON && v.help == Profile.BoardHelp.CLEAN && v.show == Profile.Show.BRISK && v.units == Profile.Units.LABELS && v.lookOf(false, all) == Profile.Look.V4, "v4 look: board game pace, hands on, clean, brisk, v4 counters");
+    v.lookPreset(Profile.Look.V4, false, noLabels); check(v.units == Profile.Units.BLOCKS, "v4 look without counters: blocks");
+    Profile u = new Profile(); u.lookPreset(Profile.Look.UE, true, all);
+    check(u.show == Profile.Show.BRISK && new Profile().lookOf(true, all) == Profile.Look.UE, "slow computer: Ultimate Edition plays Brisk and still reads as UE");
+    Profile c = new Profile(); c.units = Profile.Units.LABELS; check(c.lookOf(false, all) == Profile.Look.CUSTOM, "Toganalper's mix (modern look, v4 counters) is Customise");
+    check(!Profile.decode("automation=FULL").lookStored && Profile.decode("look=V4").lookStored && Profile.decode("look=V4").look == Profile.Look.V4, "a stored look is known as chosen");
     System.out.println(bad == 0 ? "ALL OK" : bad + " FAILED");
     if (bad > 0) System.exit(1);
   }
