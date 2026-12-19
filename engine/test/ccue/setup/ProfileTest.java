@@ -22,6 +22,8 @@ public class ProfileTest {
     check(old.automation == Profile.Automation.STANDARD && old.show == Profile.Show.BRISK && old.units == Profile.Units.BLOCKS, "unknown values and fields ignored");
     check(Profile.Automation.values().length == 3 && Profile.decode("automation=ASSISTED").automation == Profile.Automation.FULL, "three levels; a stored Assisted reads as Full auto (Mark, 19 Dec 2026)");
     check(!SetupStrings.EN.containsKey("setup.automation.ASSISTED"), "no Assisted answer");
+    check(Profile.BoardHelp.values()[0] == Profile.BoardHelp.CLEAN && Profile.Show.values()[0] == Profile.Show.NONE && Profile.Sound.values()[0] == Profile.Sound.OFF
+        && Profile.Automation.values()[2] == Profile.Automation.FULL, "every page: closest to the board game first, most help last (Mark, 19 Dec 2026)");
     check(Profile.decode(null).equals(d) && Profile.decode("skipped").equals(d), "empty or skipped: defaults");
     // every word the pages use has English
     List<String> keys = new ArrayList<>(Arrays.asList("setup.title", "setup.welcome.text", "setup.step", "setup.aboutButton", "setup.summary.head"));
