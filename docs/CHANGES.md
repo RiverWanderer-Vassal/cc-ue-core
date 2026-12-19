@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## Also in v0.100.0 (19 Dec 2026): Help › Ask AI
+Mark, 18 Dec 2026: "Integrate AI with the Help Menu. For example, a front end to the NotebookLM that I've created for the game rules. Also, separetely, for the module itself" ("this is CCN UE, but the principles will be core"). Piloted in CCN 0.1.413.
+- **`ccue.vassal.AiNotebooks`**: `new AiNotebooks(game, builtInLinks).refresh()` reads the public `vassal-module-issues/ai/notebooks.json` (kept copy in the module's prefs, built-in links as the fallback; https only). `menu(t, format, context)` gives Help › **Ask AI ›** *Ask about the rules…* and *Ask about using this module…*: each copies the game's context line to the clipboard and opens the notebook (Google's NotebookLM, now Gemini Notebook: no API, so the player pastes the line ahead of the question). The rules notebook is found by format key, nearest first (`rules.gb-mcg4` › `rules.gb-mcg` › `rules.gb` › `rules`).
+- **Games:** bump, delete the game's own copy (CCN `ccnue.vassal.AiNotebooks`), call core's from the Help menu just after Rules ›, supply `t` for the keys `askNb.menu`, `.rules`, `.module`, `.tip`, `.none`, a format key (or null) and a context line ("<game>, <format>. Scenario: … <side>, turn n, phase: … My question: "). Add the game's links to `ai/notebooks.json` by PR; a notebook is public only on Mark's say. CCA/CCM/CCSB: after CCN beta 1 (core strategy).
+
 ## v0.99.1 (18 Dec 2026): "Settings", not "Preferences", on Macs from macOS 13
 Mark, 18 Dec 2026: Vassal's Preferences are called "Settings" in the Mac application menu from macOS 13 (Ventura), so tooltips and prompts must say so. Same change as vassal-base v0.17.0 (`vbase.ui.Settings`).
 - **`ccue.setup.Settings`**: `name()` is "Settings" on macOS 13+ and "Preferences" elsewhere; `where()` is "Settings (Cmd+,)" / "Preferences (Cmd+,)" on a Mac and "File › Preferences" otherwise. The dialog itself is still titled "Preferences".
