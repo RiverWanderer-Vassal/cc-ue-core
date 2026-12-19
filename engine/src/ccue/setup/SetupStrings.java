@@ -61,7 +61,7 @@ public final class SetupStrings {
       { "setup.show.head", "How much show?" },
       { "setup.show.CINEMATIC", "Cinematic" }, { "setup.show.CINEMATIC.text", "Dice thrown onto the table with the deciding dice ringed, combat animation, moves animated hex by hex." },
       { "setup.show.STANDARD", "Standard" }, { "setup.show.STANDARD.text", "The usual: dice on the table, combat animation, moves animated." },
-      { "setup.show.BRISK", "Brisk" }, { "setup.show.BRISK.text", "Dice in the tray, moves go straight there." },
+      { "setup.show.BRISK", "Brisk" }, { "setup.show.BRISK.text", "Dice roll in the tray; each unit is placed straight on its new hex, with no march along the way." },
       { "setup.show.NONE", "None" }, { "setup.show.NONE.text", "No animation at all: results appear at once." },
       { "setup.sound", "Sound:" },
       { "setup.sound.ON", "On" }, { "setup.sound.KEY_MOMENTS", "Key moments" }, { "setup.sound.OFF", "Off" },
