@@ -26,9 +26,10 @@ public final class Profile {
   /* One order on every page (Mark, 19 Dec 2026, "we should probably have a consistent ordering", then "yes" to closest to
    * the board game first, most help last): the pages show these answers in this order, as Automation's. */
   public enum BoardHelp { CLEAN, LIGHT, FULL }
+  // Units: the plainest first (Mark, 19 Dec 2026: "v4 is the most retrograde")
   public enum Show { NONE, BRISK, STANDARD, CINEMATIC }
   public enum Sound { OFF, KEY_MOMENTS, ON }
-  public enum Units { BLOCKS, FIGURES, LABELS }
+  public enum Units { LABELS, BLOCKS, FIGURES }
   public enum Opponent { ONLINE, EMAIL, COMPUTER, SOLO }
   /** How a solo player handles the two hands (Mark, 24 Nov 2026): open hands, Richard Borg's Power of Three, GMT's CDG Solo System. */
   public enum SoloMode { NORMAL, POWER_OF_THREE, CDG }
