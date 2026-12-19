@@ -20,6 +20,10 @@ public class ProfileTest {
     check(d.changedFrom(d.copy()).isEmpty(), "nothing changed");
     Profile old = Profile.decode("automation=MANUAL;show=BRISK;future=1;units=HEXES");
     check(old.automation == Profile.Automation.STANDARD && old.show == Profile.Show.BRISK && old.units == Profile.Units.BLOCKS, "unknown values and fields ignored");
+    check(Profile.Automation.values().length == 3 && Profile.decode("automation=ASSISTED").automation == Profile.Automation.FULL, "three levels; a stored Assisted reads as Full auto (Mark, 19 Dec 2026)");
+    check(!SetupStrings.EN.containsKey("setup.automation.ASSISTED"), "no Assisted answer");
+    check(Profile.BoardHelp.values()[0] == Profile.BoardHelp.CLEAN && Profile.Show.values()[0] == Profile.Show.BRISK && Profile.decode("show=NONE").show == Profile.Show.BRISK && Profile.Sound.values()[0] == Profile.Sound.OFF
+        && Profile.Automation.values()[2] == Profile.Automation.FULL && Profile.Units.values()[0] == Profile.Units.LABELS, "every page: closest to the board game first, most help last (Mark, 19 Dec 2026)");
     check(Profile.decode(null).equals(d) && Profile.decode("skipped").equals(d), "empty or skipped: defaults");
     // every word the pages use has English
     List<String> keys = new ArrayList<>(Arrays.asList("setup.title", "setup.welcome.text", "setup.step", "setup.aboutButton", "setup.summary.head"));
@@ -39,6 +43,16 @@ public class ProfileTest {
     check(Profile.decode(desk.encode()).screen == Profile.Screen.DESKTOP && Profile.decode("units=BLOCKS").screen == Profile.Screen.LAPTOP, "screen stored; older answers read as laptop");
     check(SetupStrings.EN.containsKey("setup.screen.note"), "screen note");
     check(SetupStrings.t((k, x) -> "Fragen", "setup.title").equals("Fragen"), "the game's words first");
+    // One look page (Mark, 19 Dec 2026): Ultimate Edition / Like the v4 module / Customise
+    java.util.function.Predicate<Profile.Units> all = u -> true, noLabels = u -> u != Profile.Units.LABELS;
+    check(new Profile().lookOf(false, all) == Profile.Look.UE && Profile.DEFAULTS.look == Profile.Look.UE, "the defaults are the Ultimate Edition look");
+    Profile v = new Profile(); v.lookPreset(Profile.Look.V4, false, all);
+    check(v.style == Profile.Style.TABLE && v.automation == Profile.Automation.HANDS_ON && v.help == Profile.BoardHelp.CLEAN && v.show == Profile.Show.BRISK && v.units == Profile.Units.LABELS && v.lookOf(false, all) == Profile.Look.V4, "v4 look: board game pace, hands on, clean, brisk, v4 counters");
+    v.lookPreset(Profile.Look.V4, false, noLabels); check(v.units == Profile.Units.BLOCKS, "v4 look without counters: blocks");
+    Profile u = new Profile(); u.lookPreset(Profile.Look.UE, true, all);
+    check(u.show == Profile.Show.BRISK && new Profile().lookOf(true, all) == Profile.Look.UE, "slow computer: Ultimate Edition plays Brisk and still reads as UE");
+    Profile c = new Profile(); c.units = Profile.Units.LABELS; check(c.lookOf(false, all) == Profile.Look.CUSTOM, "Toganalper's mix (modern look, v4 counters) is Customise");
+    check(!Profile.decode("automation=FULL").lookStored && Profile.decode("look=V4").lookStored && Profile.decode("look=V4").look == Profile.Look.V4, "a stored look is known as chosen");
     System.out.println(bad == 0 ? "ALL OK" : bad + " FAILED");
     if (bad > 0) System.exit(1);
   }

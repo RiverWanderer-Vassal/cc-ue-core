@@ -68,6 +68,14 @@ public class QuickSetupTest {
     click(q, "setup.next"); idle();
     check(q.pageName().equals("experience"), "experience: " + q.pageName());
     click(q, "setup.next"); idle();
+    check(q.pageName().equals("look"), "how would you like to play: " + q.pageName());
+    check(QuickSetup.chosen((JButton) QuickSetup.named(q, "setup.look.UE")) && QuickSetup.named(q, "setup.look.V4") == null, "Ultimate Edition chosen, no v4 answer without a v4 module");
+    check(!q.pages.contains("style") && !q.pages.contains("units"), "the five look pages hidden until Customise");
+    int few = q.questions();
+    if (shots != null) shot(d[0], shots + "-look.png");
+    click(q, "setup.look.CUSTOM"); idle();
+    check(q.p.look == Profile.Look.CUSTOM && q.questions() == few + 5 && q.pages.indexOf("style") == q.pages.indexOf("look") + 1, "Customise opens the five pages after it");
+    click(q, "setup.next"); idle();
     check(q.pageName().equals("style"), "play style: " + q.pageName());
     click(q, "setup.next"); idle();
     check(q.pageName().equals("automation"), "automation");
@@ -122,6 +130,8 @@ public class QuickSetupTest {
     QuickSetup q2 = (QuickSetup) d[0].getContentPane();
     check(!q2.pages.contains("opponent"), "the Guest has no opponent page");
     check(!q2.pages.contains("screen"), "no screen page where the game does not offer it");
+    while (!q2.pageName().equals("look")) { click(q2, "setup.next"); idle(); }
+    click(q2, "setup.look.CUSTOM"); idle();
     while (!q2.pageName().equals("units")) { click(q2, "setup.next"); idle(); }
     check(QuickSetup.named(q2, "setup.units.LABELS") == null, "Labels only where the game has it");
     click(q2, "setup.skip"); idle();
@@ -137,6 +147,11 @@ public class QuickSetupTest {
     while (!q3.pageName().equals("experience")) { click(q3, "setup.next"); idle(); }
     check(QuickSetup.named(q3, "setup.experience.VASSAL") != null && QuickSetup.named(q3, "setup.experience.RULES_FREE") == null, "experience: three answers again");
     click(q3, "setup.next"); idle();
+    check(q3.pageName().equals("look"), "then how to play: " + q3.pageName());
+    JButton v4 = (JButton) QuickSetup.named(q3, "setup.look.V4");
+    check(v4 != null && v4.getText().contains("the v4 module") && QuickSetup.chosen((JButton) QuickSetup.named(q3, "setup.look.UE")), "v4 answer offered, Ultimate Edition still chosen");
+    check(((JButton) QuickSetup.named(q3, "setup.look.UE")).getText().contains("★") && !v4.getText().contains("★"), "the star stays on Ultimate Edition");
+    click(q3, "setup.look.CUSTOM"); idle(); click(q3, "setup.next"); idle();
     check(q3.pageName().equals("style"), "then play style: " + q3.pageName());
     check(QuickSetup.chosen((JButton) QuickSetup.named(q3, "setup.style.ADMIN")), "admin chosen at first");
     check(((JButton) QuickSetup.named(q3, "setup.style.TABLE")).getText().contains("Closest to the v4 module"), "closest module named");
@@ -157,6 +172,49 @@ public class QuickSetupTest {
     check(st != null && st.getText().equals("At the board game's pace"), "summary shows the style");
     click(q3, "setup.next"); idle();
     check(got3[0] != null && got3[0].style == Profile.Style.TABLE, "Apply gives the style");
+
+    // Like the v4 module (Mark, 19 Dec 2026): preselected when a v4 module is found and no v5; star stays on Ultimate Edition
+    Game g4 = new Game() { public boolean prefersV4Look() { return true; } }; g4.earlier = true; Profile[] got4 = { null };
+    SwingUtilities.invokeAndWait(() -> d[0] = QuickSetup.dialog(null, null, g4, s, null, pic, p -> got4[0] = p));
+    idle();
+    QuickSetup q4 = (QuickSetup) d[0].getContentPane();
+    while (!q4.pageName().equals("look")) { click(q4, "setup.next"); idle(); }
+    check(QuickSetup.chosen((JButton) QuickSetup.named(q4, "setup.look.V4")) && !q4.pages.contains("units"), "v4 module found: Like the v4 module chosen, pages folded");
+    if (shots != null) shot(d[0], shots + "-look-v4.png");
+    while (!q4.pageName().equals("summary")) { click(q4, "setup.next"); idle(); }
+    if (shots != null) shot(d[0], shots + "-summary-v4.png");
+    click(q4, "setup.next"); idle();
+    check(got4[0] != null && got4[0].style == Profile.Style.TABLE && got4[0].automation == Profile.Automation.HANDS_ON && got4[0].units == Profile.Units.LABELS && got4[0].help == Profile.BoardHelp.CLEAN && got4[0].show == Profile.Show.BRISK, "Apply gives the v4 look: " + got4[0]);
+    // Asked again: a look chosen before is kept, not preselected over
+    Game g5 = new Game() { public boolean prefersV4Look() { return true; } }; g5.earlier = true; g5.now.look = Profile.Look.UE; g5.now.lookStored = true;
+    SwingUtilities.invokeAndWait(() -> d[0] = QuickSetup.dialog(null, null, g5, s, null, pic, p -> { }));
+    idle();
+    QuickSetup q5 = (QuickSetup) d[0].getContentPane();
+    while (!q5.pageName().equals("look")) { click(q5, "setup.next"); idle(); }
+    check(QuickSetup.chosen((JButton) QuickSetup.named(q5, "setup.look.UE")), "a stored choice wins over the v4 preselect");
+    click(q5, "setup.skip"); idle();
+
+    // Slow computer (Mark, 19 Dec 2026): heavy answers greyed with the reason, Brisk starred and chosen
+    GraphicsPower.setMode(GraphicsPower.Mode.LIGHT);
+    Game g6 = new Game(); Profile[] got6 = { null };
+    SwingUtilities.invokeAndWait(() -> d[0] = QuickSetup.dialog(null, null, g6, s, null, pic, p -> got6[0] = p));
+    idle();
+    QuickSetup q6 = (QuickSetup) d[0].getContentPane();
+    while (!q6.pageName().equals("look")) { click(q6, "setup.next"); idle(); }
+    check(q6.p.look == Profile.Look.UE && ((JButton) QuickSetup.named(q6, "setup.look.UE")).getText().length() > 0, "slow: Ultimate Edition still the answer");
+    if (shots != null) shot(d[0], shots + "-look-slow.png");
+    click(q6, "setup.look.CUSTOM"); idle();
+    while (!q6.pageName().equals("show")) { click(q6, "setup.next"); idle(); }
+    JButton cin = (JButton) QuickSetup.named(q6, "setup.show.CINEMATIC"), br = (JButton) QuickSetup.named(q6, "setup.show.BRISK");
+    check(FrontDoor.suppressed(cin) && cin.getToolTipText() != null && !cin.getToolTipText().isEmpty(), "slow: Cinematic greyed with a reason: " + cin.getToolTipText());
+    check(QuickSetup.chosen(br) && br.getText().contains("★"), "slow: Brisk chosen and starred");
+    click(q6, "setup.show.CINEMATIC"); idle();
+    check(q6.p.show == Profile.Show.BRISK, "a greyed answer can't be chosen");
+    if (shots != null) shot(d[0], shots + "-show-slow.png");
+    click(q6, "setup.next"); idle();
+    check(FrontDoor.suppressed((JButton) QuickSetup.named(q6, "setup.units.FIGURES")), "slow: Figures greyed");
+    click(q6, "setup.skip"); idle();
+    GraphicsPower.setMode(GraphicsPower.Mode.AUTO);
 
     System.out.println(bad == 0 ? "ALL OK" : bad + " FAILED");
     System.exit(bad == 0 ? 0 : 1);
