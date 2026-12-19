@@ -54,9 +54,9 @@ public final class SetupStrings {
       { "setup.automation.FULL", "Full auto" }, { "setup.automation.FULL.text", "As Standard, and a phase ends by itself when nothing is left to do; double-click asks before ending a phase that cannot be taken back. Battle back is always yours to choose." },
 
       { "setup.help.head", "How much help on the board?" },
-      { "setup.help.FULL", "Full" }, { "setup.help.FULL.text", "Rings on units that can act, dice counts on targets, Stop and No Battle signs, arrows, full hover cards." },
-      { "setup.help.LIGHT", "Light" }, { "setup.help.LIGHT.text", "Rings and dice counts only; hover cards show a summary." },
-      { "setup.help.CLEAN", "Clean board" }, { "setup.help.CLEAN.text", "No hints and no hover cards: the board as on the table." },
+      { "setup.help.FULL", "Full" }, { "setup.help.FULL.text", "Rings on units that can act, dice counts on targets, Stop and No Battle signs, arrows, full pop-ups when you hover." },
+      { "setup.help.LIGHT", "Light" }, { "setup.help.LIGHT.text", "Rings and dice counts only; the pop-ups when you hover show a summary." },
+      { "setup.help.CLEAN", "Clean board" }, { "setup.help.CLEAN.text", "No hints and no pop-ups: the board as on the table." },
 
       { "setup.show.head", "How much show?" },
       { "setup.show.CINEMATIC", "Cinematic" }, { "setup.show.CINEMATIC.text", "Dice thrown onto the table with the deciding dice ringed, combat animation, moves animated hex by hex." },
