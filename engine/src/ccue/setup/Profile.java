@@ -19,8 +19,10 @@ public final class Profile {
    *  command, with the rules still checked ("Not pure manual no. but drag and drop and commands etc, as long as rules are
    *  not broken"). TABLE starts at the most hands-on level. */
   public enum Style { ADMIN, TABLE }
-  /** No Manual (rules off) level (Mark, 22 Nov 2026): Manual stays a choice made in a game. */
-  public enum Automation { HANDS_ON, STANDARD, ASSISTED, FULL }
+  /** No Manual (rules off) level (Mark, 22 Nov 2026): Manual stays a choice made in a game. Three levels (Mark, 19 Dec
+   *  2026, of Standard and Assisted: "I not sure that Standard and Assisted are much different", then "drop it"): Assisted
+   *  is gone, and a stored ASSISTED reads as FULL. */
+  public enum Automation { HANDS_ON, STANDARD, FULL }
   public enum BoardHelp { FULL, LIGHT, CLEAN }
   public enum Show { CINEMATIC, STANDARD, BRISK, NONE }
   public enum Sound { ON, KEY_MOMENTS, OFF }
@@ -76,7 +78,7 @@ public final class Profile {
     if (v == null) return;
     try {
       switch (f) {
-        case "experience": experience = Experience.valueOf(v); break; case "earlier": earlier = Earlier.valueOf(v); break; case "style": style = Style.valueOf(v); break; case "automation": automation = Automation.valueOf(v); break;
+        case "experience": experience = Experience.valueOf(v); break; case "earlier": earlier = Earlier.valueOf(v); break; case "style": style = Style.valueOf(v); break; case "automation": automation = "ASSISTED".equals(v) ? Automation.FULL : Automation.valueOf(v); break;
         case "help": help = BoardHelp.valueOf(v); break; case "show": show = Show.valueOf(v); break; case "sound": sound = Sound.valueOf(v); break;
         case "units": units = Units.valueOf(v); break; case "screen": screen = Screen.valueOf(v); break; case "opponent": opponent = Opponent.valueOf(v); break;
         case "soloMode": soloMode = SoloMode.valueOf(v); break;

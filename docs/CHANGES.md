@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.101.0 (20 Dec 2026): three automation levels
+Mark, 19 Dec 2026, of the Quick setup's "How much should the module do for you?": "I not sure that Standard and Assisted are much different ? Why would i want Assisted and not Standard or Auto ?", "I'm not sure I want a mode where double click ends the phase irrevocably", then "drop it then, or perhaps have it wherever double click ends a phase but with a confirmation prompt". Standards row "Play levels are core"; docs/quick-setup.md.
+- **`Profile.Automation`** is `HANDS_ON, STANDARD, FULL`: `ASSISTED` is gone. A stored `automation=ASSISTED` decodes as `FULL`. `setup.automation.ASSISTED` and its `.text` are removed; `setup.automation.FULL.text` reads "As Standard, …".
+- **Full auto's double-click:** it ends a phase every time, but when ending it cannot be undone (dice, a card draw or another reveal) it **asks for confirmation first**; a double-click that ends an undoable phase never asks, at any level. Standard keeps "ends a phase only when that can be undone".
+- **Games:** bump; drop every `Automation.ASSISTED` case (it no longer compiles) and read your "double-click always" setting back as `FULL`; make that setting ask before an irrevocable step (CCN: `BoardCanvas.skipToNextPhase`); remove the `setup.automation.ASSISTED` keys from your translations and rewrite `.FULL.text` and the game's own `.STANDARD.text` to match. CCN pilots (0.1.433); CCA/CCM/CCSB at their next build.
+
 ## v0.100.0 (19 Dec 2026): the film's progress window
 Mark, 18 Dec 2026, of the "Video" window with "Making the video: step 874 of 880" written across its bar: "video making caption should be above the bar !! what might be a better name and more useful caption ?", then "Making Video for Vassal: Waterloo - and the rest as you suggest". Standards row "The film's progress window".
 - **`ccue.film.FilmProgress`**: the window shown while a film is made. Titled "Making Video for Vassal: <battle>"; the caption above the bar ("Turn 12 of 14 · about 2 minutes left", "Adding the music and sound…", "Game 1 of 2 · …"); Stop beside it. `feed(line)` takes the film maker's output lines (true for its own: `PROGRESS`, `TURN`, `STAGE`), `game(i, n)` for a match, `joining()` while a match's films are joined, `close()`. Its words are `film.progress.*` (English in `FilmProgress.EN`; pass the game's translator). `FilmProgress.State` is the caption and bar without a window.

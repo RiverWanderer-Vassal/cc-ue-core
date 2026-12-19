@@ -51,8 +51,7 @@ public final class SetupStrings {
       { "setup.automation.head", "How much should the module do for you?" },
       { "setup.automation.HANDS_ON", "Hands on" }, { "setup.automation.HANDS_ON.text", "The rules are checked, but you take every discard and phase step yourself." },
       { "setup.automation.STANDARD", "Standard" }, { "setup.automation.STANDARD.text", "The usual: the steps with only one answer are taken for you, and you are asked when a step would waste orders." },
-      { "setup.automation.ASSISTED", "Assisted" }, { "setup.automation.ASSISTED.text", "Cards discard themselves, double-click ends a phase, Tactician cards play from the hand." },
-      { "setup.automation.FULL", "Full auto" }, { "setup.automation.FULL.text", "As Assisted, and a phase ends by itself when nothing is left to do. Battle back is always yours to choose." },
+      { "setup.automation.FULL", "Full auto" }, { "setup.automation.FULL.text", "As Standard, and a phase ends by itself when nothing is left to do; double-click asks before ending a phase that cannot be taken back. Battle back is always yours to choose." },
 
       { "setup.help.head", "How much help on the board?" },
       { "setup.help.FULL", "Full" }, { "setup.help.FULL.text", "Rings on units that can act, dice counts on targets, Stop and No Battle signs, arrows, full hover cards." },
