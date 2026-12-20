@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.106.3 (20 Dec 2026): Have a code? for developers only
+Mark, 20 Dec 2026: "a hidden file that a developer (only me right now) establishes in the module's parent folder, and is not part of the distributed build".
+- **`AlphaAccess.developer()`**: true when `.ccue-developer` (`DEVELOPER_FILE`) sits beside the .vmod (or `-Dccue.developer=true` outside Vassal). In a days alpha, Have a code? shows only for a developer, and only once signed in. The file never ships; the service still checks every code.
+- **Games:** bump. CCN takes it in 0.1.447.
+
 ## v0.106.2 (20 Dec 2026): Have a code? only once signed in
 Mark, 20 Dec 2026: "in fact it should not even appear until the accout is logged in. perhaps mouseover sould just say \"Developer access\"".
 - **`AlphaDaysWindow`**: the Have a code? button shows only while signed in; its tooltip (`ui.alpha.haveCodeTip`) is "Developer access".

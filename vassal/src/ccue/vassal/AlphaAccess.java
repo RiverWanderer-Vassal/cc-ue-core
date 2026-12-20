@@ -99,6 +99,16 @@ public final class AlphaAccess {
    *  discord needs?"); added while a days alpha runs ({@link AlphaDays}). */
   static final String PRIVACY_HEAD = "The 12 days alpha";
   static final String PRIVACY = "To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (the battle and the result, checked against the game's secure dice). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027.";
+  /** The developer's file (Mark, 20 Dec 2026: "a hidden file that a developer establishes in the module's parent
+   *  folder, and is not part of the distributed build"): with {@code .ccue-developer} beside the .vmod, a days alpha
+   *  offers Have a code? (signed in). It only shows the button: the service still checks every code. */
+  public static final String DEVELOPER_FILE = ".ccue-developer";
+  public static boolean developer() {
+    try {
+      java.nio.file.Path m = java.nio.file.Paths.get(VASSAL.build.GameModule.getGameModule().getDataArchive().getName()).toAbsolutePath().getParent();
+      return m != null && java.nio.file.Files.exists(m.resolve(DEVELOPER_FILE));
+    } catch (Throwable e) { return Boolean.getBoolean("ccue.developer"); }
+  }
   public static String t(Strings strings, String key, Object... args) {
     String v = null;
     try { if (strings != null) v = strings.t(key, args); } catch (RuntimeException ignored) { }
@@ -168,7 +178,8 @@ public final class AlphaAccess {
     JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0)); row2.add(new JLabel(t(s, "ui.alpha.code"))); row2.add(code); row2.add(join);
     // The days alpha is open to everyone signed in (Mark, 20 Dec 2026: "Why still the code???"): the invite code box
     // waits behind "Have a code?" (for a maintainer's dry run or an invited group).
-    if (days != null) {
+    if (days != null) row2.setVisible(false);
+    if (days != null && developer()) {
       ReadableButton have = new ReadableButton(t(s, "ui.alpha.haveCode")); have.setToolTipText(t(s, "ui.alpha.haveCodeTip"));
       row1.add(have); row2.setVisible(false);
       have.addActionListener(e -> { row2.setVisible(true); have.setVisible(false); java.awt.Window w = SwingUtilities.getWindowAncestor(p); if (w != null) w.pack(); code.requestFocusInWindow(); });
