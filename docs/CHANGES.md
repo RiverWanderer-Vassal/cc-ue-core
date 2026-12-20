@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.108.0 (20 Dec 2026): a game's own banner on the 12 days window
+Mark, 20 Dec 2026: Santa Napoleon with a sack of boxes, the designer and publisher credited, links to GMT and Vassal, and how to play in your language.
+- **`AlphaAccess.DaysHost.bannerPanel()`** (default null): a component the window puts at its top in place of the drawn banner.
+- **Games:** bump. CCN takes it in 0.1.451 (ChristmasBanner).
+
 ## v0.107.0 (20 Dec 2026): the 12 days battles shown in full before their day
 Mark, 20 Dec 2026: "Can't we just have the start (and any other game opening options) disabled for scenarios that are locked?"
 - **`AlphaDays`** downloads every step whose key came (service 0.6.28 sends all of them), not only the open ones.
