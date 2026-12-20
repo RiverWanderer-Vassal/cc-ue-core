@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.104.0 (20 Dec 2026): the open alpha hides the invite code
+Mark, 20 Dec 2026, of the 12 days alpha made open to everyone signed in: "Why still the code???"
+- **`AlphaAccess`**: in a days alpha (`AlphaAccess.days` set) the window says it is an open alpha (`ui.alpha.introDays`) and the invite code box waits behind a **Have a code?** button (`ui.alpha.haveCode`), for a maintainer's dry run or an invited group. The waves alpha is unchanged.
+- **Games:** bump; translate the two new keys if the game translates `ui.alpha.*`. CCN takes it in 0.1.445.
+
 ## v0.103.0 (20 Dec 2026): the 12 days of Christmas alpha
 Mark, 19 Dec 2026: "plan a release for the 12 daYs of xmas - start with module and module/testing intro/tutorial only (say xmas eve) then 1,2,3 etc games per day for the 12 days. For those who complete the previous strp."
 - **`ccue.vassal.AlphaDays`**: a calendar of steps (s0 the module course on Christmas Eve, d1..d12 the days), each step's files encrypted with its own key and downloaded from the service (`POST /alpha/status`, `/alpha/file`; fairplay-service 0.6.21) into `<Vassal conf>/ccue-alpha/<module>/`, so play works offline. `sync(url, secret)` takes the calendar, the keys of open steps and the missing files; `lessonDone(...)` and `gameDone(url, secret, scenario, gameId, result)` report progress (a finished game counts only when the service's secure dice show it: label `[CODE] …`, enough rolls). `wrap(base)` reads the module's file, then its `.enc`, then the cached `.enc`. `last()` is the calendar kept from the last sync.
