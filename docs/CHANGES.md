@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.106.2 (20 Dec 2026): Have a code? only once signed in
+Mark, 20 Dec 2026: "in fact it should not even appear until the accout is logged in. perhaps mouseover sould just say \"Developer access\"".
+- **`AlphaDaysWindow`**: the Have a code? button shows only while signed in; its tooltip (`ui.alpha.haveCodeTip`) is "Developer access".
+- **Games:** bump. CCN takes it in 0.1.447.
+
 ## v0.106.1 (20 Dec 2026): "Have a code?" says no code is needed
 Mark, 20 Dec 2026: "mouseover code - should explain that it's not required and direct to discord - yes?"
 - **`AlphaAccess`, `AlphaDaysWindow`**: the Have a code? button's tooltip (`ui.alpha.haveCodeTip`): no code needed, sign in with Discord; a code is only for an invited group.

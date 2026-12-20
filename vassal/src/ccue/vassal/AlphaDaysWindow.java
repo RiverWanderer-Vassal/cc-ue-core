@@ -162,6 +162,10 @@ final class AlphaDaysWindow {
     String who = st != null && st.name != null ? t("ui.alpha.daysSignedIn", st.name) : signedOut ? t("ui.alpha.d.notSignedIn") : " ";
     footer.setText(who);
     sign.setVisible(st == null || st.name == null);
+    // Have a code? only once signed in (Mark, 20 Dec 2026: "it should not even appear until the account is logged in")
+    boolean in = st != null && st.name != null && !signedOut;
+    if (!in) codeRow.setVisible(false);
+    codeLink.setVisible(in && !codeRow.isVisible());
     body.revalidate(); body.repaint();
   }
 
