@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.106.4 (20 Dec 2026): the developer's file is a plain file
+Mark, 20 Dec 2026: "i'm not sure that the file needs to be hidden in the os sense of the word."
+- **`AlphaAccess.DEVELOPER_FILE`** is now `ccue-developer.txt` (seen in Finder); `.ccue-developer` still works.
+- **Games:** bump. CCN takes it in 0.1.447.
+
 ## v0.106.3 (20 Dec 2026): Have a code? for developers only
 Mark, 20 Dec 2026: "a hidden file that a developer (only me right now) establishes in the module's parent folder, and is not part of the distributed build".
 - **`AlphaAccess.developer()`**: true when `.ccue-developer` (`DEVELOPER_FILE`) sits beside the .vmod (or `-Dccue.developer=true` outside Vassal). In a days alpha, Have a code? shows only for a developer, and only once signed in. The file never ships; the service still checks every code.
