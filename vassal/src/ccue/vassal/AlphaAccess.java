@@ -98,7 +98,7 @@ public final class AlphaAccess {
   /** Help › Privacy's section for the 12 days alpha (Mark, 20 Dec 2026: "somewhere, I assume we mention privacy and
    *  discord needs?"); added while a days alpha runs ({@link AlphaDays}). */
   static final String PRIVACY_HEAD = "The 12 days alpha";
-  static final String PRIVACY = "To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (the battle and the result, checked against the game's secure dice). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027.";
+  static final String PRIVACY = "To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (which battle, and who won). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027.";
   /** The developer's file (Mark, 20 Dec 2026: "a hidden file that a developer establishes in the module's parent
    *  folder, and is not part of the distributed build"): with {@code ccue-developer.txt} beside the .vmod, a days alpha
    *  offers Have a code? (signed in). It only shows the button: the service still checks every code. */

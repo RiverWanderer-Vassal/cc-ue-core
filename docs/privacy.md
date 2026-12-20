@@ -46,7 +46,7 @@ These modules are made and run by Mark Benson, who is responsible for the inform
 
 **Server records.** Our server runs on Cloudflare. Like any website, it sees your internet address when the module contacts it; it uses it only to stop floods of requests and keeps it in its request logs for at most 3 days.
 
-**The 12 days alpha** (only in the alpha build). To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (the battle and the result, checked against the game's secure dice). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027.
+**The 12 days alpha** (only in the alpha build). To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (which battle, and who won). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027.
 
 **Why.** To keep games fair and to fix faults (legitimate interests).
 
