@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.106.0 (20 Dec 2026): the alpha says why Discord, and what it keeps
+Mark, 20 Dec 2026: "somewhere, I assume we mention privacy and discord needs ?"; "yes, please keep track of the deletion deadlines."
+- **`PrivacyNotice.addSection(headKey, textKey, enHead, enText)`**: a module part adds a section to Help › Privacy while it runs, before "Your data" (English until the game translates the keys).
+- **`AlphaDays`** adds "The 12 days alpha" (`ui.privacy.alphaHead`, `ui.privacy.alpha`): Discord sign-in, what the server keeps, deleted by 6 April 2027 (`docs/privacy.md`).
+- **`AlphaDaysWindow`**: a Privacy link in the foot; the sign-in card says why Discord (`ui.alpha.d.headSignIn` reworded: progress on any computer, each day after the one before).
+- **Games:** bump; translate `ui.privacy.alphaHead` and `ui.privacy.alpha` with the other `ui.privacy.*` keys. CCN takes it in 0.1.447. Check: `ccue.vassal.AlphaDaysTest`.
+
 ## v0.105.0 (20 Dec 2026): the 12 days window that does useful work
 Mark, 20 Dec 2026, of the days alpha's window: "this window is broken and fairly confusing and misleading as it stands. Nice idea but it needs to look better at actually do useful work! May be jazz it up with a Christmas themed C&C Nap look too. \"12 Days of C&C Napoleons on Vassal\" ????"; and "please consider \"fairplay\" an internal component. not something that users need to worry about."
 - **`AlphaDaysWindow`** (opened by `AlphaAccess.window` in a days alpha): a festive banner (deep green, snow, holly, gold title, the game's box cover), a card saying what to do next with the button that does it (Sign in with Discord / Start the course / Play <battle> / when the next day opens, with a countdown), then a tile per day: its name and date, its state, its battles by name (open days: a button each that opens it). Times in this computer's own time zone, from the step's `at` (fairplay-service 0.6.25; without it, the date only). Buttons stay in the foot (Have a code?, Sign in, Refresh, Close); the days scroll. Offline and server errors are plain words, never exception text. No player-facing text names the Fair Play service.

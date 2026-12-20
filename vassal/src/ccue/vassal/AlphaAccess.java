@@ -69,7 +69,7 @@ public final class AlphaAccess {
       { "ui.alpha.d.signInFirst", "Sign in with Discord to take part." },
       { "ui.alpha.d.notSignedIn", "Not signed in." },
       { "ui.alpha.d.notYet", "The alpha has not opened for this Discord account yet." },
-      { "ui.alpha.d.headSignIn", "Sign in with Discord to join the 12 days: your progress is kept with your account." },
+      { "ui.alpha.d.headSignIn", "Sign in with Discord to join the 12 days: your account keeps your progress on any computer, and each day opens once you have finished the one before." },
       { "ui.alpha.d.headCourse", "Your first step: the \"Using the module\" course. {0} of {1} lessons done; finish them all to open Day 1." },
       { "ui.alpha.d.startCourse", "Start the course" },
       { "ui.alpha.d.headGames", "Finish a game of Day {0} to open Day {2}: {1} to go." },
@@ -94,6 +94,10 @@ public final class AlphaAccess {
     };
     for (String[] e : s) EN.put(e[0], e[1]);
   }
+  /** Help › Privacy's section for the 12 days alpha (Mark, 20 Dec 2026: "somewhere, I assume we mention privacy and
+   *  discord needs?"); added while a days alpha runs ({@link AlphaDays}). */
+  static final String PRIVACY_HEAD = "The 12 days alpha";
+  static final String PRIVACY = "To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (the battle and the result, checked against the game's secure dice). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027.";
   public static String t(Strings strings, String key, Object... args) {
     String v = null;
     try { if (strings != null) v = strings.t(key, args); } catch (RuntimeException ignored) { }
