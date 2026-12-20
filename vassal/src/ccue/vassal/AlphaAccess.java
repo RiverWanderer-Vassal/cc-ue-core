@@ -146,6 +146,9 @@ public final class AlphaAccess {
    * the event thread. changed: run on the event thread when the keys held changed (to refresh a browser).
    */
   public static void checkAtStart(String module, Component near, Strings s, Runnable changed) {
+    // the days alpha: its window first, at every start (Mark, 20 Dec 2026: "where is the 12 Days of Christmas screen
+    // though?!? the is what should open proceedings"); the window itself asks the server and downloads the files
+    if (days != null) { SwingUtilities.invokeLater(() -> window(module, near, s, changed)); return; }
     new Thread(() -> {
       AlphaContent ac = AlphaContent.get();
       try { AccountIdentity.get().refresh(DiceService.url); } catch (Throwable e) { LOG.log(Level.FINE, "sign-in check", e); }
@@ -153,11 +156,9 @@ public final class AlphaAccess {
       java.util.List<String> before = ac.waves();
       AlphaDays d = days;
       try { if (d != null) d.sync(DiceService.url, secret()); else ac.refresh(DiceService.url, module, secret()); } catch (Throwable e) { LOG.log(Level.FINE, "alpha keys at start", e); }
-      ch = !before.equals(ac.waves());
-      // the days alpha opens its window while the tutorial step is not done (it says what to do); the waves alpha
-      // while nothing is open
-      AlphaDays.Status st = d == null ? null : d.last();
-      final boolean any = d == null ? !ac.waves().isEmpty() : st != null && !st.steps.isEmpty() && st.steps.get(0).done, c = ch;
+      ch = !before.equals(ac.waves()) || d != null && d.downloaded() > 0;   // new keys, or a battle's files came
+      // the waves alpha opens its window while nothing is open
+      final boolean any = d == null && !ac.waves().isEmpty(), c = ch;
       SwingUtilities.invokeLater(() -> {
         if (c && changed != null) changed.run();
         if (!any) window(module, near, s, changed);
