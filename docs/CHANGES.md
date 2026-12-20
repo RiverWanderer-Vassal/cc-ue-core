@@ -2,6 +2,14 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.109.0 (20 Dec 2026): wrong translations reported with the words shown and suggested
+Mark, 20 Dec 2026: "the feedback and bug report categories should probably have a section for translation - to show the defective sentence or phrase and it's suggested replacement - automation should verify the proposed translation in these cases."
+- **`TranslationReport`**: the language (Vassal's), two boxes (the words shown now, how they should read), and the issue text in a fixed layout (`MARK`, **Language**, **Shown now**, **Suggested**, **Note**) that the tracker's check reads (vassal-module-issues `translation-check.yml`). No relay change: it is the feedback's or request's text.
+- **`Feedback`**: category `translation` ("A translation is wrong") in both areas, before "An idea". **`IssueReporter`**: a third choice, "A translation is wrong", sent as a request titled `Translation (de: “…”)`.
+- **Strings** (English in core): `ui.feedback.kind.translation`, `ui.report.kindTranslation`, `ui.translate.intro`, `.shown`, `.suggested`, `.needBoth`, `.note`. Games add them in every language.
+- **The meaning** of a suggestion is judged by Claude when reports are triaged (Mark chose this over a paid AI step in the check); the check itself is free.
+- **Games:** bump and add the strings. CCN first.
+
 ## v0.108.0 (20 Dec 2026): a game's own banner on the 12 days window
 Mark, 20 Dec 2026: Santa Napoleon with a sack of boxes, the designer and publisher credited, links to GMT and Vassal, and how to play in your language.
 - **`AlphaAccess.DaysHost.bannerPanel()`** (default null): a component the window puts at its top in place of the drawn banner.
