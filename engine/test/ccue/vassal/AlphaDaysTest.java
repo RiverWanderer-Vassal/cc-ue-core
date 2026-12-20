@@ -76,6 +76,10 @@ public final class AlphaDaysTest {
       try { ad.gameDone(url, s, "B001", "nosuch", "x"); check(false, "an unknown game is refused"); }
       catch (DiceService.Refused r) { check(r.status == 400, "a game the service never saw: 400"); }
     } else System.out.println("(no -Dccue.diceUrl: the service part skipped)");
+    // Help › Privacy gains the alpha's section (before "Your data") once a days alpha runs (v0.106.0)
+    { String h = ccue.ui.PrivacyNotice.html(q -> q.equals("ui.privacy.rightsHead") ? "Your data" : q);
+      int i = h.indexOf("The 12 days alpha"), j = h.indexOf("Your data");
+      check(i > 0 && j > i && h.contains("6 April 2027"), "privacy notice has the alpha section, with its deletion date"); }
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     System.exit(fails == 0 ? 0 : 1);
   }

@@ -74,7 +74,9 @@ final class AlphaDaysWindow {
     JLabel cl = new JLabel(t("ui.alpha.code")); cl.setForeground(CREAM);
     JTextField code = new JTextField(18); ReadableButton join = new ReadableButton(t("ui.alpha.join"));
     codeRow.add(cl); codeRow.add(code); codeRow.add(join);
-    foot.add(footer, BorderLayout.CENTER); foot.add(buttons, BorderLayout.EAST); foot.add(codeRow, BorderLayout.SOUTH);
+    JPanel who = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)); who.setOpaque(false);
+    who.add(footer); who.add(Box.createHorizontalStrut(10)); who.add(ccue.ui.PrivacyNotice.link(k -> s == null ? k : s.t(k), CREAM));
+    foot.add(who, BorderLayout.CENTER); foot.add(buttons, BorderLayout.EAST); foot.add(codeRow, BorderLayout.SOUTH);
     root.add(foot, BorderLayout.SOUTH);
 
     codeLink.addActionListener(e -> { codeRow.setVisible(true); codeLink.setVisible(false); dialog.validate(); code.requestFocusInWindow(); });

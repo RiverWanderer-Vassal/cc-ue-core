@@ -28,6 +28,7 @@ Every game uses core's class; none keeps its own copy.
 - **The feedback email is remembered on the player's computer** (Java preferences `ccue/feedback`, shared by the UE modules), and cleared when the player empties the box.
 - **Contact is Help › Report an issue, Request** only (Mark, 18 Nov 2026): no email address or forum name is published.
 - Test-report game files stay private; problem-report files are public (`docs/reporting.md`).
+- **The 12 days alpha's progress is deleted by 6 April 2027** (Mark, 20 Dec 2026: "yes, please keep track of the deletion deadlines"): the service's `alpha_progress` rows (Discord account number and name, lessons finished, alpha games played). Its section (`ui.privacy.alphaHead`, `ui.privacy.alpha`) appears only while a days alpha runs (`PrivacyNotice.addSection`, from `AlphaDays`; v0.106.0). The project keeps a list of every deletion promise and its check.
 
 ## The notice (English)
 
@@ -44,6 +45,8 @@ These modules are made and run by Mark Benson, who is responsible for the inform
 **How it is used.** What you send is never sold. It is used only to improve the modules and to help you with what you reported, and, in anonymised form with nothing that identifies you, to share what is learned with the community of players.
 
 **Server records.** Our server runs on Cloudflare. Like any website, it sees your internet address when the module contacts it; it uses it only to stop floods of requests and keeps it in its request logs for at most 3 days.
+
+**The 12 days alpha** (only in the alpha build). To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (the battle and the result, checked against the game's secure dice). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027.
 
 **Why.** To keep games fair and to fix faults (legitimate interests).
 
