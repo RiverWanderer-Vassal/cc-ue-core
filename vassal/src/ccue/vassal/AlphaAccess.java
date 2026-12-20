@@ -61,6 +61,7 @@ public final class AlphaAccess {
       { "ui.alpha.daysOffline", "The server could not be asked ({0}): this is the calendar as last heard." },
       { "ui.alpha.introDays", "<html><body style='width:440px'>This is an open alpha test build. Sign in with Discord to take part: its scenarios open day by day for every tester signed in.</body></html>" },
       { "ui.alpha.haveCode", "Have a code?" },
+      { "ui.alpha.haveCodeTip", "<html>You don''t need a code: everyone can take part.<br>Sign in with Discord and you''re in.<br>A code is only for a group the organiser invited.</html>" },
       { "ui.alpha.daysRule", "A game counts once it is played to the end: then it counts for both players, against a friend or Bernabot." },
       { "ui.alpha.d.tagline", "Christmas Eve to Twelfth Night: a new day of battles every day" },
       { "ui.alpha.d.close", "Close" },
@@ -168,7 +169,7 @@ public final class AlphaAccess {
     // The days alpha is open to everyone signed in (Mark, 20 Dec 2026: "Why still the code???"): the invite code box
     // waits behind "Have a code?" (for a maintainer's dry run or an invited group).
     if (days != null) {
-      ReadableButton have = new ReadableButton(t(s, "ui.alpha.haveCode"));
+      ReadableButton have = new ReadableButton(t(s, "ui.alpha.haveCode")); have.setToolTipText(t(s, "ui.alpha.haveCodeTip"));
       row1.add(have); row2.setVisible(false);
       have.addActionListener(e -> { row2.setVisible(true); have.setVisible(false); java.awt.Window w = SwingUtilities.getWindowAncestor(p); if (w != null) w.pack(); code.requestFocusInWindow(); });
     }

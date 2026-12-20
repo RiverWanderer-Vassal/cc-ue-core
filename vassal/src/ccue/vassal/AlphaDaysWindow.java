@@ -68,7 +68,7 @@ final class AlphaDaysWindow {
     JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0)); buttons.setOpaque(false);
     sign = new ReadableButton(t("ui.alpha.signInButton"));
     ReadableButton refresh = new ReadableButton(t("ui.alpha.refresh")), close = new ReadableButton(t("ui.alpha.d.close"));
-    codeLink = new ReadableButton(t("ui.alpha.haveCode"));
+    codeLink = new ReadableButton(t("ui.alpha.haveCode")); codeLink.setToolTipText(t("ui.alpha.haveCodeTip"));
     buttons.add(codeLink); buttons.add(sign); buttons.add(refresh); buttons.add(close);
     codeRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0)); codeRow.setOpaque(false); codeRow.setVisible(false);
     JLabel cl = new JLabel(t("ui.alpha.code")); cl.setForeground(CREAM);

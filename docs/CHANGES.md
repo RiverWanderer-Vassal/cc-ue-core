@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.106.1 (20 Dec 2026): "Have a code?" says no code is needed
+Mark, 20 Dec 2026: "mouseover code - should explain that it's not required and direct to discord - yes?"
+- **`AlphaAccess`, `AlphaDaysWindow`**: the Have a code? button's tooltip (`ui.alpha.haveCodeTip`): no code needed, sign in with Discord; a code is only for an invited group.
+- **Games:** bump; translate the key if the game translates `ui.alpha.*`. CCN takes it in 0.1.447.
+
 ## v0.106.0 (20 Dec 2026): the alpha says why Discord, and what it keeps
 Mark, 20 Dec 2026: "somewhere, I assume we mention privacy and discord needs ?"; "yes, please keep track of the deletion deadlines."
 - **`PrivacyNotice.addSection(headKey, textKey, enHead, enText)`**: a module part adds a section to Help › Privacy while it runs, before "Your data" (English until the game translates the keys).
