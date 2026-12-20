@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.105.0 (20 Dec 2026): the 12 days window that does useful work
+Mark, 20 Dec 2026, of the days alpha's window: "this window is broken and fairly confusing and misleading as it stands. Nice idea but it needs to look better at actually do useful work! May be jazz it up with a Christmas themed C&C Nap look too. \"12 Days of C&C Napoleons on Vassal\" ????"; and "please consider \"fairplay\" an internal component. not something that users need to worry about."
+- **`AlphaDaysWindow`** (opened by `AlphaAccess.window` in a days alpha): a festive banner (deep green, snow, holly, gold title, the game's box cover), a card saying what to do next with the button that does it (Sign in with Discord / Start the course / Play <battle> / when the next day opens, with a countdown), then a tile per day: its name and date, its state, its battles by name (open days: a button each that opens it). Times in this computer's own time zone, from the step's `at` (fairplay-service 0.6.25; without it, the date only). Buttons stay in the foot (Have a code?, Sign in, Refresh, Close); the days scroll. Offline and server errors are plain words, never exception text. No player-facing text names the Fair Play service.
+- **`AlphaAccess.DaysHost`** (set `AlphaAccess.daysHost` with `days`): the game's title and banner picture, `scenarioName(code)`, `openCourse()`, `play(code)`. `AlphaDays.Step.at`.
+- **Games:** bump; set `daysHost` (CCN: title "12 Days of C&C Napoleonics on Vassal", box cover, catalogue names, the "module" course, the browser on the battle). Check: `ccue.vassal.AlphaDaysWindowShot` (xvfb-run).
+
 ## v0.104.0 (20 Dec 2026): the open alpha hides the invite code
 Mark, 20 Dec 2026, of the 12 days alpha made open to everyone signed in: "Why still the code???"
 - **`AlphaAccess`**: in a days alpha (`AlphaAccess.days` set) the window says it is an open alpha (`ui.alpha.introDays`) and the invite code box waits behind a **Have a code?** button (`ui.alpha.haveCode`), for a maintainer's dry run or an invited group. The waves alpha is unchanged.
