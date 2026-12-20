@@ -41,6 +41,7 @@ final class AlphaDaysWindow {
   private JDialog dialog; private JPanel body; private JLabel footer;
   private ReadableButton sign, codeLink; private JPanel codeRow;
   private volatile boolean signedOut;
+  private final boolean developer = AlphaAccess.developer();
 
   AlphaDaysWindow(String module, Component near, ccue.ui.Strings s, AlphaDays days, AlphaAccess.DaysHost host, Runnable changed) {
     this.module = module; this.near = near; this.s = s; this.days = days; this.host = host; this.changed = changed;
@@ -163,7 +164,7 @@ final class AlphaDaysWindow {
     footer.setText(who);
     sign.setVisible(st == null || st.name == null);
     // Have a code? only once signed in (Mark, 20 Dec 2026: "it should not even appear until the account is logged in")
-    boolean in = st != null && st.name != null && !signedOut;
+    boolean in = st != null && st.name != null && !signedOut && developer;   // and only for a developer (AlphaAccess.developer)
     if (!in) codeRow.setVisible(false);
     codeLink.setVisible(in && !codeRow.isVisible());
     body.revalidate(); body.repaint();
