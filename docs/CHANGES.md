@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.107.0 (20 Dec 2026): the 12 days battles shown in full before their day
+Mark, 20 Dec 2026: "Can't we just have the start (and any other game opening options) disabled for scenarios that are locked?"
+- **`AlphaDays`** downloads every step whose key came (service 0.6.28 sends all of them), not only the open ones.
+- **`AlphaDays.Status.open(day)`**: whether that day's battles may start. A game must list not-yet-open battles in full and refuse to start them (the service gives no credit for them).
+- **Games:** bump. CCN takes it in 0.1.450.
+
 ## v0.106.4 (20 Dec 2026): the developer's file is a plain file
 Mark, 20 Dec 2026: "i'm not sure that the file needs to be hidden in the os sense of the word."
 - **`AlphaAccess.DEVELOPER_FILE`** is now `ccue-developer.txt` (seen in Finder); `.ccue-developer` still works.

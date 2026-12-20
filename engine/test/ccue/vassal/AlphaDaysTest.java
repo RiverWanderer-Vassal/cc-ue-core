@@ -34,6 +34,7 @@ public final class AlphaDaysTest {
     check("Mark".equals(st.name) && st.today == 2 && st.steps.size() == 3, "the answer read: name, today, three steps");
     check(st.steps.get(1).open && !st.steps.get(1).done && st.steps.get(1).scenarios.contains("B001"), "Day 1 open, not done, with its scenario");
     check(st.next() == st.steps.get(2) && st.current() == st.steps.get(1), "next to open: Day 2; to finish now: Day 1");
+    check(st.open(0) && st.open(1) && !st.open(2) && !st.open(3) && !st.open(-1), "open(day): Christmas Eve and Day 1 may start, Day 2 not yet");
     check(st.keys.size() == 2 && !st.keys.containsKey("bad"), "only well-formed keys kept");
     check(AlphaDays.Json.parse("{\"a\":[1,2.5,\"x\\u00e7\\\"\"],\"b\":null,\"c\":false}").toString().equals("{a=[1.0, 2.5, xç\"], b=null, c=false}"), "the small JSON reader");
 
