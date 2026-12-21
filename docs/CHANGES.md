@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.111.0 (22 Dec 2026): Join a game from the 12 Days window
+Mark, 21 Dec 2026: "I think we'll need a join button here" (the 12 Days window).
+- **`AlphaAccess.DaysHost`**: `join()` (default null) and `joinLabel()`; when a game gives `join()`, **`AlphaDaysWindow`** shows a Join button in its foot, before Refresh, that closes the window and runs it. New string `ui.alpha.d.join` ("Join a game").
+- **`ui.alpha.d.course`** no longer names Roliça (a CCN battle in core text): "The "Using the module" course ({0} lessons)". Christmas Eve is lessons only.
+- **Games:** bump; give `join()` (CCN: its Join a game) and `joinLabel()` in the game's language. CCN takes it in 0.1.478.
+
 ## v0.110.0 (21 Dec 2026): live play against a legacy module, the common parts (`ccue.legacy`)
 Mark, 21 Dec 2026: "can you push v4 connector to core now, at least the common parts and kick it off for CCAUE / CCA v4.3 integration?" From CCN UE's v4 bridge (0.1.357-0.1.475). Design and split: `docs/legacy-bridge.md`.
 - **`V4Driver`** (abstract): the hidden legacy player's Vassal: started hidden and silent, random numbers steered for dice and draws, the dialog pump (seat, password, name; `answer` for the game's questions), helpers for pieces, maps, decks, piece menus, drags and buttons.
