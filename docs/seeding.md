@@ -3,6 +3,7 @@
 Source: `ccancients-ue` main **799c8a1** (0.1.3), which already includes CCSB's `LogIcons`, hand sizing (`GamePanel.HandBar.size`) and `clearSpot` (`BoardCanvas`). Packages: `ccue.engine`, `ccue.ui`, `ccue.vassal`. Compiles with `javac --release 11`.
 
 ## In core now
+- Live play against a legacy module (`ccue.legacy`, v0.110.0, from CCN's v4 bridge): `docs/legacy-bridge.md`.
 | File | From | Changes |
 |---|---|---|
 | `engine/…/Fair.java` | **CCN UE** `Fair` (CCA's service part never matched the service) | `SERVICE_MODULE` set by each module; test key property `ccue.diceKey`. Rules: `docs/fair-play.md` |
