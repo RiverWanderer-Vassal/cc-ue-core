@@ -2,6 +2,14 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.110.0 (21 Dec 2026): live play against a legacy module, the common parts (`ccue.legacy`)
+Mark, 21 Dec 2026: "can you push v4 connector to core now, at least the common parts and kick it off for CCAUE / CCA v4.3 integration?" From CCN UE's v4 bridge (0.1.357-0.1.475). Design and split: `docs/legacy-bridge.md`.
+- **`V4Driver`** (abstract): the hidden legacy player's Vassal: started hidden and silent, random numbers steered for dice and draws, the dialog pump (seat, password, name; `answer` for the game's questions), helpers for pieces, maps, decks, piece menus, drags and buttons.
+- **`V4Child`**: the hidden player's own Java command line (temporary home, silent sound classes from the module's `.bin` entries, memory). **`vassal/hush`**: the two silent sound classes' sources.
+- **`V4Rooms`**: connect under the legacy module's name, join a room and take its game, open and lock a room, the password file read once, the stand-in logger, who is in the room. **`V4RoomLoop`** with its `Bridge` interface: the loop in the room. **`V4Live`**: the room's log. **`V4Restore`** with `Reveals`: an undone reveal played again. **`V4RoomList`**: a legacy module's rooms on the server. **`VassalSave`**: reading legacy saves and logs, step by step.
+- **Games:** nothing to do on bumping. CCN keeps its own copies until after the 12 Days alpha opens; CCA builds its v4.3 bridge on these (thread "Connect CCA UE to v4.3 opponents").
+- Test: `ccue.legacy.V4BridgeTest`.
+
 ## v0.109.2 (20 Dec 2026): the 12 Days window wraps every text to its room
 Mark, 20 Dec 2026: "always wrap text or extend the window. never obscure text with a button or vice-versa" (the next-step card's words ran under Start the course).
 - **`AlphaDaysWindow`** sizes every text from the room it has (the list's width, the card less its button, a third of the row for a day tile), wraps battle names and long button labels, and draws itself again when the window's width changes; its smallest width fits its foot buttons.
