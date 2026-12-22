@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.112.0 (23 Dec 2026): each day's tile lists its own lessons
+Mark, 22 Dec 2026: "I do not see lessons available in the 12 days panel beyond christmas eve"; "for testing, i need to access them before the release".
+- **`AlphaAccess.DaysHost`**: `dayLessons(day)` ({ id, title, "done" or "" } each, default null), `lessonsAhead()` (a tester may open a day's lessons before it opens), `openLesson(id)`, `lessonsHeading()`. **`AlphaDaysWindow`** lists them under a day's battles, a link each while the day is open (or ahead). New string `ui.alpha.d.lessons` ("Lessons:").
+- **Games:** bump; give the four hooks. CCN shipped them in 0.1.481 from this branch before the tag.
+
 ## v0.111.0 (22 Dec 2026): Join a game from the 12 Days window
 Mark, 21 Dec 2026: "I think we'll need a join button here" (the 12 Days window).
 - **`AlphaAccess.DaysHost`**: `join()` (default null) and `joinLabel()`; when a game gives `join()`, **`AlphaDaysWindow`** shows a Join button in its foot, before Refresh, that closes the window and runs it. New string `ui.alpha.d.join` ("Join a game").
