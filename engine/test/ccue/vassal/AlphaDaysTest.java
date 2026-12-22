@@ -36,6 +36,12 @@ public final class AlphaDaysTest {
     check(st.next() == st.steps.get(2) && st.current() == st.steps.get(1), "next to open: Day 2; to finish now: Day 1");
     check(st.open(0) && st.open(1) && !st.open(2) && !st.open(3) && !st.open(-1), "open(day): Christmas Eve and Day 1 may start, Day 2 not yet");
     check(st.keys.size() == 2 && !st.keys.containsKey("bad"), "only well-formed keys kept");
+    check(st.earlyUpTo == 0 && st.earlyUntil == null && !st.early(1), "no early access unless the server says so");
+    AlphaDays.Status se = new AlphaDays.Status(json.substring(0, json.length() - 1) + ",\"early\":{\"upTo\":1,\"until\":\"2026-12-23T18:00:00Z\"}}");
+    check(se.earlyUpTo == 1 && "2026-12-23T18:00:00Z".equals(se.earlyUntil) && se.early(1) && !se.early(0) && !se.early(2), "early access by a code: up to Day 1, until 18:00 on 23 Dec");
+    AlphaDaysWindow w = new AlphaDaysWindow("CCNue", null, null, null, null, null);
+    String ok = w.codeOk(se), ok0 = w.codeOk(st);
+    check(ok.startsWith("✓ Code accepted.") && ok.contains("Day 1 · ") && ok.contains("23 Dec") && ok0.startsWith("✓ Code accepted.") && !ok0.contains("early"), "a code accepted: what it opens early and until when (Marc, 22 Dec 2026) — " + ok);
     check(AlphaDays.Json.parse("{\"a\":[1,2.5,\"x\\u00e7\\\"\"],\"b\":null,\"c\":false}").toString().equals("{a=[1.0, 2.5, xç\"], b=null, c=false}"), "the small JSON reader");
 
     Map<String, String> prefs = new HashMap<>();
