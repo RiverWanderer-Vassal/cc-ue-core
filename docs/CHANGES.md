@@ -8,6 +8,7 @@ Mark, 22 Dec 2026: "I do not see lessons available in the 12 days panel beyond c
 - **Have a code?** shows to everyone signed in, no longer only with the developer file (Mark, 22 Dec 2026: "I thought we reverted to enter a code for everyone, at least for this test exercise"); the service still checks each code.
 - **Translation** (Feedback… and Report an issue…): the category is called "Translation" and shows only when the module is in another language than English (Mark, 22 Dec 2026: "just \"Translation\" as a category"; "English is definitive"). The report still carries its language and the tracker's marker. Games: give their translations of `ui.feedback.kind.translation` and `ui.report.kindTranslation` the one word.
 - **Games:** bump; give the four hooks. CCN shipped them in 0.1.481 from this branch before the tag.
+- **`ui.alpha.daysRule`**'s English fallback no longer names a game's computer player ("against a friend or the computer"); a game that has one names it in its own strings (CCN: Bernabotte, Mark 22 Dec 2026).
 
 ## v0.111.0 (22 Dec 2026): Join a game from the 12 Days window
 Mark, 21 Dec 2026: "I think we'll need a join button here" (the 12 Days window).
