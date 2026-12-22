@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.112.1 (23 Dec 2026): the 12 Days window with no internet
+Mark, 22 Dec 2026: "\"Asking the server\" - you mean \"Initialising....\"? An error will ok if no internet access, right?"
+- **`ui.alpha.checking`** reads "Initialising…" (core's English). A game whose strings carry the key should reword it in every language.
+- **No server, nothing heard before:** the next-step card's heading is the reason ("The server can't be reached just now. Check your internet connection, then press Refresh."), no longer "Initialising…" above it. While it asks, the heading is "Initialising…" once (it was shown twice). Measured in real Vassal: the message shows about 1 s after the window when there is no connection, about 25 s when a server accepts and never answers; Refresh tries again, Close leaves the module open.
+- **Games:** bump; nothing else to do.
+
 ## v0.112.0 (23 Dec 2026): each day's tile lists its own lessons
 Mark, 22 Dec 2026: "I do not see lessons available in the 12 days panel beyond christmas eve"; "for testing, i need to access them before the release".
 - **`AlphaAccess.DaysHost`**: `dayLessons(day)` ({ id, title, "done" or "" } each, default null), `lessonsAhead()` (a tester may open a day's lessons before it opens), `openLesson(id)`, `lessonsHeading()`. **`AlphaDaysWindow`** lists them under a day's battles, a link each while the day is open (or ahead). New string `ui.alpha.d.lessons` ("Lessons:").
