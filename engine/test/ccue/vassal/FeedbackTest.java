@@ -85,7 +85,7 @@ public final class FeedbackTest {
     check(blk.contains("**Note:**\n\neine Notiz"), "translation note");
     check(TranslationReport.fence("a ```` b").startsWith("`````text"), "fence longer than the words' backticks");
     check(Feedback.translationTitle(blk).equals("de: \u201cÖffne die Einstellungen\u201d"), "translation title: " + Feedback.translationTitle(blk));
-    check(Feedback.title(Feedback.CATALOGUE, Feedback.TRANSLATION, blk).endsWith("(A translation is wrong): de: \u201cÖffne die Einstellungen\u201d"), "feedback title for a translation");
+    check(Feedback.title(Feedback.CATALOGUE, Feedback.TRANSLATION, blk).endsWith("(Translation): de: \u201cÖffne die Einstellungen\u201d"), "feedback title for a translation");
     for (String[] e : TranslationReport.EN) check(Feedback.EN.containsKey(e[0]) && IssueReporter.EN.containsKey(e[0]), "English for " + e[0]);
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);

@@ -62,7 +62,7 @@ public final class AlphaAccess {
       { "ui.alpha.introDays", "<html><body style='width:440px'>This is an open alpha test build. Sign in with Discord to take part: its scenarios open day by day for every tester signed in.</body></html>" },
       { "ui.alpha.haveCode", "Have a code?" },
       { "ui.alpha.haveCodeTip", "Developer access" },
-      { "ui.alpha.daysRule", "A game counts once it is played to the end: then it counts for both players, against a friend or Bernabot." },
+      { "ui.alpha.daysRule", "A game counts once it is played to the end: then it counts for both players, against a friend or the computer." },
       { "ui.alpha.d.tagline", "Christmas Eve to Twelfth Night: a new day of battles every day" },
       { "ui.alpha.d.close", "Close" },
       { "ui.alpha.d.offline", "Offline: this is the calendar as last seen. It updates when the server can be reached." },
@@ -89,10 +89,17 @@ public final class AlphaAccess {
       { "ui.alpha.d.stateAfter", "Opens when the day before is done" },
       { "ui.alpha.d.course", "The \"Using the module\" course ({0} lessons)" },
       { "ui.alpha.d.join", "Join a game" },
+      { "ui.alpha.d.lessons", "Lessons:" },
       { "ui.alpha.d.soon", "any moment now" },
       { "ui.alpha.d.inDays", "in {0} d {1} h" },
       { "ui.alpha.d.inHours", "in {0} h {1} min" },
       { "ui.alpha.d.inMinutes", "in {0} min" },
+      // a code entered, and who is signed in (Marc, tester, 22 Dec 2026: no sign the code worked; v0.112.0)
+      { "ui.alpha.d.codeOk", "✓ Code accepted." },
+      { "ui.alpha.d.codeOkEarly", "✓ Code accepted. Until {0} you can play {1} early, each day once the day before is done. Those days say \"early\" below." },
+      { "ui.alpha.d.codeOkSame", "✓ Code accepted. Your days are shown below." },
+      { "ui.alpha.d.stateEarlyOpen", "Open early for you. {0}" },
+      { "ui.alpha.d.stateEarly", "Opens early for you once the day before is done (until {0})" },
     };
     for (String[] e : s) EN.put(e[0], e[1]);
   }
@@ -140,6 +147,15 @@ public final class AlphaAccess {
     default Runnable join() { return null; }
     /** The Join button's words in the game's language, or null for ui.alpha.d.join. */
     default String joinLabel() { return null; }
+    /** The lessons a day brings besides its battles, in order: { id, title, "done" or "" } each, or null (v0.112.0; Mark,
+     *  22 Dec 2026: "I do not see lessons available in the 12 days panel beyond christmas eve"). day: 1 for the first day. */
+    default java.util.List<String[]> dayLessons(int day) { return null; }
+    /** Whether this player may open a lesson of a day not open yet (a tester with a code), so its link works. */
+    default boolean lessonsAhead() { return false; }
+    /** Opens one lesson. */
+    default void openLesson(String id) { }
+    /** The heading over a day's lessons in the game's language, or null for ui.alpha.d.lessons. */
+    default String lessonsHeading() { return null; }
   }
   /** The game's side of the days window (set with {@link #days}), or null. */
   public static volatile DaysHost daysHost;
