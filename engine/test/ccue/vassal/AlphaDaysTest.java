@@ -35,6 +35,9 @@ public final class AlphaDaysTest {
     check(st.steps.get(1).open && !st.steps.get(1).done && st.steps.get(1).scenarios.contains("B001"), "Day 1 open, not done, with its scenario");
     check(st.next() == st.steps.get(2) && st.current() == st.steps.get(1), "next to open: Day 2; to finish now: Day 1");
     check(st.open(0) && st.open(1) && !st.open(2) && !st.open(3) && !st.open(-1), "open(day): Christmas Eve and Day 1 may start, Day 2 not yet");
+    // the early code ended (23 Dec, 18:00 to 22:00 UK): nothing open yet, Christmas Eve and Day 1 already done: wait for Day 2
+    AlphaDays.Status sd = new AlphaDays.Status(json.replace("\"open\":true", "\"open\":false").replace("\"done\":false,\"lessons\":[],\"scenarios\":[\"B001\"]", "\"done\":true,\"lessons\":[],\"scenarios\":[\"B001\"]"));
+    check(sd.current() == null && sd.steps.get(0).done && sd.steps.get(1).done && sd.next() == sd.steps.get(2), "days done before they open: the next day not done is the one to wait for (Day 2)");
     check(st.keys.size() == 2 && !st.keys.containsKey("bad"), "only well-formed keys kept");
     check(st.earlyUpTo == 0 && st.earlyUntil == null && !st.early(1), "no early access unless the server says so");
     AlphaDays.Status se = new AlphaDays.Status(json.substring(0, json.length() - 1) + ",\"early\":{\"upTo\":1,\"until\":\"2026-12-23T18:00:00Z\"}}");
