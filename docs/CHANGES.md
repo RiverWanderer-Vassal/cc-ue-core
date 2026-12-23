@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.113.0 (23 Dec 2026): pictures sharp on scaled screens
+Mark, 23 Dec 2026: "Fix the rest of the blurriness in core" (after CCN UE's blurry Personality card, PRs 212 and 213 there).
+- **`ccue.ui.SharpIcon`** (new): `of(im, w, h)`, `of(im, small)`, `high(im, h)`, `disabled(im, w, h)`. The same size on the page and the same pixels at 100% as `new ImageIcon(im.getScaledInstance(w, h, SCALE_SMOOTH))`; on a 125-200% screen it draws a copy made once from the full art at the screen's own size, so it is sharp and no slower.
+- **Used in core:** the Start Screen and About pictures (`FrontDoor`), the box covers (`Boxes.coverLabel`), the card chooser's cards and their greyed copies (`CardChooser`), the hover card (`Magnifier.card`), Vassal's logo in the About footer (`ModuleAbout`).
+- **Games:** bump; nothing else to do. Use `SharpIcon` wherever a picture is shown smaller than its art (CCN replaces its own copy with this one).
+- Test: `ccue.ui.SharpIconTest`.
+
 ## v0.112.1 (23 Dec 2026): the 12 Days window with no internet
 Mark, 22 Dec 2026: "\"Asking the server\" - you mean \"Initialising....\"? An error will ok if no internet access, right?"
 - **`ui.alpha.checking`** reads "Initialising…" (core's English). A game whose strings carry the key should reword it in every language.
