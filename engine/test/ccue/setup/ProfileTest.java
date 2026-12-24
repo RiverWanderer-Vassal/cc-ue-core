@@ -25,6 +25,13 @@ public class ProfileTest {
     check(Profile.BoardHelp.values()[0] == Profile.BoardHelp.CLEAN && Profile.Show.values()[0] == Profile.Show.BRISK && Profile.decode("show=NONE").show == Profile.Show.BRISK && Profile.Sound.values()[0] == Profile.Sound.OFF
         && Profile.Automation.values()[2] == Profile.Automation.FULL && Profile.Units.values()[0] == Profile.Units.LABELS, "every page: closest to the board game first, most help last (Mark, 19 Dec 2026)");
     check(Profile.decode(null).equals(d) && Profile.decode("skipped").equals(d), "empty or skipped: defaults");
+    // the boxes owned (Mark, 24 Dec 2026)
+    check(d.owned.isEmpty() && !d.ownedAsked, "no boxes, not asked, by default");
+    Profile o = new Profile(); o.owned.add(0); o.owned.add(5); o.owned.add(1); o.ownedAsked = true;
+    Profile o2 = Profile.decode(o.encode());
+    check(o2.ownedAsked && o2.owned.toString().equals("[0, 1, 5]") && o.encode().contains("owned=0,1,5"), "boxes kept: " + o.encode());
+    check(Profile.decode("owned=0,x,99999,3;ownedAsked=true").owned.toString().equals("[0, 3]"), "odd box values ignored");
+    check(Profile.decode("automation=FULL").owned.isEmpty() && !Profile.decode("automation=FULL").ownedAsked, "an answer from before v0.114.0 has not been asked");
     // every word the pages use has English
     List<String> keys = new ArrayList<>(Arrays.asList("setup.title", "setup.welcome.text", "setup.step", "setup.aboutButton", "setup.summary.head"));
     for (Enum<?>[] vs : new Enum<?>[][] { Profile.Experience.values(), Profile.Style.values(), Profile.Automation.values(), Profile.BoardHelp.values(), Profile.Show.values(), Profile.Units.values(), Profile.Opponent.values(), Profile.Screen.values() })
