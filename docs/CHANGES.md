@@ -2,6 +2,16 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.114.0 (24 Dec 2026): Quick setup asks which GMT boxes the player owns
+Mark, 24 Dec 2026: GMT asks that at least one player in each game owns the game ("One player"); "How about a setup question in which expansions they own?".
+- **`QuickSetupGame.boxes()`** (default empty): the game's boxes, in its own order (CCN: Base Game, Expansions #1-7). Non-empty adds the page **"Which of these boxes do you own?"** after Experience, a tick per box.
+- **`Profile.owned`** (box indices) and **`Profile.ownedAsked`**, stored with the other answers. Answers stored before this release read as not asked.
+- **`QuickSetup.boxesDialog(owner, game, strings, done)`**: the boxes page on its own (one page, Save only; the game's settings are not applied). `done` gets the profile, or null when closed.
+- **`QuickSetupLink.owned()`** (null until asked), **`askBoxesAtStart(game)`**, **`askBoxes(owner, game, then)`** (stores only the boxes).
+- New strings `setup.boxes.head`, `.text`, `.note`, `.step`, `.title`, `.save`, `setup.field.owned`, `setup.field.ownedAsked`: copy them into every language.
+- **Games:** bump. A game with GMT boxes gives `boxes()` and decides what an unanswered or partial answer locks (CCN: solo and computer battles; never a registered 12 Days tester). Games without boxes do nothing.
+- Tests: `ccue.setup.ProfileTest`, `ccue.ui.QuickSetupTest` (xvfb-run), `ccue.vassal.QuickSetupLinkTest`.
+
 ## v0.113.0 (23 Dec 2026): pictures sharp on scaled screens
 Mark, 23 Dec 2026: "Fix the rest of the blurriness in core" (after CCN UE's blurry Personality card, PRs 212 and 213 there).
 - **`ccue.ui.SharpIcon`** (new): `of(im, w, h)`, `of(im, small)`, `high(im, h)`, `disabled(im, w, h)`. The same size on the page and the same pixels at 100% as `new ImageIcon(im.getScaledInstance(w, h, SCALE_SMOOTH))`; on a 125-200% screen it draws a copy made once from the full art at the screen's own size, so it is sharp and no slower.

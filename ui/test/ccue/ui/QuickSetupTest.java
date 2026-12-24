@@ -216,6 +216,38 @@ public class QuickSetupTest {
     click(q6, "setup.skip"); idle();
     GraphicsPower.setMode(GraphicsPower.Mode.AUTO);
 
+    // the boxes the player owns (Mark, 24 Dec 2026): a page after Experience where the game names its boxes
+    {
+      Game bg = new Game() { public java.util.List<String> boxes() { return Arrays.asList("Base Game", "Expansion #1", "Expansion #5"); } };
+      Profile[] bgot = { null }; JDialog[] bd = new JDialog[1];
+      SwingUtilities.invokeAndWait(() -> bd[0] = QuickSetup.dialog(null, null, bg, s, null, null, p -> bgot[0] = p));
+      idle(); QuickSetup bq = (QuickSetup) bd[0].getContentPane();
+      check(bq.pages.indexOf("boxes") == bq.pages.indexOf("experience") + 1, "boxes after Experience: " + bq.pages);
+      check(!q.pages.contains("boxes"), "no boxes page for a game that names none");
+      SwingUtilities.invokeAndWait(() -> bq.go(bq.pages.indexOf("boxes"))); idle();
+      check(QuickSetup.named(bq, "setup.boxes.0") instanceof JCheckBox && QuickSetup.named(bq, "setup.boxes.2") instanceof JCheckBox && QuickSetup.named(bq, "setup.boxes.3") == null, "a tick for each box");
+      check(!((JCheckBox) QuickSetup.named(bq, "setup.boxes.0")).isSelected(), "nothing ticked at first");
+      if (shots != null) shot(bd[0], shots + "-boxes.png");
+      click(bq, "setup.boxes.0"); click(bq, "setup.boxes.2"); idle();
+      SwingUtilities.invokeAndWait(() -> bq.go(bq.pages.size() - 1)); idle();
+      check(QuickSetup.named(bq, "setup.summary.owned") != null && QuickSetup.named(bq, "setup.summary.ownedAsked") == null, "summary lists the boxes, not the asked flag");
+      click(bq, "setup.next"); idle();
+      check(bgot[0] != null && bgot[0].owned.toString().equals("[0, 2]") && bgot[0].ownedAsked, "boxes applied: " + (bgot[0] == null ? null : bgot[0].owned));
+      // the question on its own, for a player who answered the Quick setup before it was asked
+      Profile[] one = { null }; JDialog[] od = new JDialog[1];
+      SwingUtilities.invokeAndWait(() -> od[0] = QuickSetup.boxesDialog(null, bg, s, p -> one[0] = p));
+      idle(); QuickSetup oq = (QuickSetup) od[0].getContentPane();
+      check(oq.pages.equals(Collections.singletonList("boxes")) && !oq.skip.isVisible() && !oq.back.isVisible() && "Save".equals(oq.next.getText()), "one page, Save only: " + oq.pages + " " + oq.next.getText());
+      check(od[0].getHeight() <= 875 && od[0].getWidth() <= 720, "inside the benchmark: " + od[0].getSize());
+      if (shots != null) shot(od[0], shots + "-boxes-alone.png");
+      int before = bg.applies;
+      click(oq, "setup.boxes.1"); click(oq, "setup.next"); idle();
+      check(one[0] != null && one[0].owned.toString().equals("[1]") && one[0].ownedAsked && bg.applies == before, "saved, nothing applied to the game");
+      Profile[] closed = { new Profile() };
+      SwingUtilities.invokeAndWait(() -> od[0] = QuickSetup.boxesDialog(null, bg, s, p -> closed[0] = p)); idle();
+      SwingUtilities.invokeAndWait(() -> od[0].dispose()); idle();
+      check(closed[0] == null, "closed: null");
+    }
     System.out.println(bad == 0 ? "ALL OK" : bad + " FAILED");
     System.exit(bad == 0 ? 0 : 1);
   }
