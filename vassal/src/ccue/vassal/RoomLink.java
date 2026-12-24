@@ -305,6 +305,11 @@ public final class RoomLink {
     /** The Discord sign-in page to open in the browser; Discord sends the player back to the service, which links them. */
     public static String linkUrl(String serviceUrl, String secret) throws Exception { return String.valueOf(obj(service(serviceUrl, "/players/link", body(secret))).get("url")); }
     public static Notes unlink(String serviceUrl, String secret) throws Exception { return of(obj(service(serviceUrl, "/players/unlink", body(secret)))); }
+    /** Remove me and my data (service 0.6.48): the account and everything kept with it go, on every computer. Throws
+     *  {@link DiceService.Refused} 409 while the account holds a seat in an unfinished turn-based game. */
+    public static void forget(String serviceUrl, String secret) throws Exception {
+      Map<String, Object> b = body(secret); b.put("confirm", "forget"); service(serviceUrl, "/players/forget", b);
+    }
     /** The mode a new game uses: "dm", "channel" or "none". */
     public static Notes defaultMode(String serviceUrl, String secret, String mode) throws Exception {
       Map<String, Object> b = body(secret); b.put("defaultMode", mode); return of(obj(service(serviceUrl, "/players/prefs", b)));
