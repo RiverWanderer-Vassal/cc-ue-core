@@ -28,7 +28,7 @@ Every game uses core's class; none keeps its own copy.
 - **The feedback email is remembered on the player's computer** (Java preferences `ccue/feedback`, shared by the UE modules), and cleared when the player empties the box.
 - **Contact is Help › Report an issue, Request** only (Mark, 18 Nov 2026): no email address or forum name is published.
 - Test-report game files stay private; problem-report files are public (`docs/reporting.md`).
-- **The 12 days alpha's progress is deleted by 6 April 2027** (Mark, 20 Dec 2026: "yes, please keep track of the deletion deadlines"): the service's `alpha_progress` rows (Discord account number and name, lessons finished, alpha games played). Its section (`ui.privacy.alphaHead`, `ui.privacy.alpha`) appears only while a days alpha runs (`PrivacyNotice.addSection`, from `AlphaDays`; v0.106.0). The project keeps a list of every deletion promise and its check.
+- **The 12 days alpha's progress goes with the account after a year without use** (Mark, 24 Dec 2026: "The deletion - after a year of no use, fine. And that will apply to existing users"; until then, 6 April 2027): the service's `alpha_progress` rows (Discord account number and name, lessons finished, alpha games played, the GMT boxes owned) and `alpha_members` rows go when the daily job forgets the account (fairplay 0.6.47). Its section (`ui.privacy.alphaHead`, `ui.privacy.alpha`) appears only while a days alpha runs (`PrivacyNotice.addSection`, from `AlphaDays`; v0.106.0). The project keeps a list of every deletion promise and its check.
 
 ## The notice (English)
 
@@ -46,7 +46,7 @@ These modules are made and run by Mark Benson, who is responsible for the inform
 
 **Server records.** Our server runs on Cloudflare. Like any website, it sees your internet address when the module contacts it; it uses it only to stop floods of requests and keeps it in its request logs for at most 3 days.
 
-**The 12 days alpha** (only in the alpha build). To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (which battle, and who won). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027.
+**The 12 days alpha** (only in the alpha build). To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (which battle, and who won), and the GMT boxes you say you own. It is used only to open your days and to see how the test is going, never shared, and deleted, with your account, after a year in which you have not used it.
 
 **Why.** To keep games fair and to fix faults (legitimate interests).
 
