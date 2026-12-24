@@ -8,6 +8,12 @@ Mark, 24 Dec 2026: "I need a user-friendly summary of the policy with the option
 - **The 12 Days section** (`AlphaAccess.PRIVACY`): its progress goes with the account after a year without use (service 0.6.52), not on 6 April 2027.
 - **Quick setup text:** a line break in a game's text starts a new line.
 
+## v0.114.1 (24 Dec 2026): the 12 Days window no longer holds the module up
+Mark, 24 Dec 2026 (CCN 0.1.511): "disables all the menus until 12 days is closed, but allows \"About\" but that popup appears below 12days and the About window buttons not useable".
+- **`AlphaDaysWindow`** is modeless: the menus work while it shows, and what they open (About, Settings, Help, a report) comes up in front of it, usable. One window at a time: the menu (Tools › Alpha access…) brings the open one forward and refreshes it.
+- **`AlphaAccess.closeDays()`** (new): closes the window if it shows. **Games:** bump, and call it when a battle comes on screen (started, opened or joined from a menu), so the window is not left over the battlefield. A game's own buttons that closed the window because it was modal (CCN's Lessons) may keep doing so.
+- Test: `ccue.vassal.AlphaDaysModelessTest` (xvfb-run).
+
 ## v0.114.0 (24 Dec 2026): Quick setup asks which GMT boxes the player owns
 Mark, 24 Dec 2026: GMT asks that at least one player in each game owns the game ("One player"); "How about a setup question in which expansions they own?".
 - **`QuickSetupGame.boxes()`** (default empty): the game's boxes, in its own order (CCN: Base Game, Expansions #1-7). Non-empty adds the page **"Which of these boxes do you own?"** after Experience, a tick per box.
