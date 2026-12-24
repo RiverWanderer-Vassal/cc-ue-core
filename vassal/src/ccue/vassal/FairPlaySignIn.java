@@ -60,6 +60,12 @@ public final class FairPlaySignIn {
       { "ui.signin.browser", "<html><body style='width:420px'>Discord's own sign-in page opens in your <b>web browser</b>, not in the Discord app. If it asks for your Discord password and you don't have it to hand, choose <b>Log in with QR Code</b> there and scan the code with the Discord app on your phone.</body></html>" },
       { "ui.signin.close", "Close" },
       { "ui.signin.failed", "The server could not be asked ({0})." },
+      { "ui.signin.forget", "Remove me and my data…" },
+      { "ui.signin.forgetAsk", "<html><body style='width:420px'><b>Remove you and everything the server keeps about you?</b><br><br>Your player name, your Discord name and id, your sign-in on every computer, your invitations, your 12 Days progress and the GMT boxes you said you own are deleted, and your name comes off the seats of your turn-based games. Your opponents keep their record of the secure dice, without your name. This cannot be undone. You can sign in again later as a new player.</body></html>" },
+      { "ui.signin.forgetYes", "Remove me" },
+      { "ui.signin.forgetNo", "Keep my data" },
+      { "ui.signin.forgetGames", "You still have turn-based games in progress. Finish or leave them first, then remove your data: a game also ends by itself 60 days after its last move." },
+      { "ui.signin.forgetDone", "Removed. The server keeps nothing about you now." },
       { "ui.signin.why", "<html><body style='width:420px;color:#555'>Fair Play dice use your Discord account to know who started a game. Only your Discord name and id are kept, never your Vassal name or password. Unlink signs this account out on every computer.</body></html>" },
       { "ui.fairplay.secureTitle", "Fair Play dice" },
       { "ui.fairplay.signInAsk", "Fair Play dice in this module need you to sign in with Discord (Tools › Sign in with Discord…). For now this game's rolls are made on this computer and marked as not secured (⚠). Sign in now, and your next games use Fair Play dice again." },
@@ -125,11 +131,15 @@ public final class FairPlaySignIn {
     c.gridx = 0; c.gridy = 0; c.anchor = GridBagConstraints.WEST; c.insets = new Insets(4, 4, 4, 4); c.fill = GridBagConstraints.HORIZONTAL;
     JLabel status = new JLabel(t(s, "ui.signin.checking"));
     ReadableButton link = new ReadableButton(t(s, "ui.signin.link")), unlink = new ReadableButton(t(s, "ui.signin.unlink")), refresh = new ReadableButton(t(s, "ui.signin.refresh"));
-    link.setEnabled(false); unlink.setEnabled(false);
+    // Remove me and my data (v0.115.0; Mark, 24 Dec 2026: "a remove option ... deletes all your data"): works from any
+    // computer that was signed in, even when the Discord account itself is gone
+    ReadableButton forget = new ReadableButton(t(s, "ui.signin.forget"));
+    link.setEnabled(false); unlink.setEnabled(false); forget.setEnabled(false);
     JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0)); row.add(link); row.add(unlink); row.add(refresh);
     // said before the button is pressed (Marc, tester, 22 Dec 2026: the browser asked for a password he had forgotten, as
     // he always uses the Discord app)
     p.add(status, c); c.gridy++; p.add(new JLabel(t(s, "ui.signin.browser")), c); c.gridy++; p.add(row, c); c.gridy++; p.add(new JLabel(t(s, "ui.signin.why")), c);
+    JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0)); row2.add(forget); c.gridy++; p.add(row2, c);
     // the secret of the identity new seats are taken with: the account's when signed in, else this computer's own
     final java.util.function.Supplier<String> secret = () -> AccountIdentity.serviceSecret(ai.current());
     Runnable load = () -> new Thread(() -> {
@@ -139,9 +149,9 @@ public final class FairPlaySignIn {
         SwingUtilities.invokeLater(() -> {
           String who = n.name != null ? n.name : n.discordName;
           status.setText(!n.enabled ? t(s, "ui.signin.notSetUp") : n.linked ? t(s, "ui.signin.signedInAs", who == null ? "?" : who) : t(s, "ui.signin.notSignedIn"));
-          link.setEnabled(n.enabled && !n.linked); unlink.setEnabled(n.linked);
+          link.setEnabled(n.enabled && !n.linked); unlink.setEnabled(n.linked); forget.setEnabled(n.linked);
         });
-      } catch (Exception e) { SwingUtilities.invokeLater(() -> { status.setText(t(s, "ui.signin.failed", reason(e))); link.setEnabled(false); unlink.setEnabled(false); }); }
+      } catch (Exception e) { SwingUtilities.invokeLater(() -> { status.setText(t(s, "ui.signin.failed", reason(e))); link.setEnabled(false); unlink.setEnabled(false); forget.setEnabled(false); }); }
     }, "ccue-signin").start();
     Window owner = near == null ? null : near instanceof Window ? (Window) near : SwingUtilities.getWindowAncestor(near);
     final JDialog dialog = new JDialog(owner, t(s, "ui.signin.title"), Dialog.ModalityType.APPLICATION_MODAL);
@@ -160,7 +170,7 @@ public final class FairPlaySignIn {
           if (n.linked && seen.compareAndSet(false, true)) SwingUtilities.invokeLater(() -> {
             watch.stop();
             String who = n.name != null ? n.name : n.discordName;
-            status.setText(t(s, "ui.signin.signedInAs", who == null ? "?" : who)); link.setEnabled(false); unlink.setEnabled(true);
+            status.setText(t(s, "ui.signin.signedInAs", who == null ? "?" : who)); link.setEnabled(false); unlink.setEnabled(true); forget.setEnabled(true);
             javax.swing.Timer shut = new javax.swing.Timer(1800, x -> dialog.dispose()); shut.setRepeats(false); shut.start();
           });
         } catch (Exception e) { LOG.log(Level.FINE, "sign-in watch", e); }
@@ -175,6 +185,24 @@ public final class FairPlaySignIn {
       try { RoomLink.Notes.unlink(url, secret.get()); ai.signedOut(); } catch (Exception ex) { LOG.log(Level.INFO, "unlink", ex); }
       load.run();
     }, "ccue-signin").start());
+    forget.addActionListener(e -> {
+      Object[] options = { t(s, "ui.signin.forgetNo"), t(s, "ui.signin.forgetYes") };   // keeping is the default
+      int a = JOptionPane.showOptionDialog(forget, t(s, "ui.signin.forgetAsk"), t(s, "ui.signin.forget"),
+          JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, null, options, options[0]);
+      if (a != 1) return;
+      forget.setEnabled(false);
+      new Thread(() -> {
+        String said;
+        try { RoomLink.Notes.forget(url, secret.get()); ai.signedOut(); said = t(s, "ui.signin.forgetDone"); }
+        catch (DiceService.Refused r) {
+          said = r.status == 409 ? t(s, "ui.signin.forgetGames") : t(s, "ui.signin.failed", reason(r));
+        }
+        catch (Exception ex) { LOG.log(Level.INFO, "forget", ex); said = t(s, "ui.signin.failed", reason(ex)); }
+        final String msg = said;
+        SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(forget, msg, t(s, "ui.signin.forget"), JOptionPane.INFORMATION_MESSAGE));
+        load.run();
+      }, "ccue-signin-forget").start();
+    });
     refresh.addActionListener(e -> load.run());
     load.run();
     final boolean was = ai.signedIn();

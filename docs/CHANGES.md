@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## Next (held for Mark's yes): Remove me and my data
+Mark, 24 Dec 2026: "a remove option- so that removing yourself from discord link, deletes all your data".
+- **Sign in with Discord… gets "Remove me and my data…"** (enabled while signed in). It asks first, with "Keep my data" as the default, then calls the service's `/players/forget` (fairplay 0.6.48) through `RoomLink.Notes.forget`. The account and everything kept with it go, and every computer is signed out. While the player has turn-based games in progress, it says to finish or leave them first.
+- Games: copy the new `ui.signin.forget*` keys into every language file (six keys).
+- Ship it only once fairplay 0.6.48 is live: an older service answers 404.
+
 ## v0.114.0 (24 Dec 2026): Quick setup asks which GMT boxes the player owns
 Mark, 24 Dec 2026: GMT asks that at least one player in each game owns the game ("One player"); "How about a setup question in which expansions they own?".
 - **`QuickSetupGame.boxes()`** (default empty): the game's boxes, in its own order (CCN: Base Game, Expansions #1-7). Non-empty adds the page **"Which of these boxes do you own?"** after Experience, a tick per box.
