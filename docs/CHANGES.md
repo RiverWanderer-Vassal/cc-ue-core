@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.116.0 (25 Dec 2026): Sign in with Discord says which module it starts from
+Mark, 25 Dec 2026: players who join the Vassal Integration Services Discord server from a module get that module's role.
+- **`FairPlaySignIn` sends the module** (`Fair.SERVICE_MODULE`) with `POST /players/link` (new `RoomLink.Notes.linkUrl(url, secret, module)`; the two-argument form stays). The service (0.6.59) then sends the signed-in page's "Join the Discord server" link to that module's own invite, which gives its role. Nothing for a game to do but bump; earlier copies are matched on what their account has played, else Napoleonics.
+
 ## v0.115.0 (24 Dec 2026): Privacy in short; kept with your Discord sign-in for a year without use
 Mark, 24 Dec 2026: "I need a user-friendly summary of the policy with the option read the full details"; "this is a general feature, not just for 12 days"; "The deletion - after a year of no use, fine".
 - **Help › Privacy… opens on "Privacy in short"** with a **Full details** button (`PrivacyNotice.summaryHtml`). New keys, English in `NEW_KEYS` until the game translates them: `ui.privacy.sumHead`, `.sum.sold`, `.sum.dice`, `.sum.discord`, `.sum.kept`, `.sum.report`, `.sum.files`, `.sum.address`, `.sum.ask`, `.full`, `.back`, and the general section `ui.privacy.keptHead`, `ui.privacy.kept`. Copy CCN's 11 languages (`ccnapoleonics-ue` `tools/i18n/*.json`).
