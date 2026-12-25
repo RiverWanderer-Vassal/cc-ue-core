@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.115.0 (24 Dec 2026): Privacy in short; kept with your Discord sign-in for a year without use
+Mark, 24 Dec 2026: "I need a user-friendly summary of the policy with the option read the full details"; "this is a general feature, not just for 12 days"; "The deletion - after a year of no use, fine".
+- **Help › Privacy… opens on "Privacy in short"** with a **Full details** button (`PrivacyNotice.summaryHtml`). New keys, English in `NEW_KEYS` until the game translates them: `ui.privacy.sumHead`, `.sum.sold`, `.sum.dice`, `.sum.discord`, `.sum.kept`, `.sum.report`, `.sum.files`, `.sum.address`, `.sum.ask`, `.full`, `.back`, and the general section `ui.privacy.keptHead`, `ui.privacy.kept`. Copy CCN's 11 languages (`ccnapoleonics-ue` `tools/i18n/*.json`).
+- **The 12 Days section** (`AlphaAccess.PRIVACY`): its progress goes with the account after a year without use (service 0.6.52), not on 6 April 2027.
+- **Quick setup text:** a line break in a game's text starts a new line.
+
 ## v0.114.1 (24 Dec 2026): the 12 Days window no longer holds the module up
 Mark, 24 Dec 2026 (CCN 0.1.511): "disables all the menus until 12 days is closed, but allows \"About\" but that popup appears below 12days and the About window buttons not useable".
 - **`AlphaDaysWindow`** is modeless: the menus work while it shows, and what they open (About, Settings, Help, a report) comes up in front of it, usable. One window at a time: the menu (Tools › Alpha access…) brings the open one forward and refreshes it.
