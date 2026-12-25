@@ -80,7 +80,7 @@ Every UE module in alpha does this, as CCN UE does from 0.1.153 (vassal-module-i
 - **Relay limits** (fairplay-service, Mark, 15 Nov 2026):
   - 50 reports a day across the modules, 5 a minute per address;
   - files: a zip up to 5 MB, pictures up to 2 MB, 4 a report;
-  - test-report files deleted 60 days after the issue closes, or 180 days after the report at the latest; **problem-report files 90 days after the report** (Mark, 18 Nov 2026; `docs/privacy.md`);
+  - every report's files (problem and test reports alike) deleted 60 days after the issue closes, or 180 days after the report at the latest (`FILE_KEEP_DAYS`, `FILE_MAX_DAYS`; Mark, 25 Dec 2026: the notes follow the service, which never had the 90-day rule for problem reports these lines once gave; `docs/privacy.md`);
   - an 8 GB ceiling on stored files (R2's free tier is 10 GB; R2 has no spending cap).
 
 ## Feedback from the tutorial and the scenario browser (Mark, 23 Nov 2026; core v0.41.0)
