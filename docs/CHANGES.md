@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.117.0 (26 Dec 2026): Privacy: teaching the computer opponent from game files
+Mark, 26 Dec 2026 ("go ahead … with the privacy note update"): the plan to teach Bernabotte from people's moves needs the notice to say that game files sent for support may be used that way.
+- **`PrivacyNotice.learnFromGames()`** (new): a game whose bot learns from game files sent for support calls it once at start. Only then does the notice show the section **"Teaching the computer opponent"** (`ui.privacy.learnHead`, `ui.privacy.learn`, after the test-report section) and the summary point `ui.privacy.sum.learn` (after `.sum.files`). English is in `NEW_KEYS` until the game translates them; CCN has all 11 languages.
+- **Games that call it** also change their `ui.privacy.test` sentence "used only to find and fix faults" to say the files may teach the computer opponent (CCN's wording in its `tools/i18n/*.json`), and update `ui.privacy.updated`. Games that don't call it: nothing to do but bump.
+- The conditions the work must keep are in `docs/privacy.md`, "Rules this notice depends on".
+
 ## v0.116.0 (25 Dec 2026): Sign in with Discord says which module it starts from
 Mark, 25 Dec 2026: players who join the Vassal Integration Services Discord server from a module get that module's role.
 - **`FairPlaySignIn` sends the module** (`Fair.SERVICE_MODULE`) with `POST /players/link` (new `RoomLink.Notes.linkUrl(url, secret, module)`; the two-argument form stays). The service (0.6.59) then sends the signed-in page's "Join the Discord server" link to that module's own invite, which gives its role. Nothing for a game to do but bump; earlier copies are matched on what their account has played, else Napoleonics.
