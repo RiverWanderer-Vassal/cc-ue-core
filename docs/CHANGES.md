@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## Next release: 12 Days battles corrected after download reach players
+- **`AlphaDays`**: a held battle file is fetched once a run and replaced when the service's copy differs (before, a held file was never fetched again). A held file the service can't give stays and is not reported as failed. Nothing to do but bump; CCN carries the same change in its `core/` copy (ccnapoleonics-ue `claude/alpha-refetch`) until it syncs. Test: `ccue.vassal.AlphaRefetchTest`.
+
 ## v0.118.0 (28 Dec 2026): Hidden hands ask who is asking
 Mark, 27 Dec 2026, on the independent review of hidden hands (three blocking findings: anyone could have a hidden card shown, take a seat over with the opponent's own approval, or ask for the next draw early). Goes with fairplay-service 0.6.65, which the C&C UE modules' new hidden-hands games need: **don't release a game that uses the new calls before that service is live.** A game that has no hidden hands yet: nothing to do but bump.
 - **`HandService`**: `register(game, deck, seats, starter, main)` with `newStarter()`; `deal(game, place, actionHash, seat, count, used, back, caller)`; `reveal`, `giveBack` and the new `pass` take a `Caller` (a seat with its key, or the starter for the opening deals). `claim` and `relock` send the signed-in player's secret. The calls without a caller stay for games registered before (Neptune 0.0.13) and modules the service still allows them for.
