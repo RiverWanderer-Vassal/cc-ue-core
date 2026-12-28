@@ -13,6 +13,8 @@ Other UE log lines go in as plain report lines. The module's own scripted state 
 
 **Seats** (Mark, 2 Dec 2026; `ccue.vlog.Seats`): every side of the legacy module's roster is locked with its own strong random id, the players' sides under their names, so the log shows who played but nobody (the players included) can claim a side; observers are not seated. The set-up save's own roster is dropped. Rule: `docs/fair-play.md` rule 11, "Exported files".
 
+**No clocks, no corrections** (Mark, 28 Dec 2026: "There is no point in displaying time in v4/v5 vlog, so disable time for those exports"; and "a v4 log must be clean"): an exported legacy log shows no game clocks. A replay export (the legacy module driven in a hidden Vassal, CCN `V4Play`) turns the module's own clock setting off before the set-up starts, so its clocks never show or time the replay; a written export (`V5Export`) turns the set-up's clocks off and hides VASSAL's Chess Clock window (`CLOCKCONTROL` showing false). Live UE games keep their player clocks (standards, "Player clocks"). Nor does an exported log carry correction or override comments: the end result only. CCN first (`ccnue.vassal.V4Play.noClocks`, `ccnue.legacy.V5Export.noClocks`); the Chess Clock window part is VASSAL's own and a core candidate (`docs/seeding.md`) for the next game that exports.
+
 ## The split: core and game
 | Core (`engine/src/ccue/vlog`, no VASSAL classes) | Each game (an adapter, e.g. CCN `ccnue.results.V5Export`) |
 |---|---|
