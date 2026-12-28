@@ -2,6 +2,15 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.118.0 (28 Dec 2026): Hidden hands ask who is asking
+Mark, 27 Dec 2026, on the independent review of hidden hands (three blocking findings: anyone could have a hidden card shown, take a seat over with the opponent's own approval, or ask for the next draw early). Goes with fairplay-service 0.6.65, which the C&C UE modules' new hidden-hands games need: **don't release a game that uses the new calls before that service is live.** A game that has no hidden hands yet: nothing to do but bump.
+- **`HandService`**: `register(game, deck, seats, starter, main)` with `newStarter()`; `deal(game, place, actionHash, seat, count, used, back, caller)`; `reveal`, `giveBack` and the new `pass` take a `Caller` (a seat with its key, or the starter for the opening deals). `claim` and `relock` send the signed-in player's secret. The calls without a caller stay for games registered before (Neptune 0.0.13) and modules the service still allows them for.
+- **`Hands`**: `dealSigned(…, place, …, used, back, sig)` (format `cchand2`), `nextPlace`, `numberText`, `passMessage`. The engine keeps the place, the deals used and the cards back, and checks a deal's signature against them as it is drawn; a jump in deal numbers is logged for both players.
+- **`HandWatch`** (new): finds in the service's record a reveal of this player's card that the game does not show, or another key on their seat; the game reads the record off the event thread, about once a minute, and warns its player.
+- **The engine refuses** an action that shows the other side's card when no rule takes it from their hand.
+- **`Fair.serviceSigned`** remembers signatures that have checked out: replays no longer check every roll and deal again (they were most of a replay's time in a long game).
+- Port from CCN: `ccnue.engine.HiddenHands`, `ccnue.vassal.HiddenPlay` (with its `Host`), `harness/HiddenServiceCheck.java` (two computers against the service's dev server, no Vassal needed).
+
 ## v0.117.0 (26 Dec 2026): Privacy: teaching the computer opponent from game files
 Mark, 26 Dec 2026 ("go ahead … with the privacy note update"): the plan to teach Bernabotte from people's moves needs the notice to say that game files sent for support may be used that way.
 - **`PrivacyNotice.learnFromGames()`** (new): a game whose bot learns from game files sent for support calls it once at start. Only then does the notice show the section **"Teaching the computer opponent"** (`ui.privacy.learnHead`, `ui.privacy.learn`, after the test-report section) and the summary point `ui.privacy.sum.learn` (after `.sum.files`). English is in `NEW_KEYS` until the game translates them; CCN has all 11 languages.

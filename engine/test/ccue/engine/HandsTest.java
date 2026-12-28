@@ -56,6 +56,12 @@ public class HandsTest {
     long t0 = System.nanoTime(); for (int i = 0; i < 200; i++) Hands.unlock(k, S1, Hands.context("CCAue", G, 1, "N"));
     double ms = (System.nanoTime() - t0) / 200e6;
     check(ms < 20, String.format("unlocking a card takes %.2f ms", ms));
+    // deals with proof: the place in the game, the deals used and the cards given back are signed too
+    check(Hands.dealMessage("CCNue", G, 4, Hands.OPENING, "AB", "N", slots, "1-3", "2,5").equals("cchand2|CCNue|" + G + "|4|" + Hands.OPENING + "|ab|N|1:" + S1.fp + ",7:" + S2.fp + "|1-3|2,5"), "proved deal message as the service signs it");
+    check(Hands.numberText(java.util.Arrays.asList(5, 1, 3, 2, 9, 8)).equals("1-3,5,8-9") && Hands.numberText(new java.util.ArrayList<>()).isEmpty() && Hands.numberText(java.util.Arrays.asList(4)).equals("4"), "number lists as the service reads them");
+    String ab = Hands.nextPlace(Hands.nextPlace(Hands.OPENING, "A"), "B"), ba = Hands.nextPlace(Hands.nextPlace(Hands.OPENING, "B"), "A");
+    check(ab.equals(ba) && ab.length() == 64 && !ab.equals(Hands.nextPlace(Hands.OPENING, "A")) && !ab.equals(Hands.OPENING), "a place counts every action, in any order");
+    check(Hands.nextPlace("f".repeat(64), "A").length() == 64, "a place stays 64 digits");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
