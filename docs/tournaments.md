@@ -67,7 +67,7 @@ A module offers a listed player's games only to the person whose own id of the s
 - `confirm <ID> <name>` confirms a player. For C&C.net tournaments, this also counts as proof in place of the forum post.
 - `confirm <ID> <name> @member` gives the name to that member, to settle a dispute.
 - `remove <ID> <name>` deletes a registration.
-- `end <ID>` when the tournament is over: new registrations are then refused, and the names are deleted 12 months later. `reopen <ID>` undoes it. A tournament nobody ends loses its names 24 months after the last sign-up or confirmation.
+- `end <ID>` when the tournament is over: new registrations are then refused, and the names are deleted 60 days later. `reopen <ID>` undoes it. A tournament nobody ends loses its names 12 months after the last sign-up or confirmation. So the list of a finished tournament empties: a module that needs who played after that keeps its own copy (results and logs already name them).
 
 ## In the game
 Option `TOURNAMENT:<id>:<round>:G<n>:P<k>:<side of a>` (k: the pair's place in the round's pairs; side TOP, BOTTOM or OPEN), so either module can name both players and sides; log name `<id>-<round>-G<n>-<a>-v-<b>`.
