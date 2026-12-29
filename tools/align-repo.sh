@@ -60,7 +60,13 @@ fi
 for f in release_guide.py release_guide_core.md; do   # the release guide generator and core's part of it (docs/release-guide.md)
   if ! cmp -s "$T/tools/$f" "tools/$f"; then note "tools/$f differs"; [ -z "$CHECK" ] && cp "$T/tools/$f" "tools/$f"; fi
 done
-[ -f core/SYNCED_FROM.txt ] || note "no core/ (run tools/sync-core.sh <tag>)"
+if ! cmp -s "$T/tools/core-drift-check.sh" tools/core-drift-check.sh; then
+  note "tools/core-drift-check.sh differs"; [ -z "$CHECK" ] && { cp "$T/tools/core-drift-check.sh" tools/core-drift-check.sh; chmod +x tools/core-drift-check.sh; }
+fi
+if [ -f core/SYNCED_FROM.txt ]; then
+  # core/ exactly as the tag it names: an edit in a game's copy is undone by the next sync (core-drift-check.sh)
+  out="$(GAME_ROOT="$PWD" bash "$T/tools/core-drift-check.sh" "$CORE" 2>&1)" || note "core/ differs from its tag: $(echo "$out" | grep -c '^DRIFT') file(s); $(echo "$out" | grep '^DRIFT' | head -3 | sed 's/^DRIFT: //' | paste -sd ';' -)"
+else note "no core/ (run tools/sync-core.sh <tag>)"; fi
 mkdir -p .github/workflows
 if ! cmp -s "$T/.github/workflows/release-tag.yml" .github/workflows/release-tag.yml; then
   note ".github/workflows/release-tag.yml differs"; [ -z "$CHECK" ] && cp "$T/.github/workflows/release-tag.yml" .github/workflows/

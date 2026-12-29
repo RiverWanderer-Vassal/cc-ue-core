@@ -18,14 +18,15 @@ Adopted 4 Nov 2026 (Mark: "let's get all the repos aligned to work the same way"
 | `README.md` | the game's own text, plus the marked workflow block (template `readme-workflow.md`) |
 | `.gitignore` | the marked common block (template `gitignore-common`), plus game-only lines |
 | `.github/pull_request_template.md` | identical everywhere: what and why, tests with counts, `Fixes RiverWanderer-Vassal/vassal-module-issues#N`, shared files and repos needing the same change |
-| `core/` | cc-ue-core at a release tag, copied by `tools/sync-core.sh <tag>` (template; `core/SYNCED_FROM.txt` names the tag). Never edited in the game. Built into the module and the tests: `dev_build.sh`, `package.sh` and every test compile include `core/` |
+| `core/` | cc-ue-core at a release tag, copied by `tools/sync-core.sh <tag>` (template; `core/SYNCED_FROM.txt` names the tag). Never edited in the game. Built into the module and the tests: `dev_build.sh`, `package.sh` and every test compile include `core/`. `tools/core-drift-check.sh` (template) fails if it differs from that tag |
 | `.github/workflows/release-tag.yml` | identical everywhere: a `Release: vX.Y.Z` line in a release PR tags the merge |
 | Tracked junk | none (`__pycache__`, `*.pyc`, `*.class`, `.DS_Store`) |
 
 ## Using core (5 Nov 2026)
 - A game uses core only through `core/`, at the release it pins: `bash tools/sync-core.sh v0.1.1` (with a cc-ue-core clone beside the repo). No game builds against a cc-ue-core checkout or core's `main`.
 - **Bump:** run `tools/sync-core.sh <newer tag>`, do what `docs/CHANGES.md` asks for that release, run the game's full tests, and open one PR ("Core vX.Y.Z").
-- Core code is changed only in cc-ue-core, released, then synced. A game that needs a core change asks for it (PR on core), and builds it game-side behind a seam meanwhile.
+- Core code is changed only in cc-ue-core, released, then synced.
+- **Drift check (Mark, 29 Dec 2026):** `tools/core-drift-check.sh` (synced from `templates/repo/tools/` by `tools/align-repo.sh`) compares every file of `core/` with the tag in `core/SYNCED_FROM.txt` and fails on any difference, missing or extra file. Each game runs it at the start of `tools/package.sh` (and of its CI build, if it has one), so a release can't carry an edited copy. It reads the tag from `../cc-ue-core` or GitHub; unreachable, it warns, or fails under CI. `tools/align-repo.sh --check` runs it too, so `tools/game-pulse.sh` lists drift. Found on its first run: CCN's `core/` (v0.118.0) carries `AlphaDays.java` from core `main` (#58, not yet released). A game that needs a core change asks for it (PR on core), and builds it game-side behind a seam meanwhile.
 
 ## No quality loss (Mark, 4 Nov 2026)
 No image or sound in a module may lose quality without Mark's explicit review. Packaging may make images smaller only losslessly: `tools/images/lossless.py` (from core) repacks JPEGs and PNGs, checks that every pixel is identical, and refuses otherwise. It runs on the packaged copy, never the art sources. No re-saving at a JPEG quality setting, no colour subsampling, no resizing, no sound re-encoding.
