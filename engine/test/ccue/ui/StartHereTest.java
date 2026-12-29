@@ -10,6 +10,22 @@ public final class StartHereTest {
   public static void main(String[] a) throws Exception {
     check(StartHere.suggested(false, false, false) == 1 && StartHere.suggested(false, false, true) == 2 && StartHere.suggested(true, false, false) == 2
         && StartHere.suggested(true, true, false) == 3, "step N of 3");
+    { StartHere.Host h = new StartHere.Host();
+      check(StartHere.steps(h) == 3 && StartHere.suggested(h) == 1, "three steps, rules first");
+      h.rulesStep = false; check(StartHere.steps(h) == 2 && StartHere.suggested(h) == 1, "no rules lessons: the module course is step 1");
+      h.moduleDone = true; check(StartHere.suggested(h) == 2, "then the battle, step 2");
+      h.moduleStep = false; h.moduleDone = false; check(StartHere.steps(h) == 1 && StartHere.suggested(h) == 1, "battle alone");
+      h.rulesStep = true; check(StartHere.steps(h) == 2 && StartHere.suggested(h) == 1, "rules then battle");
+      h.rulesDone = true; check(StartHere.suggested(h) == 2, "battle after the rules");
+    }
+    SwingUtilities.invokeAndWait(() -> {   // battle alone: no course buttons
+      StartHere.Host h = new StartHere.Host(); h.rulesStep = false; h.moduleStep = false;
+      h.starters = List.of(new StartHere.Starter("B002", "<html>x</html>"));
+      JDialog d = StartHere.show(null, h);
+      check(find(d.getContentPane(), "first.play.B002") != null && StartHere.findButton(d.getContentPane(), "ui.first.startRules") == null
+          && StartHere.findButton(d.getContentPane(), "ui.first.startModule") == null, "battle step alone");
+      d.dispose(); StartHere.open = null;
+    });
     SwingUtilities.invokeAndWait(() -> {
       JPanel page = new JPanel(), row = new JPanel(); page.add(row); JButton sh = new JButton("Start here"); row.add(sh);
       StartHere.goldFrame(page, "Start here"); StartHere.goldFrame(page, "Start here");

@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.150.0 (29 Dec 2026): Start here without lessons
+- `StartHere.Host.rulesStep` / `moduleStep` (default true): set false to leave out the rules lessons or the module course. The steps left are shown in order; `StartHere.steps(h)` gives how many (for "step N of M") and `StartHere.suggested(h)` the step to suggest among them. Asked by the Samurai Battles thread.
+- **Games without lessons (CCM, CCSB, Neptune):** set both false and write the game's own `ui.first.intro` and `ui.first.step3` for the battle alone (e.g. "Your first battle against the computer opponent" and no number).
+
 ## v0.149.0 (29 Dec 2026): Figure-on-figure edges, strengths set
 - `ccue.ui.GroupShadow.Edges`: per unit, call `before(g, fig, x, y, w, h)` just before each figure (back to front) and `after(fig, x, y, w, h)` once it is drawn. Each later figure lays a very faint blurred silhouette (`EDGE` 0.14, `EDGE_BLUR` 2, offset `EDGE_DX` 0.10 / `EDGE_DY` 0.04 toward the back) on the figures already drawn, never on the ground.
 - Strengths approved by Mark ("ok+"): group shadow 0.38 (unchanged), figure on figure 0.14 at most. Standards row "Figures cast one shadow for the group" now gives them.
