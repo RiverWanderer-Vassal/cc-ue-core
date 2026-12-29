@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.139.0 (29 Dec 2026): objective icons on the side bars; hover Full, Summary or None
+- **`ccue.ui.ObjectiveIcons`** (from CCN's ObjIcon): `paint(g, x, y, size, tile, back, temporary, tag, alpha)`, `tint(sideColour)`, `tag(onlyWin, perHex, wholeGroup, hexes)`, `tip(place, win, temporary, now, t, nowText)` (keys `ui.panel.objTipWin`, `.objTipTemp`, `.objTipPerm`, `.objNow`: copy them from CCN's `tools/i18n/*.json`), `fit(items, width, scoring, room)`.
+- **`ccue.ui.HoverLevel`**: FULL / SUMMARY / NONE, `of(fullTick, summaryTick)`, `next()` (the classic key), `at(prefIndex)`.
+- Standards rows "Objective icons on the side bars" and "Hover: Full, Summary or None, and objective hovers".
+- **Games:** **CCA, CCM, CCSB, Neptune** add the objective icons beside the banner count, the three-way hover choice (with a Summary hover of army, type and strength) and an objective-marker hover option. **CCN** moves its ObjIcon onto core (same drawing).
+
 ## v0.138.0 (29 Dec 2026): dice tray button and banner clicks for every module
 - **`BoardButtons.SLOT_DICE`** (new slot 8; `SLOTS` is now 9), **`State.dice`/`diceOn`**, public **`diceIcon`** and **`lit`**: the dice tray button that CCN, CCA and Samurai Battles each drew themselves. Its tip key is `ui.diceTray.title` (every game with the tray window has it). Set `st.dice = <a game on the board, not a film or lesson>`, `st.diceOn = <tray window open>`, and on `hitAll(...) == SLOT_DICE` toggle the core `DiceTrayWindow`.
 - **`EdgeBanners.at(rects, x, y)`**: the banner along the edge under a board point. Standard: a click opens that side's `BannerTrack.toggle`; hover says what and which turn (from CCSB 0.0.54).
