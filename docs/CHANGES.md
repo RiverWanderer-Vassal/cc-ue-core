@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## Next release (merged 29 Dec 2026): Hidden hands, published cards only once the game is over
+Found while hidden hands were ported to CCA (CCA PR 26).
+- **`HandService.published`** returns an empty list until the service's record says the game is finished, as its description always said. Before, it returned the cards shown so far, so the first player to press End game could record a part of the hands as all of them. Games need only bump; a game's own check of the record's `finished` (CCA) can stay or go.
+- The dice service's side (0.6.67): both players' End game at the same moment no longer loses one of the two votes.
+
 ## v0.119.0 (29 Dec 2026): Tournament schedules; 12 Days battles corrected after download reach players
 Mark, 14 Dec 2026 ("preload a tournament schedule into the scenario catalogue ... so that players know which game and side to play each month") and 29 Dec 2026 ("a good time to pilot tournament mode"): piloted in CCM with MT08.
 - **`ccue.tournament`** (new, engine, no Vassal; `docs/tournaments.md`): `Schedule` reads and checks a `ccue-tournament/1` file and gives each player their games (`slots`, `current`; heats of a groups stage made from the two groups), `Standings` (banners with fewer blocks lost, OT points, wins), `TournamentText` (log name `<id>-<round>-G<n>-<a>-v-<b>`, the forum post), `Feed` (approved schedules from `ue-tournaments`, fetched at most daily off the event thread, the module's own as fallback). A game supplies `TournamentRules` (scenario codes and names, side names, option keys, version). Nothing to do for a game that has no Tournaments heading yet. Test: `ccue.tournament.TournamentTest`.
