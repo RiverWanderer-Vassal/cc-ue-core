@@ -95,6 +95,19 @@ public final class TournamentTest {
       check("feed: withdrawn schedule removed", fd.refresh(true) && fd.schedules(rules("0.0.42")).get(0).name.equals("Fall of the King"));
     } catch (java.io.IOException e) { check("feed: " + e, false); }
 
+    // where it is run, sign-ups and player ids (Mark, 29 Dec 2026)
+    check("default host: commandsandcolors.net, players known by C&C.net name", Schedule.CCNET_SITE.equals(s.site) && Schedule.CCNET.equals(s.idKind));
+    check("no sign-up page: sign-ups not offered", !s.signupOpen("2026-12-29"));
+    Schedule su = Schedule.parse(MT.replace("\"results\":[{", "\"host\":{\"signup\":\"https://example.org/signup\",\"signupCloses\":\"2027-01-10\"},\"results\":[],\"x\":[{")
+        .replace("\"due\":\"2027-01-31\"", "\"opens\":\"2027-01-15\""));
+    check("sign-ups open before closing", su.signupOpen("2026-12-29") && su.signupOpen("2027-01-10"));
+    check("sign-ups closed after the closing day", !su.signupOpen("2027-01-11"));
+    check("sign-up page checked", su.problems(rules("0.0.42")).isEmpty());
+    Schedule dz = Schedule.parse(MT.replace("{\"name\":\"Ann\",", "{\"name\":\"Ann\",\"ccnet\":\"AnnTheBold\",\"discord\":\"ann#1\",").replace("\"organiser\"", "\"host\":{\"site\":\"discord\"},\"organiser\""));
+    check("a Discord tournament knows players by Discord name", Schedule.DISCORD.equals(dz.idKind) && dz.playerById("ANN#1").name.equals("Ann") && dz.playerById("Ann") == null);
+    check("C&C.net name found, listed name only when no other given", s.playerById(" ann ").name.equals("Ann") && Schedule.parse(MT.replace("{\"name\":\"Ann\",", "{\"name\":\"Ann\",\"ccnet\":\"AnnTheBold\",")).playerById("Ann") == null);
+    check("bad sign-up page is a problem", !Schedule.parse(MT.replace("\"organiser\"", "\"host\":{\"signup\":\"http://x\"},\"organiser\"")).problems(rules("0.0.42")).isEmpty());
+
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
