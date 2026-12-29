@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## Docs (29 Dec 2026, after v0.150.0): flares withdrawn
+- The v0.147.0 standards row "Flares" was wrong: Alt / Option + click is the pointer's (CCN replaced its flare with the pointer in 0.1.165). **Games: do not wire `Flares` to a click**; keep the pointer. `Flares` may stay in core to draw a flare an older module sends.
+
 ## v0.150.0 (29 Dec 2026): Start here without lessons
 - `StartHere.Host.rulesStep` / `moduleStep` (default true): set false to leave out the rules lessons or the module course. The steps left are shown in order; `StartHere.steps(h)` gives how many (for "step N of M") and `StartHere.suggested(h)` the step to suggest among them. Asked by the Samurai Battles thread.
 - **Games without lessons (CCM, CCSB, Neptune):** set both false and write the game's own `ui.first.intro` and `ui.first.step3` for the battle alone (e.g. "Your first battle against the computer opponent" and no number).
