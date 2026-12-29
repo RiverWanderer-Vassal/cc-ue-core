@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.152.0 (29 Dec 2026): the retreat flags rule, settled by Mark
+- Standards row "Flags a blocked retreat would cost are ignored by themselves" now gives Mark's rule: ignore the **fewest** free flags that save the blocks, then retreat as far as is free; any more ignoring is voluntary (the player chooses). `FlagIgnore.fewest` is the rule; `FlagIgnore.auto` stays for old games only. No API change.
+- **Games:** use `FlagIgnore.fewest(lost, …)` with `lost[k]` = blocks lost ignoring k of the free flags (play each out on a copy, or count hexes of room); new games only, keep old saved games on their rule. CCN: option FEWEST_IGNORE. CCA already does this (0.1.327). Medieval and Neptune: switch from "ignore all" now.
+
 ## v0.151.1 (29 Dec 2026): core English matches Medieval's
 - The "Online dice" English of `FairPlaySignIn` and `setup.share.note` now uses Medieval 0.0.94's words (e.g. "marked ⚠ in the log"), so a game without its own text matches the games that have it. No API change.
 
