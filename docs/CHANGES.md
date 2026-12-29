@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.144.0 (29 Dec 2026): Battle Notes rule tags and FAQ
+- **`ccue.ui.RuleTags`** (from CCN): `tags(catalogueField)`, `place(tags, englishRules, kinds)` (index 0 the lead-in, i the end of rule i), `covers`, `vb`, `tipKey(kinds, tag)` (keys `ui.ruleTag.*`: copy from CCN), `nameKey(tag)`, `html(tag, shownHtml, rule)`, `hover(pane, (tag, rule) -> text)`, `faqHtml(heading, faqs, text, by)`. `COMMON` holds the kinds every C&C game shares; a game adds its own (CCN: Mother Russia, Iron Will ...).
+- **Games:** **CCA, CCM, CCSB, Neptune** show the tags in Battle Notes and the browser details where their catalogue has them, and the FAQ block where their scenarios carry FAQs. **CCN** moves onto it.
+
 ## v0.143.0 (29 Dec 2026): touch move, hand corrections, end turn before the draw, click-through, random side
 - **`ccue.engine.PlayFlow`** (from CCN): `undoAllowed(touchMove)`, `correction(competitive, againstPersonElsewhere)` (AT_ONCE / OPPONENT_APPROVES), `askEndTurn(computerSide, endWindowDraws, oldGame)`, `enemyClick(stillToMove, sameEnemyAgain)` (GO / OUTLINE), `randomSide(free, observer, rng)` (use a `SecureRandom`).
 - Five standards rows: Touch move, Hand corrections, End turn before the draw, Clicks move on to the next step, Random side.
