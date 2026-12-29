@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.140.0 (29 Dec 2026): choices beside the unit, answers on the left, Window menu
+- **`ccue.ui.ChoiceBubble`** (from CCN #130): `panel()` (the parchment bubble), `show(bar, bubble, board)` (the prompt's buttons into it, on the battlefield), `hide(bubble)`, `place(size, sx, sy, rr, keep, w, h)` (right, left, below, above, clear of the battle; call after each paint), and `answerOrder(list, left)` for answer buttons at the strip's left end.
+- **`ccue.vassal.WindowMenu`** (from CCN 0.1.397, moved as is): `install(menuBar, title, none, beforeTitle)`, `open()`, `bringToFront(w)`. Keys `ui.window.menu`, `ui.window.none` (copy from CCN).
+- Standards rows "Answer buttons on the left or right", "Choices beside the unit", "Window menu".
+- **Games:** **CCA, CCM, CCSB, Neptune** add the option "Choices beside the unit" (Display › Move, off by default as CCN), the left-hand answers setting and the Window menu. **CCN** moves onto all three (same behaviour).
+
 ## v0.139.0 (29 Dec 2026): objective icons on the side bars; hover Full, Summary or None
 - **`ccue.ui.ObjectiveIcons`** (from CCN's ObjIcon): `paint(g, x, y, size, tile, back, temporary, tag, alpha)`, `tint(sideColour)`, `tag(onlyWin, perHex, wholeGroup, hexes)`, `tip(place, win, temporary, now, t, nowText)` (keys `ui.panel.objTipWin`, `.objTipTemp`, `.objTipPerm`, `.objNow`: copy them from CCN's `tools/i18n/*.json`), `fit(items, width, scoring, room)`.
 - **`ccue.ui.HoverLevel`**: FULL / SUMMARY / NONE, `of(fullTick, summaryTick)`, `next()` (the classic key), `at(prefIndex)`.
