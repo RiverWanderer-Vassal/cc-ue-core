@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.146.0 (29 Dec 2026): First battle path (Start here)
+- **`ccue.ui.StartHere`** (from CCN's FirstBattle): `suggested(rulesDone, moduleDone, knowsBoardGame)`, `goldFrame(page, label)`, `show(owner, Host)` (words `ui.first.*`: copy from CCN; starters as `Starter(code, labelHtml)`; openCourse, play, hints, never, windowKey), and `Hints(owner, words, text, over, onOver, stopAll, logPaneName, onClose)` with `start()`/`follow()`/`close()`; text() returns null when the game is gone.
+- **Games:** **CCA, CCM, CCSB, Neptune** add Start here once they have lessons (or with the steps they have: the battle step alone is allowed) and the first-battle hints. **CCN**'s FirstBattle runs on it.
+
 ## v0.145.0 (29 Dec 2026): Offer and Join
 - **`ccue.vassal.OfferChannel<S>`** (CCN's, generic in the scenario type): id, name, canPlay, offer, join, withdraw, chosen, lost; `Invitation`, `Listener`.
 - **`ccue.vassal.OfferScreen<S>`** (CCN's Offer screen): `new OfferScreen<>(owner, scenario, side, channels, host)` then `start()` (false when no channel can play); `Host` gives the words (`ui.offer.*`: copy from CCN), the battle's name and the remembered unticked channels.
