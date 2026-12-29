@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.151.1 (29 Dec 2026): core English matches Medieval's
+- The "Online dice" English of `FairPlaySignIn` and `setup.share.note` now uses Medieval 0.0.94's words (e.g. "marked ⚠ in the log"), so a game without its own text matches the games that have it. No API change.
+
 ## v0.151.0 (29 Dec 2026): Privacy window words, no jargon in core's English
 - Core's English says **"Online dice"**, never "Secure dice", "Fair Play" or "secure server" (Mark's rules on player text): `ui.privacy.sum.dice`, `setup.share.note`, `intro.data.text`, and every `ui.signin.*` / `ui.fairplay.*` word of `FairPlaySignIn` ("not secured" is now "not checked online").
 - `PrivacyNotice`: a value that is empty or any key name falls back to core's English; English for `ui.about.close`, `ui.privacy.title`, `ui.privacy.link`. New `keys()` and `missing(t)` (the keys a game's lookup leaves as key names) for a game's own check, as CCSB's harness/PrivacyTextsCheck.
