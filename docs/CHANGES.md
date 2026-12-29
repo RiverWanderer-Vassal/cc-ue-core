@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.142.0 (29 Dec 2026): dice already seen are not shown again
+- **`ccue.ui.DiceSeen`** (from CCN's `animateNewRolls`): keep the rolls shown and their game; on a rebuilt game, `sameTable(shownFirstAction, nowFirstAction, seen, now)` keeps the tray as it was; `decide(sameGame, seen, now, jump)` gives `RESET` (only the last roll, still), `NEW` (throw the rolls after `seen`) or `NONE`.
+- **Games:** **CCA, CCM, CCSB, Neptune** route their dice tray / table dice through it so a resync or a copy never throws dice again. **CCN** moves onto it.
+
 ## v0.141.0 (29 Dec 2026): graphics card details in reports
 - **`ccue.ui.GraphicsCards`** (moved from CCN as is): `start()` at module start (background, no window), `line()` for a report's computer details ("Graphics: <card> (driver …); drawn by Direct3D").
 - **Games:** **CCA, CCM, CCSB, Neptune** call `GraphicsCards.start()` where the module starts and add `GraphicsCards.line()` to their report environment. **CCN** moves onto it.
