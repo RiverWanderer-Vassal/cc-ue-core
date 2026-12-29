@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.135.0 (29 Dec 2026): one shadow for a unit's figures
+- **`ccue.ui.GroupShadow`** (new): `foot(x, y, w)` per figure, `paint(g, feet)` draws one softened shadow for the group on the ground, before the figures (cached, crisp at any zoom). Standard "Figures cast one shadow for the group" (Mark, 29 Dec 2026).
+- **Games:** draw the group shadow before a unit's figures and drop any per-figure ground ellipse. A per-figure contrast edge may stay only very faint: its strength is still being set with Mark in the Medieval figures work, so CCN and CCA change their figures once it is written in the standard.
+- Test `ccue.ui.GroupShadowTest`.
+
 ## v0.134.0 (29 Dec 2026): Victory Banners along the board's edge (from CCN)
 - **`ccue.ui.EdgeBanners`** (new): `layout(apexX, apex, edge, count, R)` gives each banner's cell (notches after each hex, wrap, layers, size, centred), `Layout.centre` for the places still to fill, `badgeFont`, and `objective` (an objective's tile with a bright banner, hourglass when temporary). The game draws its own blocks in the cells. Standard "Victory Banners along the board's edge".
 - **Games:** **CCN** moves onto it (36 renders identical, flat and flipped, with and without strengths). **CCM, CCA, CCSB, Neptune:** add the option (Display menu, with its strength sub-option) using this layout, or swap your own copy for it.
