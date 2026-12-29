@@ -13,6 +13,8 @@ public final class Schedule {
   public static final String TOP = "TOP", BOTTOM = "BOTTOM";
 
   public final String id, name, game, organiser, referee, updated, minVersion;
+  /** The organiser's note shown with the schedule (e.g. what is still a placeholder), or null. */
+  public final String note;
   /** Pairings or players not yet published by the organiser: the module shows them as placeholders. */
   public final boolean placeholder;
   public final Map<String, String> links;
@@ -103,7 +105,7 @@ public final class Schedule {
   private Schedule(Map<String, Object> m) {
     id = str(m.get("id")); name = or(str(m.get("name")), id); game = str(m.get("game"));
     organiser = str(m.get("organiser")); referee = or(str(m.get("referee")), organiser); updated = or(str(m.get("updated")), "");
-    minVersion = or(str(m.get("minVersion")), str(obj(m.get("standard")).get("minVersion"))); placeholder = bool(m.get("placeholder"));
+    note = str(m.get("note")); minVersion = or(str(m.get("minVersion")), str(obj(m.get("standard")).get("minVersion"))); placeholder = bool(m.get("placeholder"));
     Map<String, String> l = new LinkedHashMap<>(); for (Map.Entry<String, Object> e : obj(m.get("links")).entrySet()) l.put(e.getKey(), str(e.getValue()));
     links = Collections.unmodifiableMap(l);
     standard = Standard.of(obj(m.get("standard")), null);
@@ -208,12 +210,42 @@ public final class Schedule {
     return null;
   }
 
-  /** The option a game carries to say which tournament game it is: TOURNAMENT:&lt;id&gt;:&lt;round&gt;:G&lt;n&gt;. */
-  public String gameOption(Slot s) { return "TOURNAMENT:" + id + ":" + s.round.id + ":G" + s.game; }
-  /** {tournament id, round id, game number} from a game's options, or null. */
+  /**
+   * The option a game carries to say which tournament game it is, enough for either player's module to name both
+   * players and their sides: TOURNAMENT:&lt;id&gt;:&lt;round&gt;:G&lt;n&gt;:P&lt;pair index in the round&gt;:&lt;side of the pair's a&gt;.
+   * playerSide is the side the slot's player takes (the slot's own side, or the one drawn when the schedule leaves it open).
+   */
+  public String gameOption(Slot s, String playerSide) {
+    String side = playerSide != null ? playerSide : s.side;
+    String sideA = side == null ? "OPEN" : s.player.equals(s.pair.a) ? side : opposite(side);
+    return "TOURNAMENT:" + id + ":" + s.round.id + ":G" + s.game + ":P" + pairIndex(s) + ":" + sideA;
+  }
+  public String gameOption(Slot s) { return gameOption(s, null); }
+  int pairIndex(Slot s) { List<Pair> ps = pairs(s.round); for (int i = 0; i < ps.size(); i++) if (ps.get(i).a.equals(s.pair.a) && ps.get(i).b.equals(s.pair.b)) return i; return -1; }
+  /** {tournament id, round id, game number, pair index, side of a} from a game's options, or null. */
   public static String[] fromOptions(Collection<String> options) {
-    if (options != null) for (String o : options) if (o.startsWith("TOURNAMENT:")) { String[] f = o.split(":"); if (f.length == 4 && f[3].startsWith("G")) return new String[] { f[1], f[2], f[3].substring(1) }; }
+    if (options != null) for (String o : options) if (o.startsWith("TOURNAMENT:")) {
+      String[] f = o.split(":");
+      if (f.length == 6 && f[3].startsWith("G") && f[4].startsWith("P")) return new String[] { f[1], f[2], f[3].substring(1), f[4].substring(1), f[5] };
+    }
     return null;
+  }
+  /** The pair a game's option names, or null (a schedule that changed since, or another tournament's game). */
+  public Pair pairOf(String[] f) {
+    if (f == null || !id.equals(f[0]) || round(f[1]) == null) return null;
+    List<Pair> ps = pairs(round(f[1]));
+    int k = num(f[3]);
+    return k >= 0 && k < ps.size() ? ps.get(k) : null;
+  }
+  /**
+   * A finished game's result for the forum post, from its option and the figures by side (index 0 TOP, 1 BOTTOM), or
+   * null if the option does not name a pair of this schedule.
+   */
+  public Result resultOf(String[] f, int[] bannersBySide, int[] blocksLostBySide) {
+    Pair p = pairOf(f);
+    if (p == null || (!TOP.equals(f[4]) && !BOTTOM.equals(f[4]))) return null;
+    int ia = TOP.equals(f[4]) ? 0 : 1, ib = 1 - ia;
+    return new Result(f[1], num(f[2]), p.a, p.b, f[4], opposite(f[4]), bannersBySide[ia], bannersBySide[ib], blocksLostBySide[ia], blocksLostBySide[ib]);
   }
 
   public static String opposite(String side) { return TOP.equals(side) ? BOTTOM : BOTTOM.equals(side) ? TOP : null; }

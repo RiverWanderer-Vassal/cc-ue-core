@@ -54,8 +54,12 @@ public final class TournamentTest {
     check("final both sides: Cy BOTTOM then TOP", fin.size() == 2 && "BOTTOM".equals(fin.get(0).side) && "TOP".equals(fin.get(1).side) && fin.get(1).game == 2);
 
     String opt = s.gameOption(sl.get(0));
-    check("game option", "TOURNAMENT:MT08:R2:G1".equals(opt));
-    check("option read back", Arrays.equals(Schedule.fromOptions(List.of("SECURE_DICE", opt)), new String[] { "MT08", "R2", "1" }));
+    check("game option", "TOURNAMENT:MT08:R2:G1:P1:TOP".equals(opt));
+    String[] f = Schedule.fromOptions(List.of("SECURE_DICE", opt));
+    check("option read back", Arrays.equals(f, new String[] { "MT08", "R2", "1", "1", "TOP" }));
+    check("pair from option", s.pairOf(f).a.equals("Di") && s.pairOf(f).b.equals("Ann"));
+    Schedule.Result made = s.resultOf(f, new int[] { 5, 2 }, new int[] { 6, 11 });
+    check("result from option: Di TOP 5 banners, Ann BOTTOM 2", made.a.equals("Di") && made.banners[0] == 5 && made.blocksLost[1] == 11 && "BOTTOM".equals(made.sides[1]));
     check("log name", "MT08-R2-G1-Di-v-Ann".equals(TournamentText.logName(s, sl.get(0))));
 
     List<Standings.Line> st = Standings.of(s, 0);
@@ -76,19 +80,19 @@ public final class TournamentTest {
     try {
       java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("feed");
       Map<String, String> web = new HashMap<>();
-      Feed f = new Feed("CCM", dir, new String[] { "MT08.tournament.json" }, n -> MT, "http://x/");
-      f.http = web::get;
-      check("feed: bundled schedule when offline", !f.refresh(true) && f.schedules(rules("0.0.42")).size() == 1);
-      check("feed: bundled schedule hidden for an older module", f.schedules(rules("0.0.40")).isEmpty());
+      Feed fd = new Feed("CCM", dir, new String[] { "MT08.tournament.json" }, n -> MT, "http://x/");
+      fd.http = web::get;
+      check("feed: bundled schedule when offline", !fd.refresh(true) && fd.schedules(rules("0.0.42")).size() == 1);
+      check("feed: bundled schedule hidden for an older module", fd.schedules(rules("0.0.40")).isEmpty());
       web.put("http://x/CCM/index.json", "{\"files\":[\"MT08.tournament.json\",\"bad.tournament.json\"]}");
       web.put("http://x/CCM/MT08.tournament.json", MT.replace("Fall of the King", "Fall of the King (fetched)"));
       web.put("http://x/CCM/bad.tournament.json", "{oops");
-      check("feed: fetches and keeps only good files", f.refresh(true) && java.nio.file.Files.exists(dir.resolve("MT08.tournament.json")) && !java.nio.file.Files.exists(dir.resolve("bad.tournament.json")));
-      List<Schedule> got = f.schedules(rules("0.0.42"));
+      check("feed: fetches and keeps only good files", fd.refresh(true) && java.nio.file.Files.exists(dir.resolve("MT08.tournament.json")) && !java.nio.file.Files.exists(dir.resolve("bad.tournament.json")));
+      List<Schedule> got = fd.schedules(rules("0.0.42"));
       check("feed: fetched copy wins over bundled", got.size() == 1 && got.get(0).name.endsWith("(fetched)"));
-      check("feed: no fetch again within a day", !f.refresh(false));
+      check("feed: no fetch again within a day", !fd.refresh(false));
       web.put("http://x/CCM/index.json", "{\"files\":[]}");
-      check("feed: withdrawn schedule removed", f.refresh(true) && f.schedules(rules("0.0.42")).get(0).name.equals("Fall of the King"));
+      check("feed: withdrawn schedule removed", fd.refresh(true) && fd.schedules(rules("0.0.42")).get(0).name.equals("Fall of the King"));
     } catch (java.io.IOException e) { check("feed: " + e, false); }
 
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");

@@ -54,7 +54,7 @@ Round robin and knockout rounds may omit `pairs`: the module generates them (cir
 `{"round":"R1","a":"X","b":"Y","game":1,"sides":["TOP","BOTTOM"],"banners":[5,2],"blocksLost":[9,15],"status":"played"|"forfeit:a"|"partial"|"referee","note":""}`
 
 ## In the game
-Option `TOURNAMENT:<id>:<round>:G<n>`; log name `<id>-<round>-G<n>-<a>-v-<b>`.
+Option `TOURNAMENT:<id>:<round>:G<n>:P<k>:<side of a>` (k: the pair's place in the round's pairs; side TOP, BOTTOM or OPEN), so either module can name both players and sides; log name `<id>-<round>-G<n>-<a>-v-<b>`.
 
 ## Publishing (Mark, 14 Dec 2026)
 Tournament directors apply to publish. A schedule (and each update: pairings, results) is submitted as a pull
