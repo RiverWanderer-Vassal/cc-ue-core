@@ -125,6 +125,23 @@ public final class ChatPlaceTest {
     // F4: to the typing line
     SwingUtilities.invokeAndWait(ChatPlace::focus); idle();
     check(ChatPlace.input.isFocusOwner() || !frame.isFocused(), "F4: the typing line has the focus");
+    check(ChatPlace.place().docked() && ChatPlace.lines.isVisible(), "F4 from the typing line: the chat opened out where it was docked (" + ChatPlace.place() + ")");
+
+    // the Window menu's Chat (Mark, 29 Dec 2026): always plainly in view, wherever it sits
+    SwingUtilities.invokeAndWait(() -> { ChatPlace.setPlace(ChatPlace.Place.BELOW); }); idle();
+    SwingUtilities.invokeAndWait(() -> ChatPlace.split.setDividerLocation(ChatPlace.split.getHeight() - ChatPlace.split.getDividerSize() - 4)); idle();
+    check(ChatPlace.box().getHeight() < ChatPlace.SHOWN_MIN, "squeezed to a thin strip (" + ChatPlace.box().getHeight() + ")");
+    SwingUtilities.invokeAndWait(() -> check(ChatPlace.show(), "shown")); idle();
+    check(ChatPlace.box().getHeight() >= ChatPlace.SHOWN_MIN, "a thin strip opened out (" + ChatPlace.box().getHeight() + ")");
+    SwingUtilities.invokeAndWait(() -> { ChatPlace.box().setVisible(false); ChatPlace.split.setDividerSize(0); }); idle();
+    SwingUtilities.invokeAndWait(ChatPlace::show); idle();
+    check(ChatPlace.box().isShowing() && ChatPlace.split.getDividerSize() > 0, "left hidden: shown again, with its divider");
+    SwingUtilities.invokeAndWait(() -> ChatPlace.setPlace(ChatPlace.Place.WINDOW)); idle();
+    SwingUtilities.invokeAndWait(() -> { ChatPlace.win.setVisible(false); }); idle();
+    SwingUtilities.invokeAndWait(ChatPlace::show); idle();
+    check(ChatPlace.isWindowOpen() && ChatPlace.win.isShowing(), "its own window: brought back into view");
+    SwingUtilities.invokeAndWait(() -> { ChatPlace.offBoard = true; check(!ChatPlace.available() && !ChatPlace.show(), "off the battlefield: no chat to show"); ChatPlace.offBoard = false; });
+    SwingUtilities.invokeAndWait(() -> ChatPlace.setPlace(ChatPlace.Place.LINE)); idle();
 
     // kept on this computer: a new start comes up where the player left it
     SwingUtilities.invokeAndWait(() -> { frame.dispose(); ChatPlace.reset(); });

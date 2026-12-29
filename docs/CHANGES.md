@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.158.0 (29 Dec 2026): the chat from the Window menu
+- `WindowMenu` now starts with **Chat** (then a line), wherever the chat sits; the chat's own window is no longer listed twice. Greyed off the battlefield; left out where the game has no `ChatPlace`. Words: `ui.chat.menu` ("Chat"), `ui.chat.menuTip` in `ChatPlace.EN`.
+- `ChatPlace.show()`: the chat plainly in view and ready to type in: main window forward; typing line only: opened out where it was docked; a strip under 60 px (or collapsed by the divider's arrows): opened to the player's last size; its own window: opened or brought forward; a box a screen hid and did not give back: shown with its divider. `ChatPlace.focus()` (F4) now does the same. `ChatPlace.offBoard` (the game sets it on screens without a chat) and `available()`.
+- **Games:** set `ChatPlace.offBoard = true` on the Start Screen and browser, false on the battlefield (CCN: PreGameBar); copy the two new keys into every language file; make sure the Window menu is installed (`WindowMenu.install`). Folded to the typing line, F4 now opens the chat out (Mark: the chat must be visible when asked for).
+
 ## v0.157.0 (29 Dec 2026): the browser's map switches and Game pieces list
 - `ccue.ui.MapButtons` (from CCN UE's ScenarioBrowser): the column of small buttons under the browser map's zoom buttons: the other side's view (SWAP), printed set-up sheet or Vassal battlefield (VIEW), tilted or flat (TILT), Terrain only, the Game pieces list (LIST) and saving it (SAVE_LIST), the battlefield in its own window (WINDOW). Greyed when a press would do nothing; act on the press; the detached battlefield window gets the same column less LIST and SAVE_LIST. The game gives the state, words and actions (`MapButtons.Host`).
 - `ccue.ui.PiecesList` (from CCN UE's ScenarioPieces): the Game pieces list: headings and rows of pieces with counts, wrapping rows, blocks at one true scale, tiles half as large again, zoom in / out / fit kept for the session, an optional heading tick, hover cards through hooks, and the list as text (`text(head, leadersLine)`). The game fills `groups` from its scenario. Test `MapButtonsTest` (both).
