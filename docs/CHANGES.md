@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.157.0 (29 Dec 2026): the browser's map switches and Game pieces list
+- `ccue.ui.MapButtons` (from CCN UE's ScenarioBrowser): the column of small buttons under the browser map's zoom buttons: the other side's view (SWAP), printed set-up sheet or Vassal battlefield (VIEW), tilted or flat (TILT), Terrain only, the Game pieces list (LIST) and saving it (SAVE_LIST), the battlefield in its own window (WINDOW). Greyed when a press would do nothing; act on the press; the detached battlefield window gets the same column less LIST and SAVE_LIST. The game gives the state, words and actions (`MapButtons.Host`).
+- `ccue.ui.PiecesList` (from CCN UE's ScenarioPieces): the Game pieces list: headings and rows of pieces with counts, wrapping rows, blocks at one true scale, tiles half as large again, zoom in / out / fit kept for the session, an optional heading tick, hover cards through hooks, and the list as text (`text(head, leadersLine)`). The game fills `groups` from its scenario. Test `MapButtonsTest` (both).
+- Already in core for the rest of Napoleonics' browser map: `BattlefieldWindow` (its own window), `TiltView` (tilted/flat), `TourHighlight` + `TourPhases` (tours), `ObjectiveIcons` (objective lighting), `HoverLevel` (hover cards), `ScenarioGroups`, `RuleIndex`, `RuleTags`, `BrowserLook`.
+- **Games:** put these under your browser map's zoom buttons, with your own words (CCN's keys `ui.browser.btn.*`, `ui.pieces.*`); CCN now uses both, pixel for pixel as before.
+
 ## v0.156.0 (29 Dec 2026): player aid viewer
 - `ccue.ui.AidViewer` (from CCN UE's PlayerAids page): a player aid sheet shown whole (Mark: "the whole player aid in tip-top resolution, easily zoomed in"), opening with the whole sheet in view; wheel zooms at the pointer, drag moves, double-click fits again; buttons zoom out, zoom in, Whole sheet, Full width (keys + - 0). Sharp at every size (area-averaged from the full scan, at the screen's pixels on HiDPI), held softly. `new AidViewer(size, loader, words)`; words keys in `AidViewer.EN`. Test `AidViewerTest`.
 - **Games:** show each player aid as its whole sheet in this viewer (one per page tab), never cut into separate cards; copy `AidViewer.EN` into every language file. CCN moves its own page view onto it.
