@@ -23,18 +23,18 @@ public class BotStepBarTest {
     BotSteps steps = new BotSteps();
     boolean[] toPlay = { true }, holding = { false }, thinking = { false }; int[] pace = { -1 };
     BotStepBar bar = new BotStepBar(steps, new BotStepBar.Host() {
-      public String botName() { return "VarRobot"; }
+      public String botName() { return "Varrobot"; }
       public boolean botToPlay() { return toPlay[0]; }
       public boolean thinking() { return thinking[0]; }
       public boolean holding() { return holding[0]; }
       public void setPace(int i) { pace[0] = i; SeatPlayers.paceMs = SeatPlayers.PACE_MS[i]; }
     });
-    check(bar.isVisible() && bar.words().equals("VarRobot is playing."), "playing: " + bar.words());
+    check(bar.isVisible() && bar.words().equals("Varrobot is playing."), "playing: " + bar.words());
     check(bar.pauseButton().isEnabled() && !bar.autoButton().isEnabled() && bar.nextButton().isEnabled(), "Auto: Pause and Next on, Auto greyed");
     check(bar.pauseButton() instanceof ReadableButton, "ReadableButton");
     bar.pauseButton().doClick(0);
     check(steps.paused() && !bar.pauseButton().isEnabled() && bar.autoButton().isEnabled(), "Pause: paused, Auto on");
-    check(bar.words().startsWith("VarRobot is paused"), "paused words: " + bar.words());
+    check(bar.words().startsWith("Varrobot is paused"), "paused words: " + bar.words());
     holding[0] = true; bar.refresh();
     check(bar.words().contains("Next move"), "held words: " + bar.words());
     bar.nextButton().doClick(0);

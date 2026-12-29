@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.155.0 (29 Dec 2026): "Varrobot"
+- Core English defaults say "Varrobot" (Mark: "Varrobot - sentence case."), never "VarRobot": TableStrings (table.robotFor, table.event.robot, .off), SetupStrings (setup.opponent.COMPUTER, .text), TableHost's seat row. **Games:** fix any of your own texts that still say VarRobot (CCN keeps Bernabotte).
+
 ## v0.154.0 (29 Dec 2026): game times, the module tutorial's coach, the two-phase tour step
 - `ccue.results.GameTimes` and `LogTimes` (from CCN UE's own copies): each action's wall-clock time and the session breaks, kept on each computer, merged by earliest, written into the game's own files under a tag the game names (older modules skip it). `LogTimes.collect(text, tag, key)` now takes the tag; `key`, `timelineText` unchanged. Test `GameTimesTest`.
 - `ccue.ui.Coach` (from CCN UE): the module tutorial's signals (windows opened, buttons clicked, keys, the game's own), anchors (`name:`, `text:`, `key:` through the game's words, `region:` the game supplies) and the red light round what a lesson points at. The game keeps its lessons and lesson window. Test `CoachTest`.
