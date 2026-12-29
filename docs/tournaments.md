@@ -1,0 +1,78 @@
+# Tournament schedules (`ccue-tournament/1`)
+
+Mark, 14 Dec 2026: "preload a tournament schedule into the scenario catalogue, supporting the various forms of tournament and with scenarios preconfigured for the tournament standard ... so that players know which game and side to play each month." Piloted in CCM with MT08 "Fall of the King" (Mark, 29 Dec 2026). Code: `ccue.tournament` (engine, no Vassal): `Schedule` (read, check, pairs and slots), `Standings`, `TournamentText` (log name, forum post), `Feed` (approved schedules, daily fetch, bundled fallback); the game supplies `TournamentRules`. Test: `ccue.tournament.TournamentTest`.
+
+## The file
+
+One JSON file per tournament, `<id>.tournament.json`, written by the organiser and republished as rounds are paired
+and results come in. Data only. The module rejects a file (with the reason) if a scenario code, side or option key is
+unknown to it. Size cap 256 KB. 
+
+## Top level
+| Key | Required | Meaning |
+| --- | --- | --- |
+| format | yes | `"ccue-tournament/1"` |
+| game | yes | `CCN`, `CCA`, `CCM`, `CCSB` (module refuses other games' files) |
+| id | yes | Short id, `[A-Za-z0-9-]{2,16}`, used in log names (`OT2027`) |
+| name, organiser, referee | name yes | Display text |
+| links | no | `rules`, `results`, `forum`, `discord` (https only) |
+| placeholder | no | `true` while players or pairings are not yet the organiser's own: the module marks them as placeholders |
+| minVersion | no | Oldest module version that can play it (also read from `standard`) |
+| updated | yes | ISO date of this version; a cached copy is replaced only by a newer one |
+| standard | yes | Settings every game uses unless a round overrides them |
+| structure | yes | Stages, in order |
+| players | yes | `{name, discord?, vassal?, group?, seed?}`; `name` is the forum name |
+| rounds | yes | Rounds published so far |
+| results | no | Organiser's results; win over relayed results |
+
+## standard (CCN mapping in brackets)
+`deck` BASE / GMT90 / GMT75 (`DECK:GMT90`, `DECK:GMT75`), `faces` UPDATED / CLASSIC (`CLASSIC_CARDS`),
+`gmtRules` (GRAND_BATTERY + GARRISON), `leadersOfHonor` (IT6; only with a GMT deck), `options` [raw option keys,
+e.g. GAR_ORIGINAL, community keys], `competitive` (COMPETITIVE), `secureDice` (the game's own secure dice), `touchMove` (TOUCH_MOVE), `edition` 1 / 2 (EPIC,
+Grand Battles), `minVersion`.
+
+## structure stages
+- `{"stage":"swiss","rounds":5,"match":"bothSides","scoring":"OT","ties":["points","banners","oppBanners"]}`
+- `{"stage":"roundRobin","legs":1|2,"match":"bothSides"|"single","scoring":"wins"|"banners"|...,"groups":["A","B"]?}`
+- `{"stage":"groups","heats":5,"advance":2,"scoring":"banners","ties":["blocksLost"]}`
+- `{"stage":"knockout","from":"top8"|"groupTop2"|"seeds","match":"bothSides","ties":["banners","blocksLost","playoff"]}`
+- `{"stage":"ladder","window":"P1M"}` (open challenges, any pairing within the window)
+
+`match`: `single`, `bothSides` (Game 1 sides from the pairing, else `die`; Game 2 swapped), `bestOf:3`.
+`scoring` presets: `OT` (3 / split+more banners 2 / split level 1.5 / split fewer 1 / 0; forfeit win 1),
+`IC` (3 / split by points 2-1 / level 1-1), `banners` (sum), `wins` (1 per game). Or a table
+`{"winBoth":3,"splitMore":2,"splitLevel":1.5,"splitLess":1,"loseBoth":0}`.
+
+## rounds
+A heat of a `groups` stage gives `"heat":n` and `"groupSides":{"Red":"TOP","White":"BOTTOM"}` instead of `pairs`: player i of the first group named meets player (i + n - 1) of the second, so each heat meets someone new, the first group playing its side. `"training":true` marks a practice round (no pairs, not scored). Sides are written `TOP` / `BOTTOM` (the scenario's two sides; the module shows their names).
+
+`{"round":"R3","stage":0,"scenario":"B004","opens":"2027-03-01","due":"2027-03-31","standard":{...}?,"pairs":[{"a":"X","b":"Y","game1":{"a":"TOP"}}]}`
+Round robin and knockout rounds may omit `pairs`: the module generates them (circle method; seeds 1v8, 4v5, 2v7, 3v6;
+`"a":"winner:QF1"`). Sides use the scenario's side names; `die` lets the module draw them with secure dice.
+
+## results
+`{"round":"R1","a":"X","b":"Y","game":1,"sides":["TOP","BOTTOM"],"banners":[5,2],"blocksLost":[9,15],"status":"played"|"forfeit:a"|"partial"|"referee","note":""}`
+
+## In the game
+Option `TOURNAMENT:<id>:<round>:G<n>`; log name `<id>-<round>-G<n>-<a>-v-<b>`.
+
+## Publishing (Mark, 14 Dec 2026)
+Tournament directors apply to publish. A schedule (and each update: pairings, results) is submitted as a pull
+request to a schedules repository; a CI validator checks it automatically (format, game, scenario codes, sides,
+option keys, dates, players named in pairs and results); a maintainer approves the merge. The module loads only
+approved schedules from that repository (`RiverWanderer-Vassal/ue-tournaments`, `<game>/index.json` listing the files), refreshed at most once a day, with the schedules the module was built with as the fallback. A fetched file that does not read is never kept; a file withdrawn from the index is removed.
+
+## Results mode (Mark, 14 Dec 2026: depends on the director)
+Top-level `reporting`, set per tournament (a round may override it):
+- `"mode":"open"`: the module sends the pre-filled result and log; the opponent's module confirms; standings are public.
+- `"mode":"sealed"`: keeps players in suspense. The log (replayable) goes to the director only. The end card says
+  "Result sent to the director" and offers no forum post; standings show only what the director publishes in `results`.
+- `"mode":"forum"`: the module drafts the forum post and shows the log to attach; nothing is sent.
+- `"film": true`: also offer to make the match film (one film, both games) when FFmpeg is installed; it is never required.
+
+## Results service (Mark approved 14 Dec 2026, phase 2, after beta 1)
+Existing `results` Worker (D1 cc-ue-results, R2 cc-ue-results-logs). Module sends the finished game via the relay;
+it counts once the opponent's module confirms (same game id, signed dice record). Standings computed from the
+schedule's scoring; read by the Tournaments tab, a public page and director tools. Sealed: stored, visible only to the
+director (Discord sign-in) until they Publish the round. Director corrections (forfeits, rulings) by PR to the
+schedule, overriding relayed results. CSV feed in the dashboards' columns. Deploy needs Mark's go.
