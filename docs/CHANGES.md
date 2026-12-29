@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.133.0 (29 Dec 2026): counts as icons with numbers (from CCN)
+- **`ccue.ui.CountIcons`** (new), from CCN's side bar (`GamePanel.paintCounts`) and films (`GameFilm.countIcon`): each hand a small card back of its own deck, each national counter its own counter art (area-averaged icon), then the number; seat tags for Epic and team hands; the hover gets each item (the game writes its words and picture); `film` for a film's top bar.
+- **Games:** **CCN** moves onto it (same pixels and hovers). **CCM, CCA, CCSB, Neptune:** draw the side bar's counts and the film's top-bar counts with it, giving your own card backs and counter art (standard "Side bar counts as icons").
+- Test `ccue.ui.CountIconsTest`.
+
 ## v0.132.0 (29 Dec 2026): dice on the battlefield, open ground in hovers, flags ignored by themselves
 - **`ccue.ui.DiceLanding`** (new), from CCN's `BoardCanvas.paintBoardDice`: `size` (true scale, 30 px floor, ring spacing), `score` (which neighbouring hex first), `group`, `clear` (never near the middle of a fight's hex, never two in one: a unit's strength is never covered), `place` (in view, else two groups), `baseRing`/`ring`, `box`, `caption` (wrapped, off the fight's hexes). Standard "Dice on the battlefield" (Mark: "adopt the CCN approach as standard, just adjust icon images"). Test `ccue.ui.DiceLandingTest`.
 - **`ccue.engine.FlagIgnore`** (new): `auto(flags, free, retreatCostsBlock, cardCouldChange, classicLog)`, how many flags a unit ignores without asking, or ASK. Standard "Flags a blocked retreat would cost are ignored by themselves". Test `ccue.engine.FlagIgnoreTest`.
