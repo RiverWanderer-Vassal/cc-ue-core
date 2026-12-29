@@ -12,6 +12,10 @@ public final class FlagIgnoreTest {
     check(FlagIgnore.auto(2, 2, true, true, false) == FlagIgnore.ASK, "a card could change it: ask");
     check(FlagIgnore.auto(2, 2, true, false, true) == FlagIgnore.ASK, "classic log answers");
     check(FlagIgnore.auto(1, 3, true, false, false) == 1, "never more than the flags");
+    check(FlagIgnore.fewest(new int[] { 2, 1, 0, 0 }, false, false) == 2, "fewest flags that lose least");
+    check(FlagIgnore.fewest(new int[] { 0, 0 }, false, false) == FlagIgnore.ASK, "nothing saved: ask");
+    check(FlagIgnore.fewest(new int[] { 1 }, false, false) == 0, "nothing to ignore");
+    check(FlagIgnore.fewest(new int[] { 2, 0 }, true, false) == FlagIgnore.ASK, "a card could change it");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
   }
 }

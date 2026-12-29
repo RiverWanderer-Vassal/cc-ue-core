@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.136.0 (29 Dec 2026): best of Ancients
+- **`FlagIgnore.fewest(lost, cardCouldChange, classicLog)`** (new, from CCA 0.1.327): the fewest flags that lose no more blocks than ignoring all; the game supplies the blocks lost for each number ignored. Which rule every game uses is open for Mark (standards row "Flags a blocked retreat would cost…").
+- **`DiceLanding.place(…, allowed)`** (new overload, from CCA): the game's own places to keep the dice off (CCA: key area, balloons, First Strike card, Epic Initiative boxes). CCA can now use `place` itself; the old overload is unchanged (CCN).
+- Tests: `FlagIgnoreTest`, `DiceLandingTest` extended.
+
 ## v0.135.0 (29 Dec 2026): one shadow for a unit's figures
 - **`ccue.ui.GroupShadow`** (new): `foot(x, y, w)` per figure, `paint(g, feet)` draws one softened shadow for the group on the ground, before the figures (cached, crisp at any zoom). Standard "Figures cast one shadow for the group" (Mark, 29 Dec 2026).
 - **Games:** draw the group shadow before a unit's figures and drop any per-figure ground ellipse. A per-figure contrast edge may stay only very faint: its strength is still being set with Mark in the Medieval figures work, so CCN and CCA change their figures once it is written in the standard.
