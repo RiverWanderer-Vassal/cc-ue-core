@@ -57,6 +57,18 @@ Round robin and knockout rounds may omit `pairs`: the module generates them (cir
 ## Who may play a listed player's games (Mark, 29 Dec 2026)
 A module offers a listed player's games only to the person whose own id of the schedule's kind matches (`Schedule.playerById`): the commandsandcolors.net name they entered, kept with their Discord sign-in, or their Discord name. Anyone else can play the tournament's battles for practice.
 
+## Proving who a player is (Mark, 29 Dec 2026: "A with C"; CCM 0.0.62, `ccmue.ui.SignupProof`, a core candidate)
+- Each player has a code for each tournament, `UE-` + 6 characters, made from `Identity.secret("cctourn1:<id>")` of their Discord sign-in: the same on every computer, and nobody else can make it. Never change the purpose.
+- **commandsandcolors.net tournaments:** the player puts the code in their sign-up post. The module reads `links.forum` and lets them play a listed player's games only once a post **by** that name holds the code. A copy in someone else's post or in a quote doesn't count. Once found, the proof is kept per account and tournament.
+- **Other tournaments:** the player posts `register <ID> <name> <code>` in an open text channel that Berthier reads (not a forum channel or a thread). The first person to register a name keeps it. They can play at once, shown as not yet confirmed.
+- **Berthier's list:** `https://discord-relay.commandsandcolors.workers.dev/tournaments/<ID>` returns `{"tournament","players":[{"name","code","confirmed"}]}`. A `code` may be null, when a director gave someone a name before they registered. Modules read it when a tournament is opened, never on a timer.
+
+### For Tournament Directors (members with the Discord role "Tournament Director", in a channel Berthier reads)
+- `confirm <ID> <name>` confirms a player. For C&C.net tournaments, this also counts as proof in place of the forum post.
+- `confirm <ID> <name> @member` gives the name to that member, to settle a dispute.
+- `remove <ID> <name>` deletes a registration.
+- `end <ID>` when the tournament is over: new registrations are then refused, and the names are deleted 12 months later. `reopen <ID>` undoes it. A tournament nobody ends loses its names 24 months after the last sign-up or confirmation.
+
 ## In the game
 Option `TOURNAMENT:<id>:<round>:G<n>:P<k>:<side of a>` (k: the pair's place in the round's pairs; side TOP, BOTTOM or OPEN), so either module can name both players and sides; log name `<id>-<round>-G<n>-<a>-v-<b>`.
 
