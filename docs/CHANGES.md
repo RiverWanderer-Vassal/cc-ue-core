@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.145.0 (29 Dec 2026): Offer and Join
+- **`ccue.vassal.OfferChannel<S>`** (CCN's, generic in the scenario type): id, name, canPlay, offer, join, withdraw, chosen, lost; `Invitation`, `Listener`.
+- **`ccue.vassal.OfferScreen<S>`** (CCN's Offer screen): `new OfferScreen<>(owner, scenario, side, channels, host)` then `start()` (false when no channel can play); `Host` gives the words (`ui.offer.*`: copy from CCN), the battle's name and the remembered unticked channels.
+- **Games:** **CCA, CCM, CCSB, Neptune** add Where › Offer with their online room as a channel (and v4 rooms where they have a v4 bridge). **CCN**'s OfferChannel extends core's and OfferWindow extends OfferScreen.
+
 ## v0.144.0 (29 Dec 2026): Battle Notes rule tags and FAQ
 - **`ccue.ui.RuleTags`** (from CCN): `tags(catalogueField)`, `place(tags, englishRules, kinds)` (index 0 the lead-in, i the end of rule i), `covers`, `vb`, `tipKey(kinds, tag)` (keys `ui.ruleTag.*`: copy from CCN), `nameKey(tag)`, `html(tag, shownHtml, rule)`, `hover(pane, (tag, rule) -> text)`, `faqHtml(heading, faqs, text, by)`. `COMMON` holds the kinds every C&C game shares; a game adds its own (CCN: Mother Russia, Iron Will ...).
 - **Games:** **CCA, CCM, CCSB, Neptune** show the tags in Battle Notes and the browser details where their catalogue has them, and the FAQ block where their scenarios carry FAQs. **CCN** moves onto it.
