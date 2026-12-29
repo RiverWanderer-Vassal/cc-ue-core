@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.128.0 (29 Dec 2026): What I've changed (from CCN)
+- **`ccue.vassal.ChangedSettings`** (new; from CCN; Fable's review of Mark's first Medieval game: "Also 'What I've changed' (every setting off its default, with Reset)"). The window listing every saved module setting away from its default (where, setting, now, default, Reset), with Reset all; `Row` (the button and the count, top of the module's display settings) and `Heading` (a group heading there). The game passes its (Configurer, default) pairs, the runnables that apply the settings, and a `Host` (its words, the group of each key, a sub-option's name, its preference prefix). Words: `ChangedSettings.EN` (`ui.changed.*`, in CCN's 11 languages: copy them). **CCN** moves onto it (same window). **CCA, CCM, CCSB, Neptune:** add it from the Display menu and the settings tab. Test: `ccue.vassal.ChangedSettingsTest`.
+
 ## v0.127.0 (29 Dec 2026): Army names on the board's edges (from CCM)
 - **`ccue.ui.EdgeBands`** (new; from CCM's side bands, which Mark liked in his first Medieval game; the coordinator ruled they go to every module). The standard "No side-name bands on the board" is replaced by "Army names on the board's edges". `band(g, rect, name, colour)`: Medieval's full-width band in the army colour, name in capitals centred. `plate(g, x, y, h, name, colour, alignRight)`: the name on a small plate in the army colour, for an edge that already holds something. **CCM:** can draw its bands with `band` (same look). **CCN:** the edge strip tinted in the army colour, the name on a plate at its left end (board size unchanged). **CCA, CCSB, Neptune:** add a band on each side's edge (or the plate if the edge carries banners). Test: `ccue.ui.EdgeBandsTest`.
 
