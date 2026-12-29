@@ -26,6 +26,21 @@ public class BoardButtonsTest {
     Graphics2D g = im.createGraphics(); BoardButtons.paintAll(g, w, s); g.dispose();
     Point v = center(w, BoardButtons.SLOT_VIDEO);
     check((im.getRGB(v.x, v.y) >>> 24) > 0, "video painted");
+    { BoardButtons.State d = new BoardButtons.State(); Point dp = center(w, BoardButtons.SLOT_DICE);
+      check(BoardButtons.hitAll(w, dp, d) == -1, "no dice button by default");
+      d.dice = true;
+      check(BoardButtons.hitAll(w, dp, d) == BoardButtons.SLOT_DICE, "dice hit");
+      check("ui.diceTray.title".equals(BoardButtons.tipKey(BoardButtons.SLOT_DICE, d)), "dice tip");
+      check(BoardButtons.at(w, BoardButtons.SLOT_DICE).y > BoardButtons.at(w, BoardButtons.SLOT_VIDEO).y, "dice below video");
+      Rectangle r = BoardButtons.at(w, BoardButtons.SLOT_DICE);
+      BufferedImage a1 = new BufferedImage(w, 400, BufferedImage.TYPE_INT_ARGB), a2 = new BufferedImage(w, 400, BufferedImage.TYPE_INT_ARGB);
+      Graphics2D g1 = a1.createGraphics(); BoardButtons.paintAll(g1, w, d); g1.dispose();
+      d.diceOn = true; Graphics2D g2 = a2.createGraphics(); BoardButtons.paintAll(g2, w, d); g2.dispose();
+      check((a1.getRGB(r.x + 15, r.y + 2) >>> 24) > 100, "dice painted");
+      check(a1.getRGB(r.x + 2, r.y + 15) != a2.getRGB(r.x + 2, r.y + 15), "dice lit while the tray is open");
+      java.util.List<java.awt.geom.Rectangle2D> rs = java.util.List.of(new java.awt.geom.Rectangle2D.Double(0, 0, 10, 10), new java.awt.geom.Rectangle2D.Double(5, 5, 10, 10));
+      check(EdgeBanners.at(rs, 7, 7) == 1, "edge banner: top of a stack first");
+      check(EdgeBanners.at(rs, 2, 2) == 0 && EdgeBanners.at(rs, 30, 30) == -1, "edge banner hit"); }
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }

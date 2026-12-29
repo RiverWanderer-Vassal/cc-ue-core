@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.138.0 (29 Dec 2026): dice tray button and banner clicks for every module
+- **`BoardButtons.SLOT_DICE`** (new slot 8; `SLOTS` is now 9), **`State.dice`/`diceOn`**, public **`diceIcon`** and **`lit`**: the dice tray button that CCN, CCA and Samurai Battles each drew themselves. Its tip key is `ui.diceTray.title` (every game with the tray window has it). Set `st.dice = <a game on the board, not a film or lesson>`, `st.diceOn = <tray window open>`, and on `hitAll(...) == SLOT_DICE` toggle the core `DiceTrayWindow`.
+- **`EdgeBanners.at(rects, x, y)`**: the banner along the edge under a board point. Standard: a click opens that side's `BannerTrack.toggle`; hover says what and which turn (from CCSB 0.0.54).
+- **Games:** **CCSB** drops its own `DICE_BUTTON = SLOTS` painting for the core slot (until then its button moves down one place). **CCA** and **CCN** may swap their `diceIcon` for core's (same drawing). **CCM** adds the tray button with the `DiceTrayWindow` it still owes. **CCN, CCA, CCM, Neptune:** open the banner track on a click on an edge banner.
+
 ## v0.137.0 (29 Dec 2026): strength on a single block
 - **`PieceLook.faceNumber`** (new, from CCM 0.0.70): a single block's strength in the game's own numeral art at the block's scale, else a dark disc. Standard "Strength on a single block": number on the face or block icons up the side (`strengthIcons`), plus Labels, Blocks and Leaders on full blocks in every module.
 - **Games:** **CCM** moves its hits-N drawing onto `faceNumber` and adds the icons choice. **CCA, CCSB, Neptune:** offer the single-block choice (number or icons). **CCN** already has both (its disc stays: no numeral art).
