@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.151.0 (29 Dec 2026): Privacy window words, no jargon in core's English
+- Core's English says **"Online dice"**, never "Secure dice", "Fair Play" or "secure server" (Mark's rules on player text): `ui.privacy.sum.dice`, `setup.share.note`, `intro.data.text`, and every `ui.signin.*` / `ui.fairplay.*` word of `FairPlaySignIn` ("not secured" is now "not checked online").
+- `PrivacyNotice`: a value that is empty or any key name falls back to core's English; English for `ui.about.close`, `ui.privacy.title`, `ui.privacy.link`. New `keys()` and `missing(t)` (the keys a game's lookup leaves as key names) for a game's own check, as CCSB's harness/PrivacyTextsCheck.
+- The section and summary lists, and BotStepBar's speed keys, are no longer written as `{ "key", "key" }`: the games' `tools/i18n` core-fallback parse read those as English (key names shown in CCM's Privacy window). New test `PrivacyWordsTest` checks every `{ "key", "words" }` pair in core for key names and the banned words.
+- **Games:** take the new English for those keys into `en.json` and translate them (each game's own words win over core's); check your own `en.json` for "Secure dice", "Fair Play" and "secure server". A game's `i18nlib.core_fallbacks` may also skip values that look like `ui.*` keys.
+
 ## Docs (29 Dec 2026, after v0.150.0): flares withdrawn
 - The v0.147.0 standards row "Flares" was wrong: Alt / Option + click is the pointer's (CCN replaced its flare with the pointer in 0.1.165). **Games: do not wire `Flares` to a click**; keep the pointer. `Flares` may stay in core to draw a flare an older module sends.
 
