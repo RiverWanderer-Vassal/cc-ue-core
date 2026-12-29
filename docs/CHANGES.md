@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.148.0 (29 Dec 2026): Play in your language
+- **`ccue.ui.LanguageRow`** (from CCN's 12 Days banner): `row(head, LANGS, howIn, back, headInk, linkInk)`, `howTo(near, how, name)`, `LANGS` (the 11 UE languages). CCN's words: `ui.alpha.langs`, `ui.alpha.langHow` ({0} the Settings place).
+- Also from the 29 Dec review, already in core and only to wire: the comment kind "bot" (The computer opponent) is in `ActionComments.KINDS`; Discord status Get the module / Find a game are `UeDiscordStatus` (set `moduleUrl`).
+- **Games:** **CCA, CCM, CCSB, Neptune** show the row on their Start Screen or About. **CCN** moves onto it.
+
 ## v0.147.0 (29 Dec 2026): flares
 - **`ccue.ui.Flares<H>`** (from CCN): `add(hex, who, now)`, `prune(now)`, `paint(g, centre, R, now)`, `MS` (2.6 s). The game drives a 30 ms repaint timer while `prune` is true, reads Alt / Option + click (released where pressed) and sends a never-logged command to the other players.
 - **Games:** **CCA, CCM, CCSB, Neptune** add flares. **CCN** moves onto it (same picture).
