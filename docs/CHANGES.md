@@ -2,8 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
-## Next release (merged 29 Dec 2026): Hidden hands, published cards only once the game is over
+## Next release (merged 29 Dec 2026): Hidden hands, published cards only once the game is over; logs keep whole compounds
 Found while hidden hands were ported to CCA (CCA PR 26).
+- **`LogSaver`: logged compounds keep every part** (found by CCSB, 29 Dec 2026). Vassal's `BasicLogger.LogCommand` strips a logged command's subcommands when it wraps it, and the UE modules rewrite the log after every step, so from the second write on a compound sent with `sendAndLog` reached the .vlog as its first command alone. `LogSaver.write` and `writeNow` now put each logged command's parts back before and after wrapping. Affected before: a Back sent as one compound whose head is not the state line (CCSB before 0.0.45: the file kept the step taken back), seat changes (roster Remove kept, Add and the game's seat record lost), and a state headed by a text command. Games need only bump; a game-side `sendAndLogEach` (CCSB 0.0.45) still works and can stay. A game that calls `bl.write()` itself after logging a compound (not through `LogSaver`) is not covered. Test: `ccue.vassal.LogSaverTest`.
 - **`HandService.published`** returns an empty list until the service's record says the game is finished, as its description always said. Before, it returned the cards shown so far, so the first player to press End game could record a part of the hands as all of them. Games need only bump; a game's own check of the record's `finished` (CCA) can stay or go.
 - The dice service's side (0.6.67): both players' End game at the same moment no longer loses one of the two votes.
 
