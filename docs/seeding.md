@@ -310,7 +310,7 @@ Each step: a core release, then CCN and CCA bump; CCA takes core's piece instead
   - **Rules matrix harness:** engine checked against the module's own displayed charts (combat, movement, cards, soak). CCN: `harness/RulesMatrix.java`.
 
 - From CCA UE 0.1.50–0.1.52 (core-gap sweep, Mark 16 Nov 2026), built to the new standards rows:
-  - **`EndDialog` and `MatchScore` now in two games** (CCN `ccnue.ui.EndDialog`, `ccnue.results.MatchScore`; CCA copies `ccaue.ui.EndDialog`, `ccaue.results.MatchScore`, the tie-break list game-supplied in effect: CCA uses LUCK, LEADERS, BLOCKS). Ready to move to core: `MatchScore` with the `Tie` list supplied by the game, `EndDialog` as is. Games keep `GameFigures`, `BattleReport` and `GameFlow` (their logs, their seats).
+  - **`EndDialog` and `MatchScore` now in two games** (CCN `ccnue.ui.EndDialog`, `ccnue.results.MatchScore`; CCA copies `ccaue.ui.EndDialog`, `ccaue.results.MatchScore`, the tie-break list game-supplied in effect: CCA uses LUCK, LEADERS, BLOCKS). **Moved to core 29 Dec 2026** (`ccue.ui.EndDialog`, `ccue.ui.GameOver`, `ccue.results.MatchScore`; the tie-breaks ticked come from `GameOver.Host.tie`). Games keep `GameFigures`, `BattleReport` and `GameFlow` (their logs, their seats).
   - **`BannerTrack`** in two games (CCA `ccaue.ui.BannerTrack`, record `Game.bannerInfo`): the window is the same; the slot contents (block art, objective tiles) are the game's hook.
   - **Option words** (`ViewOptions.CHOICES`: a two-way choice in the Display menu and Preferences, stored under the old boolean key): a small core helper once `ViewOptions` moves.
 
