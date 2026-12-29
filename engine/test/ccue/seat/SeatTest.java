@@ -17,7 +17,7 @@ public class SeatTest {
   static final class Toy { final List<String> h = new ArrayList<>(); boolean over; }
 
   static class TestHost implements ComputerSeat.Host<Toy, String> {
-    Toy game = new Toy(); SeatPlayer.Seat<Toy, String> seat; int applied, refuseNext, changed; boolean busy; String said;
+    Toy game = new Toy(); SeatPlayer.Seat<Toy, String> seat; int applied, refuseNext, changed; boolean busy; String said; String reasoned;
     public Toy game() { return game; }
     public SeatPlayer.Seat<Toy, String> seatFor(Toy g) { return g.over || g.h.size() % 2 == 0 ? null : seat; }
     public List<String> history(Toy g) { return g.h; }
@@ -27,6 +27,7 @@ public class SeatTest {
     public boolean revealed(Toy g, String a) { return a.startsWith("roll"); }
     public void changed() { changed++; }
     public void said(String r) { said = r; }
+    public void reasoned(Toy g, String a, int index, String r) { reasoned = index + ":" + r; }
   }
 
   public static void main(String[] args) {
@@ -97,6 +98,7 @@ public class SeatTest {
     ui.poll().run();
     check(host.applied == 1 && !cs.thinking() && host.game.h.get(1).startsWith("c1:"), "choice applied: " + host.game.h);
     check("why toy-bots".equals(host.said), "reason told");
+    check("1:why toy-bots".equals(host.reasoned), "every step reasoned, with its index: " + host.reasoned);
     String first = host.game.h.get(1);
 
     // the same record gives the same choice
