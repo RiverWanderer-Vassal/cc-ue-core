@@ -18,6 +18,7 @@ unknown to it. Size cap 256 KB.
 | links | no | `rules`, `results`, `forum`, `discord` (https only) |
 | placeholder | no | `true` while players or pairings are not yet the organiser's own: the module marks them as placeholders |
 | minVersion | no | Oldest module version that can play it (also read from `standard`) |
+| host | no | Where it is run and how players are known: `{"site":"commandsandcolors.net","idKind":"ccnet","signup":"https://…","signupCloses":"2027-01-10"}`. `site` defaults to commandsandcolors.net; `idKind` is `ccnet` (players known by their commandsandcolors.net name: `players[].ccnet`, else `name`) or `discord` (`players[].discord`, matched with the player's Discord sign-in), default `ccnet` on commandsandcolors.net and `discord` elsewhere (Mark, 29 Dec 2026: "not all tourney are managed via cc .net"). Sign-ups are offered while the sign-up page is set, before `signupCloses`, before any scored round `opens` and before any result |
 | updated | yes | ISO date of this version; a cached copy is replaced only by a newer one |
 | standard | yes | Settings every game uses unless a round overrides them |
 | structure | yes | Stages, in order |
@@ -52,6 +53,9 @@ Round robin and knockout rounds may omit `pairs`: the module generates them (cir
 
 ## results
 `{"round":"R1","a":"X","b":"Y","game":1,"sides":["TOP","BOTTOM"],"banners":[5,2],"blocksLost":[9,15],"status":"played"|"forfeit:a"|"partial"|"referee","note":""}`
+
+## Who may play a listed player's games (Mark, 29 Dec 2026)
+A module offers a listed player's games only to the person whose own id of the schedule's kind matches (`Schedule.playerById`): the commandsandcolors.net name they entered, kept with their Discord sign-in, or their Discord name. Anyone else can play the tournament's battles for practice.
 
 ## In the game
 Option `TOURNAMENT:<id>:<round>:G<n>:P<k>:<side of a>` (k: the pair's place in the round's pairs; side TOP, BOTTOM or OPEN), so either module can name both players and sides; log name `<id>-<round>-G<n>-<a>-v-<b>`.
