@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.143.0 (29 Dec 2026): touch move, hand corrections, end turn before the draw, click-through, random side
+- **`ccue.engine.PlayFlow`** (from CCN): `undoAllowed(touchMove)`, `correction(competitive, againstPersonElsewhere)` (AT_ONCE / OPPONENT_APPROVES), `askEndTurn(computerSide, endWindowDraws, oldGame)`, `enemyClick(stillToMove, sameEnemyAgain)` (GO / OUTLINE), `randomSide(free, observer, rng)` (use a `SecureRandom`).
+- Five standards rows: Touch move, Hand corrections, End turn before the draw, Clicks move on to the next step, Random side.
+- **Games:** **CCA, CCM, CCSB, Neptune** add what they lack of the five (none has any of them per the review), asking `PlayFlow`. **CCN** asks `PlayFlow` for the random side and the click-through (same behaviour).
+
 ## v0.142.0 (29 Dec 2026): dice already seen are not shown again
 - **`ccue.ui.DiceSeen`** (from CCN's `animateNewRolls`): keep the rolls shown and their game; on a rebuilt game, `sameTable(shownFirstAction, nowFirstAction, seen, now)` keeps the tray as it was; `decide(sameGame, seen, now, jump)` gives `RESET` (only the last roll, still), `NEW` (throw the rolls after `seen`) or `NONE`.
 - **Games:** **CCA, CCM, CCSB, Neptune** route their dice tray / table dice through it so a resync or a copy never throws dice again. **CCN** moves onto it.
