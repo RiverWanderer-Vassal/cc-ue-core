@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.153.0 (29 Dec 2026): voluntary flags are asked
+- `FlagIgnore.askForMore(k, mayIgnore)`: after the automatic k flags, ask when the unit could ignore more (free or spent), with k as the least, on the usual retreat hexes and ignore icons; no question when nothing more can be ignored. Standards row says so. **Games:** don't leave extra ignores to Undo.
+
 ## Docs (29 Dec 2026, after v0.152.0): flags rule refined by Mark
 - Only flags ignored through support, a Leader, the unit itself or terrain are automatic; Iron Will, cards and other spends are always voluntary. Where the best retreats are equal, the player picks the end hex. **Games:** build `lost[]` from those free ignores only, and ask for the end hex when more than one is best.
 

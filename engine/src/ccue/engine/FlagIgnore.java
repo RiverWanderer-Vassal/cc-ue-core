@@ -50,4 +50,14 @@ public final class FlagIgnore {
     for (int k = 0; k < lost.length; k++) if (lost[k] == min) return k;
     return ASK;
   }
+
+  /**
+   * After the automatic flags (k, from {@link #fewest}), is the player still asked? Yes when the unit could ignore more
+   * (more free flags than k, or something it may spend such as Iron Will): that is voluntary (Mark, 29 Dec 2026: "beyond
+   * that, any ignoring is voluntary"), so the question is shown with k as the least, on the usual retreat hexes and ignore
+   * icons; no when nothing more can be ignored. Core v0.153.0.
+   * @param k the flags ignored automatically
+   * @param mayIgnore every flag it could ignore now, free and spent together (no more than the flags rolled)
+   */
+  public static boolean askForMore(int k, int mayIgnore) { return mayIgnore > k; }
 }
