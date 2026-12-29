@@ -106,8 +106,10 @@ public class HandServiceTest {
     HandService.giveBack(g, Fair.actionHash("reshuffle"), Arrays.asList(played));
     Hands.Card rv = HandService.reveal(g, d3.cards.get(0).k, Fair.actionHash("random discard"), "random discard");
     check(Hands.matches(d3.cards.get(0), Hands.context(M, g, rv.k, "S"), rv), "a card revealed for a rule checks too");
-    check(HandService.published(g).size() == 2, "during the game only the returned and revealed cards are public");
+    check(HandService.record(g).split("\"salt\"").length - 1 == 2, "during the game only the returned and revealed cards are public");
+    check(HandService.published(g).isEmpty(), "and none counts as published: the game is not over");
     check(!HandService.finish(g, "N", kn), "End game from one army: not over");
+    check(HandService.published(g).isEmpty(), "nothing published after one army's End game");
     check(HandService.finish(g, "S", ks), "End game from both: over");
     List<Hands.Card> all = HandService.published(g);
     check(all.size() == 6, "every card published at the end (" + all.size() + ")");
