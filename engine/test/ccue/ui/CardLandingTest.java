@@ -1,0 +1,78 @@
+package ccue.ui;
+
+import java.awt.*;
+import java.awt.geom.*;
+import java.awt.image.BufferedImage;
+import java.util.Set;
+
+/** CardLanding: a command card lands and waits for a click; auto cards go in turn; marker cards stay on their piece till the roll. Headless. */
+public class CardLandingTest {
+  static int fails;
+  static void check(boolean ok, String what) { if (!ok) { fails++; System.out.println("FAIL " + what); } }
+
+  static final class L extends CardLanding<String, CardLanding.Play<String>> {
+    int rolls = 0; boolean anim = true;
+    @Override protected double boardW() { return 1000; }
+    @Override protected double boardH() { return 600; }
+    @Override protected double hexR() { return 50; }
+    @Override protected boolean down(String s) { return s.equals("BOTTOM"); }
+    @Override protected Color sideColor(String s) { return Color.RED; }
+    @Override protected double placeX(CardLanding.Play<String> p, Set<Long> used) { return 300; }
+    @Override protected Point2D pieceCentre(CardLanding.Play<String> p) { return new Point2D.Double(700, 300); }
+    @Override protected int rolls() { return rolls; }
+    @Override protected boolean animate() { return anim; }
+    @Override protected String acknowledgeText() { return "Click to put it away"; }
+    @Override protected void repaint() { }
+  }
+  static void paint(L l) { BufferedImage im = new BufferedImage(1000, 600, BufferedImage.TYPE_INT_ARGB); Graphics2D g = im.createGraphics(); l.paint(g); g.dispose(); }
+
+  public static void main(String[] a) {
+    BufferedImage card = new BufferedImage(62, 87, BufferedImage.TYPE_INT_ARGB);
+    L l = new L(); long t = 1_000_000; CardLanding.clock = t;
+    CardLanding.Play<String> p = new CardLanding.Play<>(card, "BOTTOM", true); p.t0 = t; l.plays.add(p);
+    paint(l);
+    Rectangle2D r0 = l.rects.get(p);
+    check(r0 != null && r0.getCenterY() > 300, "on its way in from the bottom edge: " + r0);
+    CardLanding.clock = t + CardLanding.FLY_MS + 10; paint(l);
+    Rectangle2D r = l.rects.get(p);
+    check(r != null && Math.abs(r.getCenterX() - 300) < 1 && Math.abs(r.getCenterY() - 300) < 1, "landed at its place: " + r);
+    check(p.landed != null, "landed noted");
+    CardLanding.clock = t + 60_000; l.tick();
+    check(l.plays.contains(p), "a command card waits for its click");
+    Point at = new Point((int) r.getCenterX(), (int) r.getCenterY());
+    check(l.grab(r.getCenterX(), r.getCenterY(), at), "a press picks it up");
+    l.release(at);
+    check(p.offAt > 0, "a click sends it off");
+    CardLanding.clock = t + 60_000 + CardLanding.OFF_MS + 5; l.tick();
+    check(!l.plays.contains(p), "gone once off");
+
+    // auto cards go by themselves, one after another
+    long t2 = t + 100_000; CardLanding.clock = t2;
+    CardLanding.Play<String> a1 = new CardLanding.Play<>(card, "TOP", true), a2 = new CardLanding.Play<>(card, "TOP", true);
+    a1.auto = a2.auto = true; a1.t0 = t2; a2.t0 = t2; l.plays.add(a1); l.plays.add(a2);
+    l.release(t2);
+    check(a1.autoOffAt >= t2 + CardLanding.FLY_MS + CardLanding.HOLD_MS, "held to be read: " + (a1.autoOffAt - t2));
+    check(a2.autoOffAt >= a1.autoOffAt + CardLanding.OFF_MS, "the second goes after the first");
+    CardLanding.clock = a1.autoOffAt + 1; l.tick();
+    check(a1.offAt > 0 && a2.offAt == 0, "first off, second still waiting");
+
+    // a marker card on a unit in combat stays till the roll
+    l.plays.clear(); long t3 = t2 + 100_000; CardLanding.clock = t3;
+    CardLanding.Play<String> m = new CardLanding.Play<>(card, "TOP", false); m.t0 = t3; m.pieceId = 4; m.shrink = true; m.rollsAt = 0; l.plays.add(m);
+    CardLanding.clock = t3 + 10_000; l.tick(); paint(l);
+    check(l.plays.contains(m) && l.rects.get(m) != null && l.rects.get(m).getWidth() < 30, "on its unit, small, until the roll");
+    l.rolls = 1; l.tick();
+    check(!l.plays.contains(m), "gone after the roll");
+    // a marker card on no piece goes off again
+    CardLanding.Play<String> n = new CardLanding.Play<>(card, "TOP", false); n.t0 = t3; l.plays.add(n);
+    CardLanding.clock = t3 + CardLanding.FLY_MS + CardLanding.HOLD_MS + CardLanding.OFF_MS + 5; l.tick();
+    check(!l.plays.contains(n), "played on no piece: off again");
+    // a new turn sends waiting cards off; animation off: nothing moves
+    l.anim = false; CardLanding.Play<String> w = new CardLanding.Play<>(card, "TOP", true); w.t0 = CardLanding.clock; l.plays.add(w);
+    l.sendOffAll(); check(!l.plays.contains(w), "animation off: a new turn puts it away at once");
+    check(CardLanding.miniRect(new Point2D.Double(0, 0), 75).getWidth() == 27, "mini card size");
+    CardLanding.clock = 0;
+    System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
+    System.exit(fails == 0 ? 0 : 1);
+  }
+}
