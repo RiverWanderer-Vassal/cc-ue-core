@@ -2,7 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
-## Next release: 12 Days battles corrected after download reach players
+## v0.119.0 (29 Dec 2026): Tournament schedules; 12 Days battles corrected after download reach players
+Mark, 14 Dec 2026 ("preload a tournament schedule into the scenario catalogue ... so that players know which game and side to play each month") and 29 Dec 2026 ("a good time to pilot tournament mode"): piloted in CCM with MT08.
+- **`ccue.tournament`** (new, engine, no Vassal; `docs/tournaments.md`): `Schedule` reads and checks a `ccue-tournament/1` file and gives each player their games (`slots`, `current`; heats of a groups stage made from the two groups), `Standings` (banners with fewer blocks lost, OT points, wins), `TournamentText` (log name `<id>-<round>-G<n>-<a>-v-<b>`, the forum post), `Feed` (approved schedules from `ue-tournaments`, fetched at most daily off the event thread, the module's own as fallback). A game supplies `TournamentRules` (scenario codes and names, side names, option keys, version). Nothing to do for a game that has no Tournaments heading yet. Test: `ccue.tournament.TournamentTest`.
 - **`AlphaDays`**: a held battle file is fetched once a run and replaced when the service's copy differs (before, a held file was never fetched again). A held file the service can't give stays and is not reported as failed. Nothing to do but bump; CCN carries the same change in its `core/` copy (ccnapoleonics-ue `claude/alpha-refetch`) until it syncs. Test: `ccue.vassal.AlphaRefetchTest`.
 
 ## v0.118.0 (28 Dec 2026): Hidden hands ask who is asking

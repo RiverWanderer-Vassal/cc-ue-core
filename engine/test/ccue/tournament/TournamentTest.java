@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: LGPL-2.1-only
+package ccue.tournament;
+
+import java.util.*;
+
+/** Schedules: reading, checking, heats, slots, standings, log names and forum posts. Prints ALL OK. */
+public final class TournamentTest {
+  static int fails;
+  static void check(String what, boolean ok) { System.out.println((ok ? "ok    " : "FAIL  ") + what); if (!ok) fails++; }
+
+  static final String MT =
+      "{\"format\":\"ccue-tournament/1\",\"game\":\"CCM\",\"id\":\"MT08\",\"name\":\"Fall of the King\",\"organiser\":\"Mark McG\",\"placeholder\":true,"
+    + "\"minVersion\":\"0.0.42\",\"standard\":{\"options\":[\"WOTR\"],\"secureDice\":true},"
+    + "\"structure\":[{\"stage\":\"groups\",\"match\":\"single\",\"scoring\":\"banners\",\"ties\":[\"blocksLost\"],\"advance\":2},"
+    + "{\"stage\":\"knockout\",\"match\":\"bothSides\",\"from\":\"groupTop2\",\"scoring\":\"banners\"}],"
+    + "\"players\":[{\"name\":\"Ann\",\"group\":\"Red\"},{\"name\":\"Bob\",\"group\":\"Red\"},{\"name\":\"Cy\",\"group\":\"White\"},{\"name\":\"Di\",\"group\":\"White\"}],"
+    + "\"rounds\":[{\"round\":\"training\",\"scenario\":\"WOTR01\",\"training\":true},"
+    + "{\"round\":\"R1\",\"scenario\":\"WOTR02\",\"heat\":1,\"groupSides\":{\"Red\":\"TOP\",\"White\":\"BOTTOM\"},\"due\":\"2027-01-31\"},"
+    + "{\"round\":\"R2\",\"scenario\":\"WOTR03\",\"heat\":2,\"groupSides\":{\"White\":\"TOP\",\"Red\":\"BOTTOM\"}},"
+    + "{\"round\":\"Final\",\"scenario\":\"WOTR07\",\"stage\":1,\"pairs\":[{\"a\":\"Ann\",\"b\":\"Cy\",\"game1\":{\"a\":\"top\"}}]}],"
+    + "\"results\":[{\"round\":\"R1\",\"a\":\"Ann\",\"b\":\"Cy\",\"sides\":[\"TOP\",\"BOTTOM\"],\"banners\":[6,3],\"blocksLost\":[4,9]},"
+    + "{\"round\":\"R1\",\"a\":\"Bob\",\"b\":\"Di\",\"sides\":[\"TOP\",\"BOTTOM\"],\"banners\":[3,6],\"blocksLost\":[8,5]}],"
+    + "\"reporting\":{\"mode\":\"forum\",\"film\":false}}";
+
+  static TournamentRules rules(String version) {
+    return new TournamentRules() {
+      public String game() { return "CCM"; }
+      public String version() { return version; }
+      public boolean hasScenario(String c) { return c.startsWith("WOTR"); }
+      public String scenarioName(String c) { return "WOTR02".equals(c) ? "Blore Heath" : c; }
+      public String sideName(String c, String s) { return "TOP".equals(s) ? "Lancastrian" : "Yorkist"; }
+      public boolean knowsOption(String k) { return "WOTR".equals(k); }
+    };
+  }
+
+  public static void main(String[] a) {
+    Schedule s = Schedule.parse(MT);
+    check("reads id, name, placeholder", "MT08".equals(s.id) && "Fall of the King".equals(s.name) && s.placeholder);
+    check("standard options and secure dice", s.standard.options.equals(List.of("WOTR")) && s.standard.secureDice);
+    check("round inherits standard", s.round("R1").standard.options.equals(List.of("WOTR")));
+    check("no problems for 0.0.42", s.problems(rules("0.0.42")).isEmpty());
+    check("old version is a problem", s.problems(rules("0.0.41")).size() == 1);
+    check("groups in order", s.groups().equals(List.of("Red", "White")));
+
+    List<Schedule.Pair> h1 = s.pairs(s.round("R1"));
+    check("heat 1: Ann v Cy, Bob v Di, Red TOP", h1.size() == 2 && h1.get(0).a.equals("Ann") && h1.get(0).b.equals("Cy") && h1.get(1).b.equals("Di") && "TOP".equals(h1.get(0).game1));
+    List<Schedule.Pair> h2 = s.pairs(s.round("R2"));
+    check("heat 2: White TOP, Cy v Bob, Di v Ann", h2.size() == 2 && h2.get(0).a.equals("Cy") && h2.get(0).b.equals("Bob") && h2.get(1).b.equals("Ann"));
+    List<Schedule.Slot> sl = s.slots(s.round("R2"), "Ann");
+    check("Ann's R2 slot: v Di as BOTTOM", sl.size() == 1 && sl.get(0).opponent.equals("Di") && "BOTTOM".equals(sl.get(0).side));
+    check("training has no pairs", s.pairs(s.round("training")).isEmpty());
+    check("Ann's current round is R2", "R2".equals(s.current("Ann").id));
+    List<Schedule.Slot> fin = s.slots(s.round("Final"), "Cy");
+    check("final both sides: Cy BOTTOM then TOP", fin.size() == 2 && "BOTTOM".equals(fin.get(0).side) && "TOP".equals(fin.get(1).side) && fin.get(1).game == 2);
+
+    String opt = s.gameOption(sl.get(0));
+    check("game option", "TOURNAMENT:MT08:R2:G1:P1:TOP".equals(opt));
+    String[] f = Schedule.fromOptions(List.of("SECURE_DICE", opt));
+    check("option read back", Arrays.equals(f, new String[] { "MT08", "R2", "1", "1", "TOP" }));
+    check("pair from option", s.pairOf(f).a.equals("Di") && s.pairOf(f).b.equals("Ann"));
+    Schedule.Result made = s.resultOf(f, new int[] { 5, 2 }, new int[] { 6, 11 });
+    check("result from option: Di TOP 5 banners, Ann BOTTOM 2", made.a.equals("Di") && made.banners[0] == 5 && made.blocksLost[1] == 11 && "BOTTOM".equals(made.sides[1]));
+    check("log name", "MT08-R2-G1-Di-v-Ann".equals(TournamentText.logName(s, sl.get(0))));
+
+    List<Standings.Line> st = Standings.of(s, 0);
+    check("standings: Ann and Di 6 banners, Ann fewer blocks lost first", st.get(0).player.equals("Ann") && st.get(1).player.equals("Di") && st.get(0).points == 6);
+    check("standings per group", Standings.group(st, "White").get(0).player.equals("Di"));
+    check("OT points", Arrays.equals(Standings.otPoints(1, 1, 7, 5), new double[] { 2, 1 }) && Arrays.equals(Standings.otPoints(2, 0, 0, 0), new double[] { 3, 0 }));
+
+    String post = TournamentText.forumPost(s, rules("0.0.42"), s.results.get(0));
+    check("forum post", post.startsWith("MT08 Round 1 - Blore Heath\n") && post.contains("Ann (Lancastrian): 6 banners, 4 blocks lost") && post.contains("Cy (Yorkist): 3 banners, 9 blocks lost"));
+
+    boolean threw = false; try { Schedule.parse("{\"format\":\"other\"}"); } catch (IllegalArgumentException e) { threw = true; }
+    check("rejects another format", threw);
+    threw = false; try { Schedule.parse("{\"format\":"); } catch (IllegalArgumentException e) { threw = true; }
+    check("rejects broken JSON", threw);
+    check("unknown player in pairs is a problem", !Schedule.parse(MT.replace("\"b\":\"Cy\",\"game1\"", "\"b\":\"Zed\",\"game1\"")).problems(rules("0.0.42")).isEmpty());
+    check("versions compare", Schedule.newer("0.1.10", "0.1.9") && !Schedule.newer("0.0.42", "0.0.42"));
+
+    try {
+      java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("feed");
+      Map<String, String> web = new HashMap<>();
+      Feed fd = new Feed("CCM", dir, new String[] { "MT08.tournament.json" }, n -> MT, "http://x/");
+      fd.http = web::get;
+      check("feed: bundled schedule when offline", !fd.refresh(true) && fd.schedules(rules("0.0.42")).size() == 1);
+      check("feed: bundled schedule hidden for an older module", fd.schedules(rules("0.0.40")).isEmpty());
+      web.put("http://x/CCM/index.json", "{\"files\":[\"MT08.tournament.json\",\"bad.tournament.json\"]}");
+      web.put("http://x/CCM/MT08.tournament.json", MT.replace("Fall of the King", "Fall of the King (fetched)"));
+      web.put("http://x/CCM/bad.tournament.json", "{oops");
+      check("feed: fetches and keeps only good files", fd.refresh(true) && java.nio.file.Files.exists(dir.resolve("MT08.tournament.json")) && !java.nio.file.Files.exists(dir.resolve("bad.tournament.json")));
+      List<Schedule> got = fd.schedules(rules("0.0.42"));
+      check("feed: fetched copy wins over bundled", got.size() == 1 && got.get(0).name.endsWith("(fetched)"));
+      check("feed: no fetch again within a day", !fd.refresh(false));
+      web.put("http://x/CCM/index.json", "{\"files\":[]}");
+      check("feed: withdrawn schedule removed", fd.refresh(true) && fd.schedules(rules("0.0.42")).get(0).name.equals("Fall of the King"));
+    } catch (java.io.IOException e) { check("feed: " + e, false); }
+
+    System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
+    if (fails > 0) System.exit(1);
+  }
+}
