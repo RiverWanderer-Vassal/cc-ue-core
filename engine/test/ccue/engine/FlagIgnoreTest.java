@@ -16,6 +16,7 @@ public final class FlagIgnoreTest {
     check(FlagIgnore.fewest(new int[] { 0, 0 }, false, false) == FlagIgnore.ASK, "nothing saved: ask");
     check(FlagIgnore.fewest(new int[] { 1 }, false, false) == 0, "nothing to ignore");
     check(FlagIgnore.fewest(new int[] { 2, 0 }, true, false) == FlagIgnore.ASK, "a card could change it");
+    check(FlagIgnore.askForMore(1, 2) && !FlagIgnore.askForMore(2, 2) && !FlagIgnore.askForMore(0, 0), "more to ignore: asked, with the automatic ones as the least");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
   }
 }
