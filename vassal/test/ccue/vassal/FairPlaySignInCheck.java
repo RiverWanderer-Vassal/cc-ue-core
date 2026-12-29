@@ -39,7 +39,7 @@ public class FairPlaySignInCheck {
     check(FairPlaySignIn.t(mine, "ui.signin.menu").equals("Mit Discord anmelden…"), "a module's own word wins");
     check(FairPlaySignIn.t(none, "ui.signin.signedInAs", "Mark").equals("Signed in with Discord as Mark."), "arguments filled in");
     check(FairPlaySignIn.t(none, "ui.fairplay.banned").contains("module's maintainer"), "apostrophes kept");
-    check(FairPlaySignIn.why(none, si).equals("sign in with Discord to use Fair Play dice") && FairPlaySignIn.why(none, ban).contains("banned"), "why: our words for sign-in and bans");
+    check(FairPlaySignIn.why(none, si).equals("sign in with Discord to use online dice") && FairPlaySignIn.why(none, ban).contains("banned"), "why: our words for sign-in and bans");
 
     String url = System.getProperty("ccue.diceUrl");
     if (url == null) { System.out.println("(online part SKIPPED: no -Dccue.diceUrl)"); finish(); return; }
