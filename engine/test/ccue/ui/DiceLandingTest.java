@@ -24,6 +24,8 @@ public final class DiceLandingTest {
     check(DiceLanding.clear(l.pos, fight, R), "clear of the fight");
     for (int i = 0; i < 3; i++) for (Point2D f : fight) check(f.distance(l.pos[i][0], l.pos[i][1]) >= R * 0.62, "no die on a fight hex middle");
     check(l.split == 3, "one group");
+    DiceLanding.Landing l2 = DiceLanding.place(Arrays.asList(new Point2D.Double(274, 255), new Point2D.Double(380, 360)), 3, 0, 0, s, R, 800, 600, null, 0, 0, fight, q -> true, q -> q[0][1] > 300);
+    check(l2.pos[0][1] > 300, "the game's own places kept clear");
     double[][] g = DiceLanding.group(new Point2D.Double(5, 5), 6, 0, 0, 0, s, R, 800, 600, null, 0, 0);
     for (int i = 0; i < 6; i++) check(g[i][0] > 0 && g[i][1] > 0, "on the board");
     check(DiceLanding.score(true, false, false, true, 0) > DiceLanding.score(false, true, true, false, 50), "a fight hex is the last choice");
