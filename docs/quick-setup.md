@@ -25,7 +25,9 @@ Every page lists its answers closest to the board game first, most help last (Ma
 9. **What may the module send?** Test reports; Game results and the C&C.net name on them (once results run). Fair Play and voice recording are explained, not asked (voice is asked in each test game).
 10. Summary: only what will change. **Apply**, then the About page. The About page carries **Quick setup…** to run it again, starting from the current answers.
 
-★ answers are today's defaults: Next all the way through changes nothing. Skip changes nothing and the setup is not shown again.
+**From another UE module** (Mark, 29 Dec 2026: "use another ccue module's entries as a default, where equivalent"): when another UE module on the computer has Quick setup answers (`ccue.vassal.SharedSetup` reads Vassal's preferences folder; the last saved win), a module with none of its own starts from them and its Welcome page says so; a module with its own answers offers them by a button on the Welcome page. Only answers that mean the same here are taken (`Profile.takeShared`): the look and its five answers, where you play, usual opponent and solo system, names not yet filled in, sharing. Never Experience, the earlier module or the boxes owned.
+
+★ answers are today's defaults: Next all the way through changes nothing. (Unless another UE module's answers were filled in: then Next all the way through takes those.) Skip changes nothing and the setup is not shown again.
 
 ## Every module (Mark, 24 Nov 2026)
 Manual and the automation levels are core: every UE module offers them with core's words (standards, "Play levels are core"). A new module implements `QuickSetupGame`, adds its row to the table below and offers Manual in the game before its first release.
