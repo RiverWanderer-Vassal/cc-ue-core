@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.156.0 (29 Dec 2026): player aid viewer
+- `ccue.ui.AidViewer` (from CCN UE's PlayerAids page): a player aid sheet shown whole (Mark: "the whole player aid in tip-top resolution, easily zoomed in"), opening with the whole sheet in view; wheel zooms at the pointer, drag moves, double-click fits again; buttons zoom out, zoom in, Whole sheet, Full width (keys + - 0). Sharp at every size (area-averaged from the full scan, at the screen's pixels on HiDPI), held softly. `new AidViewer(size, loader, words)`; words keys in `AidViewer.EN`. Test `AidViewerTest`.
+- **Games:** show each player aid as its whole sheet in this viewer (one per page tab), never cut into separate cards; copy `AidViewer.EN` into every language file. CCN moves its own page view onto it.
+
 ## v0.155.0 (29 Dec 2026): "Varrobot"
 - Core English defaults say "Varrobot" (Mark: "Varrobot - sentence case."), never "VarRobot": TableStrings (table.robotFor, table.event.robot, .off), SetupStrings (setup.opponent.COMPUTER, .text), TableHost's seat row. **Games:** fix any of your own texts that still say VarRobot (CCN keeps Bernabotte).
 
