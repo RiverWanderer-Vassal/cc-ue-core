@@ -8,6 +8,9 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 - `ccue.ui.TourPhases` (from CCN UE): a tour step about a watercourse in two phases (the river lit, then its fords and bridges flash and the legend's second part slides in, `RevealLabel`). New constructor `TourPhases(repaint, animate, clock)`: the game gives whether animation is on and its clock (the film clock in videos). Test `TourPhasesTest`.
 - **Games:** CCN swaps its own `GameTimes`/`LogTimes`, `Coach` and `TourPhases` for these, with no change in play, and keeps the tag `CCN6T`. Other games may take them: game times with a tag of their own (CCA `CCA6T`), a coach for a module course, two-phase steps where a tour names a river with fords or bridges.
 
+## Docs (29 Dec 2026, after v0.153.0)
+- Retreat flags: a route onto a lone friendly Leader ends the retreat and loses nothing, even short of the full distance; it counts in `FlagIgnore.fewest`'s `lost[]` and his hex is an end hex (Mark). **Games:** check your route search does this.
+
 ## v0.153.0 (29 Dec 2026): voluntary flags are asked
 - `FlagIgnore.askForMore(k, mayIgnore)`: after the automatic k flags, ask when the unit could ignore more (free or spent), with k as the least, on the usual retreat hexes and ignore icons; no question when nothing more can be ignored. Standards row says so. **Games:** don't leave extra ignores to Undo.
 
