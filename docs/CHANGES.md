@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.127.0 (29 Dec 2026): Army names on the board's edges (from CCM)
+- **`ccue.ui.EdgeBands`** (new; from CCM's side bands, which Mark liked in his first Medieval game; the coordinator ruled they go to every module). The standard "No side-name bands on the board" is replaced by "Army names on the board's edges". `band(g, rect, name, colour)`: Medieval's full-width band in the army colour, name in capitals centred. `plate(g, x, y, h, name, colour, alignRight)`: the name on a small plate in the army colour, for an edge that already holds something. **CCM:** can draw its bands with `band` (same look). **CCN:** the edge strip tinted in the army colour, the name on a plate at its left end (board size unchanged). **CCA, CCSB, Neptune:** add a band on each side's edge (or the plate if the edge carries banners). Test: `ccue.ui.EdgeBandsTest`.
+
 ## v0.126.0 (29 Dec 2026): A save never applies the waiting steps (fault found by CCM)
 - **`StepQueue.pending()`** (new): the waiting steps as a copy, nothing applied. **The fault:** core `LogSaver` calls `GameState.setModified(false)` after every log write; in Vassal 3.8.1 that calls the module's `getRestoreCommand()`, and a game whose `getRestoreCommand()` began with `showQueue.flush()` (CCN, CCM) applied every waiting step at once, so cause before effect was lost in real games (CCM: three steps within 40 ms). **Games:** `getRestoreCommand()` must not flush: return the history plus `pending()` steps (a save still holds every step received). CCN does this now; CCM did it its own way (0.0.67), and can switch; check CCA, CCSB and Neptune for a flush there.
 
