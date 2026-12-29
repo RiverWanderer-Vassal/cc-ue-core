@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.132.0 (29 Dec 2026): dice on the battlefield, open ground in hovers, flags ignored by themselves
+- **`ccue.ui.DiceLanding`** (new), from CCN's `BoardCanvas.paintBoardDice`: `size` (true scale, 30 px floor, ring spacing), `score` (which neighbouring hex first), `group`, `clear` (never near the middle of a fight's hex, never two in one: a unit's strength is never covered), `place` (in view, else two groups), `baseRing`/`ring`, `box`, `caption` (wrapped, off the fight's hexes). Standard "Dice on the battlefield" (Mark: "adopt the CCN approach as standard, just adjust icon images"). Test `ccue.ui.DiceLandingTest`.
+- **`ccue.engine.FlagIgnore`** (new): `auto(flags, free, retreatCostsBlock, cardCouldChange, classicLog)`, how many flags a unit ignores without asking, or ASK. Standard "Flags a blocked retreat would cost are ignored by themselves". Test `ccue.engine.FlagIgnoreTest`.
+- Standard "Hover leaves out open ground" (docs only).
+- **Games:** **CCN** moves onto DiceLanding (same landings on 200,000 random cases; its engine keeps its own versioned flag options, which FlagIgnore states). **CCM, CCA, CCSB, Neptune:** throw dice with DiceLanding in place of their own placement and captions (only the dice faces stay the game's); call FlagIgnore from the retreat step; check the hover rule (Neptune: open sea).
+
 ## v0.131.0 (29 Dec 2026): Rules OFF strip and the off-the-battlefield palette (from CCN)
 - **`ccue.ui.RulesOff`** (new): the Manual level's mark, a red edge round the battlefield and the red strip at its top with an open padlock and the words (and the reason given), wrapped; `paint(g, w, h, text, why)` returns the strip's bounds for the click that offers the rules back (standard "The Rules OFF strip turns the rules back on").
 - **`ccue.ui.OffBoardPalette`** (new): Rules OFF's palette of the pieces off the battlefield, by side, a piece from the Victory Banner track marked in gold, each dragged onto a hex to bring it back (the drag carries `<flavor><id>`). The game answers a `Host` (words, groups of `Entry`).
