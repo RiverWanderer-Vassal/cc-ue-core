@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.141.0 (29 Dec 2026): graphics card details in reports
+- **`ccue.ui.GraphicsCards`** (moved from CCN as is): `start()` at module start (background, no window), `line()` for a report's computer details ("Graphics: <card> (driver …); drawn by Direct3D").
+- **Games:** **CCA, CCM, CCSB, Neptune** call `GraphicsCards.start()` where the module starts and add `GraphicsCards.line()` to their report environment. **CCN** moves onto it.
+
 ## v0.140.0 (29 Dec 2026): choices beside the unit, answers on the left, Window menu
 - **`ccue.ui.ChoiceBubble`** (from CCN #130): `panel()` (the parchment bubble), `show(bar, bubble, board)` (the prompt's buttons into it, on the battlefield), `hide(bubble)`, `place(size, sx, sy, rr, keep, w, h)` (right, left, below, above, clear of the battle; call after each paint), and `answerOrder(list, left)` for answer buttons at the strip's left end.
 - **`ccue.vassal.WindowMenu`** (from CCN 0.1.397, moved as is): `install(menuBar, title, none, beforeTitle)`, `open()`, `bringToFront(w)`. Keys `ui.window.menu`, `ui.window.none` (copy from CCN).
