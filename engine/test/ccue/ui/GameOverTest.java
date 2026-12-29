@@ -14,7 +14,8 @@ public class GameOverTest {
     MatchScore.Figures f = new MatchScore.Figures();
     Collection<String> options = new ArrayList<>();
     EnumSet<Tie> ties = EnumSet.allOf(Tie.class);
-    boolean canStart = true; String restarted; int exits;
+    boolean canStart = true; String restarted; int exits; String end;
+    @Override public String endLine() { return end; }
     Map<String, String> words = new HashMap<>();
     @Override public String text(String key, Object... args) { return words.get(key); }
     @Override public Component owner() { return null; }
@@ -47,6 +48,9 @@ public class GameOverTest {
     check(m.heading().equals("Yorkist wins"), "heading from the game: " + m.heading());
     check(m.title().equals("Game over"), "English fallback");
     check(m.sub().contains("Turns: 9. Actions: 368."), "length line: " + m.sub());
+    h.end = "Yorkist wins"; check(!GameOver.overModel(go).sub().contains("Yorkist wins"), "an end line equal to the heading is not repeated");
+    h.end = "Yorkist reach 6 Victory Banners"; check(GameOver.overModel(go).sub().startsWith("Yorkist reach"), "another end line is shown");
+    h.end = null;
     check(m.rows().size() == 5 && m.rows().get(0).label.equals("Victory Banners (6 to win)") && m.rows().get(0).a.equals("6"), "core rows");
     check(m.rows().get(3).label.equals("Leaders lost"), "no Guard: Leaders lost");
     check(m.columns()[0].contains("Yorkist") && m.columns()[0].contains("Mark"), "column names side and player");
@@ -80,6 +84,7 @@ public class GameOverTest {
     h.ties = EnumSet.of(Tie.LEADERS);
     mm = GameOver.matchModel(go, l1, l2, "Mark", "Lars");
     check(mm.heading().equals("Mark wins the Match") && mm.sub().contains("tie-break"), "tie-break decides: " + mm.sub());
+    check(mm.sub().contains("Leaders lost: fewer wins") && !mm.sub().contains("Guard"), "no Guard: the deciding tie-break is Leaders only: " + mm.sub());
     mm.ticked(3 + Tie.LEADERS.ordinal(), false);
     check(!h.tie(Tie.LEADERS), "untick keeps the preference");
     mm = GameOver.matchModel(go, l1, l2, "Mark", "Lars");
