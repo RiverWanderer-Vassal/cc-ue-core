@@ -60,6 +60,18 @@ public class ProfileTest {
     check(u.show == Profile.Show.BRISK && new Profile().lookOf(true, all) == Profile.Look.UE, "slow computer: Ultimate Edition plays Brisk and still reads as UE");
     Profile c = new Profile(); c.units = Profile.Units.LABELS; check(c.lookOf(false, all) == Profile.Look.CUSTOM, "Toganalper's mix (modern look, v4 counters) is Customise");
     check(!Profile.decode("automation=FULL").lookStored && Profile.decode("look=V4").lookStored && Profile.decode("look=V4").look == Profile.Look.V4, "a stored look is known as chosen");
+    { // takeShared (Mark, 29 Dec 2026): only answers that mean the same in this game
+      Profile src = new Profile(); src.automation = Profile.Automation.HANDS_ON; src.sound = Profile.Sound.KEY_MOMENTS; src.units = Profile.Units.LABELS;
+      src.opponent = Profile.Opponent.COMPUTER; src.soloMode = Profile.SoloMode.CDG; src.screen = Profile.Screen.DESKTOP; src.displayName = "Other"; src.bgg = "b";
+      src.experience = Profile.Experience.NEW; src.owned.add(1); src.ownedAsked = true; src.testReports = false;
+      QuickSetupGame plain = new QuickSetupGame() { public Profile current() { return new Profile(); } public void apply(Profile p) { }
+        public boolean offers(Profile.Units u) { return u != Profile.Units.LABELS; } public boolean offersComputer() { return false; } };
+      Profile t = new Profile(); t.displayName = "Mine"; t.takeShared(src, plain);
+      check(t.automation == Profile.Automation.HANDS_ON && !t.testReports, "levels and sharing taken");
+      check(t.sound == Profile.Sound.ON && t.units == Profile.Units.BLOCKS && t.opponent == Profile.Opponent.ONLINE && t.soloMode == Profile.SoloMode.NORMAL && t.screen == Profile.Screen.LAPTOP, "what the game lacks is left");
+      check("Mine".equals(t.displayName) && "b".equals(t.bgg), "own names kept, empty ones filled");
+      check(t.experience == Profile.Experience.BOARD_GAME && t.owned.isEmpty() && !t.ownedAsked, "experience and boxes not taken");
+    }
     System.out.println(bad == 0 ? "ALL OK" : bad + " FAILED");
     if (bad > 0) System.exit(1);
   }

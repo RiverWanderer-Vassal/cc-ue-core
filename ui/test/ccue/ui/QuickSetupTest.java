@@ -30,7 +30,8 @@ public class QuickSetupTest {
     public boolean offersKeyMoments() { return true; }
     public boolean offers(Profile.SoloMode m) { return !guest; }
     public boolean offersScreen() { return !guest; }
-    boolean earlier;
+    boolean earlier; Profile suggested;
+    public Profile suggested() { return suggested; }
     public String earlierModule(Profile.Earlier e) { return !earlier ? null : e == Profile.Earlier.RULES_FREE ? "the v4 module" : "the v5 module"; }
   }
 
@@ -247,6 +248,38 @@ public class QuickSetupTest {
       SwingUtilities.invokeAndWait(() -> od[0] = QuickSetup.boxesDialog(null, bg, s, p -> closed[0] = p)); idle();
       SwingUtilities.invokeAndWait(() -> od[0].dispose()); idle();
       check(closed[0] == null, "closed: null");
+    }
+    // Another UE module's answers (Mark, 29 Dec 2026): a module with none of its own starts from them
+    {
+      Profile other = new Profile(); other.lookPreset(Profile.Look.CUSTOM, false, u -> true);
+      other.style = Profile.Style.ADMIN; other.automation = Profile.Automation.FULL; other.help = Profile.BoardHelp.LIGHT; other.sound = Profile.Sound.KEY_MOMENTS;
+      other.units = Profile.Units.LABELS; other.opponent = Profile.Opponent.EMAIL; other.displayName = "Mark B"; other.bgg = "river";
+      other.experience = Profile.Experience.VASSAL; other.owned.add(3); other.ownedAsked = true; other.lookStored = true;
+      other.sharedFrom = "Commands & Colors: Napoleonics"; other.startFrom = true;
+      Game og = new Game(); og.labels = false; og.suggested = other; Profile[] ogot = { null }; JDialog[] odl = new JDialog[1];
+      SwingUtilities.invokeAndWait(() -> odl[0] = QuickSetup.dialog(null, null, og, s, null, null, p -> ogot[0] = p)); idle();
+      QuickSetup oq = (QuickSetup) odl[0].getContentPane();
+      check(QuickSetup.named(oq, "setup.welcome.shared") != null && QuickSetup.named(oq, "setup.welcome.useShared") == null, "welcome says the answers are filled in");
+      if (shots != null) shot(odl[0], shots + "-shared.png");
+      check(oq.p.automation == Profile.Automation.FULL && oq.p.help == Profile.BoardHelp.LIGHT && oq.p.sound == Profile.Sound.KEY_MOMENTS && oq.p.opponent == Profile.Opponent.EMAIL, "equivalent answers taken");
+      check(oq.p.units == Profile.Units.BLOCKS, "units this game lacks stay Blocks: " + oq.p.units);
+      check(oq.p.experience == Profile.Experience.BOARD_GAME && oq.p.owned.isEmpty() && !oq.p.ownedAsked, "experience and boxes are the other game's, not taken");
+      check("Mark B".equals(oq.p.displayName) && "river".equals(oq.p.bgg), "names taken");
+      check(oq.p.look == Profile.Look.CUSTOM && oq.pages.contains("automation"), "a customised look shows its pages: " + oq.p.look);
+      SwingUtilities.invokeAndWait(() -> oq.go(oq.pages.size() - 1)); idle();
+      check(QuickSetup.named(oq, "setup.summary.automation") != null, "summary lists what will change");
+      click(oq, "setup.next"); idle();
+      check(ogot[0] != null && og.applied != null && og.applied.automation == Profile.Automation.FULL, "applied");
+      // a module that has its own answers only offers them, by a button on the Welcome page
+      Profile other2 = other.copy(); other2.sharedFrom = other.sharedFrom; other2.lookStored = true; other2.startFrom = false;
+      Game ag = new Game(); ag.suggested = other2; JDialog[] adl = new JDialog[1];
+      SwingUtilities.invokeAndWait(() -> adl[0] = QuickSetup.dialog(null, null, ag, s, null, null, p -> { })); idle();
+      QuickSetup aq = (QuickSetup) adl[0].getContentPane();
+      check(aq.p.automation == Profile.Automation.STANDARD && QuickSetup.named(aq, "setup.welcome.useShared") != null, "own answers kept, button offered");
+      int q0 = aq.questions();
+      click(aq, "setup.welcome.useShared"); idle();
+      check(aq.p.automation == Profile.Automation.FULL && aq.p.units == Profile.Units.LABELS && aq.questions() == q0 + 5 && QuickSetup.named(aq, "setup.welcome.shared") != null, "button fills them in: " + aq.questions());
+      SwingUtilities.invokeAndWait(() -> { odl[0].dispose(); adl[0].dispose(); });
     }
     System.out.println(bad == 0 ? "ALL OK" : bad + " FAILED");
     System.exit(bad == 0 ? 0 : 1);
