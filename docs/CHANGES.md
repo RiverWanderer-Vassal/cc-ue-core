@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.154.0 (29 Dec 2026): game times, the module tutorial's coach, the two-phase tour step
+- `ccue.results.GameTimes` and `LogTimes` (from CCN UE's own copies): each action's wall-clock time and the session breaks, kept on each computer, merged by earliest, written into the game's own files under a tag the game names (older modules skip it). `LogTimes.collect(text, tag, key)` now takes the tag; `key`, `timelineText` unchanged. Test `GameTimesTest`.
+- `ccue.ui.Coach` (from CCN UE): the module tutorial's signals (windows opened, buttons clicked, keys, the game's own), anchors (`name:`, `text:`, `key:` through the game's words, `region:` the game supplies) and the red light round what a lesson points at. The game keeps its lessons and lesson window. Test `CoachTest`.
+- `ccue.ui.TourPhases` (from CCN UE): a tour step about a watercourse in two phases (the river lit, then its fords and bridges flash and the legend's second part slides in, `RevealLabel`). New constructor `TourPhases(repaint, animate, clock)`: the game gives whether animation is on and its clock (the film clock in videos). Test `TourPhasesTest`.
+- **Games:** CCN swaps its own `GameTimes`/`LogTimes`, `Coach` and `TourPhases` for these, with no change in play, and keeps the tag `CCN6T`. Other games may take them: game times with a tag of their own (CCA `CCA6T`), a coach for a module course, two-phase steps where a tour names a river with fords or bridges.
+
 ## v0.153.0 (29 Dec 2026): voluntary flags are asked
 - `FlagIgnore.askForMore(k, mayIgnore)`: after the automatic k flags, ask when the unit could ignore more (free or spent), with k as the least, on the usual retreat hexes and ignore icons; no question when nothing more can be ignored. Standards row says so. **Games:** don't leave extra ignores to Undo.
 
