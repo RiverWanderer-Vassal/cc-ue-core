@@ -90,6 +90,8 @@ public final class ShowTest {
     StepQueue<Integer> q = new StepQueue<Integer>(() -> showing[0], got::add, 3, 0, () -> t[0]).manual();
     for (int i = 1; i <= 4; i++) q.offer(i);
     check(got.isEmpty() && q.size() == 4, "steps wait while the board shows");
+    List<Integer> p = q.pending(); p.clear();
+    check(q.pending().equals(Arrays.asList(1, 2, 3, 4)) && got.isEmpty() && q.size() == 4, "pending: a copy of what waits, nothing applied");
     q.tick();
     check(got.equals(Arrays.asList(1, 2, 3, 4)) && !q.waiting(), "a backlog is applied at once " + got);
     q.offer(5); q.offer(6);
