@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.149.0 (29 Dec 2026): Figure-on-figure edges, strengths set
+- `ccue.ui.GroupShadow.Edges`: per unit, call `before(g, fig, x, y, w, h)` just before each figure (back to front) and `after(fig, x, y, w, h)` once it is drawn. Each later figure lays a very faint blurred silhouette (`EDGE` 0.14, `EDGE_BLUR` 2, offset `EDGE_DX` 0.10 / `EDGE_DY` 0.04 toward the back) on the figures already drawn, never on the ground.
+- Strengths approved by Mark ("ok+"): group shadow 0.38 (unchanged), figure on figure 0.14 at most. Standards row "Figures cast one shadow for the group" now gives them.
+- **Games:** in Figures view, drop any per-figure ground ellipse and per-figure dark silhouette; paint `GroupShadow.paint(g, feet)` before the unit's figures and wrap each figure in an `Edges` pair.
+
 ## v0.148.0 (29 Dec 2026): Play in your language
 - **`ccue.ui.LanguageRow`** (from CCN's 12 Days banner): `row(head, LANGS, howIn, back, headInk, linkInk)`, `howTo(near, how, name)`, `LANGS` (the 11 UE languages). CCN's words: `ui.alpha.langs`, `ui.alpha.langHow` ({0} the Settings place).
 - Also from the 29 Dec review, already in core and only to wire: the comment kind "bot" (The computer opponent) is in `ActionComments.KINDS`; Discord status Get the module / Find a game are `UeDiscordStatus` (set `moduleUrl`).
