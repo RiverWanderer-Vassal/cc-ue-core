@@ -1,0 +1,67 @@
+package ccue.ui;
+
+import java.awt.Graphics2D;
+import java.awt.geom.Point2D;
+import java.awt.image.BufferedImage;
+
+/** Checks ccue.ui.StandingBlocks: every block inside its hex, back rows first, a Leader behind, shadows up and right. */
+public class StandingBlocksTest {
+  static int fails = 0;
+  static void check(boolean ok, String what) { if (!ok) { fails++; System.out.println("FAIL " + what); } }
+
+  public static void main(String[] a) {
+    StandingBlocks sb = new StandingBlocks(new StandingBlocks.Spec());
+    StandingBlocks.Spec s = sb.spec;
+    double rr = s.hexR - s.marginMm * s.unitsPerMm / Math.cos(Math.PI / 6), half = rr * Math.cos(Math.PI / 6);
+    for (double w : new double[] { 18, 22, 28 })
+      for (int n = 1; n <= 6; n++)
+        for (boolean two : new boolean[] { false, true })
+          for (boolean leader : new boolean[] { false, true })
+            for (double spread : new double[] { 1, 4 }) {
+              if (two && spread > 1) continue;
+              String what = "w" + w + " n" + n + (two ? " two up" : " file") + (leader ? " +Leader" : "") + " spread" + spread;
+              double[][] g = sb.ground(n, two, w, leader, w == 22 ? 2 : 0, spread);
+              check(g.length == n + (leader ? 1 : 0), what + ": places");
+              // the unit's blocks back rows first: each foot no nearer the player than the next
+              for (int i = 1; i < n; i++) check(g[i][1] >= g[i - 1][1] - 1e-9, what + ": back rows first");
+              if (leader) { double front = -1e9; for (int i = 0; i < n; i++) front = Math.max(front, g[i][1]); check(g[n][1] < front, what + ": Leader behind the front block"); }
+              if (w == 18 && n <= 4 || w == 22 && !two && n <= 3)   // these always fit whole (the biggest close up as far as they can)
+                for (int i = 0; i < g.length; i++) {
+                  double ww = i >= n ? s.leaderMm : w;
+                  for (double x : new double[] { g[i][0] - ww / 2, g[i][0] + ww / 2 }) for (double y : new double[] { g[i][1] - s.depthMm, g[i][1] }) {
+                    double bx = (x + (y < g[i][1] || x > g[i][0] ? s.sideMm() : 0)) * s.unitsPerMm, by = y * s.unitsPerMm;
+                    check(Math.abs(bx) <= half + 1e-6 && Math.abs(bx) / Math.sqrt(3) + Math.abs(by) <= rr + 1e-6, what + ": inside the hex");
+                  }
+                }
+              check(sb.ground(n, two, w, leader, w == 22 ? 2 : 0, spread) == g, what + ": cached");
+            }
+    // two up: the rear block shows beside the one in front (rearShow), the files apart
+    double[][] inf = sb.ground(4, true, 18, false, 0, 1);
+    check(inf[0][0] - inf[2][0] > s.sideMm(), "two up: rear block's strip shows");
+    check(inf[1][0] - inf[0][0] > 18, "two up: two files");
+    // standBack: moved back, never forward, a copy
+    double[][] g = sb.ground(2, true, 18, true, 0, 1), b = sb.standBack(g, 18, 2);
+    check(b != g && b[0][1] <= g[0][1] && b[0][0] == g[0][0], "standBack moves back");
+    // standOn: a flat camera stands the foot where it was asked
+    BufferedImage im = new BufferedImage(18 * 5 + 20, 18 * 5 + 12, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D gi = im.createGraphics(); gi.setColor(java.awt.Color.RED); gi.fillRect(1, 11, 90, 90); gi.dispose();
+    TiltView tv = new TiltView(); tv.setElevation(80); tv.setup(1000, 1000, 50, 100);
+    Point2D hex = new Point2D.Double(500, 500);
+    double[] at = sb.standOn(tv, hex, hex, new double[] { 0, 0 }, im, 1.0);
+    check(at.length == 3 && at[2] > 0 && !Double.isNaN(at[0]), "standOn gives a place and scale");
+    double[] behind = sb.standOn(tv, hex, hex, new double[] { 0, -20 }, im, 1.0);
+    check(behind[1] < at[1], "standOn: further back stands higher up the picture");
+    // the shadow lies up and to the right of the block's foot
+    Object[] sh = sb.makeShadow(im);
+    BufferedImage m = (BufferedImage) sh[0]; double ox = (Double) sh[1], oy = (Double) sh[2];
+    check(ox + m.getWidth() > im.getWidth() - 20 + 10, "shadow reaches right of the block");
+    check(oy + m.getHeight() >= im.getHeight() - 2, "shadow starts at the foot");
+    check(oy < im.getHeight() - 30, "shadow goes up (back)");
+    s.shadows = false; BufferedImage canvas = new BufferedImage(300, 300, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D gc = canvas.createGraphics(); sb.shadow(gc, im, 50, 50, 1); gc.dispose();
+    boolean any = false; for (int y = 0; y < 300 && !any; y++) for (int x = 0; x < 300; x++) if ((canvas.getRGB(x, y) >>> 24) != 0) { any = true; break; }
+    check(!any, "shadows off: nothing drawn");
+    System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
+    if (fails > 0) System.exit(1);
+  }
+}
