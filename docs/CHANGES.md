@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## Docs (29 Dec 2026, after v0.152.0): flags rule refined by Mark
+- Only flags ignored through support, a Leader, the unit itself or terrain are automatic; Iron Will, cards and other spends are always voluntary. Where the best retreats are equal, the player picks the end hex. **Games:** build `lost[]` from those free ignores only, and ask for the end hex when more than one is best.
+
 ## v0.152.0 (29 Dec 2026): the retreat flags rule, settled by Mark
 - Standards row "Flags a blocked retreat would cost are ignored by themselves" now gives Mark's rule: ignore the **fewest** free flags that save the blocks, then retreat as far as is free; any more ignoring is voluntary (the player chooses). `FlagIgnore.fewest` is the rule; `FlagIgnore.auto` stays for old games only. No API change.
 - **Games:** use `FlagIgnore.fewest(lost, …)` with `lost[k]` = blocks lost ignoring k of the free flags (play each out on a copy, or count hexes of room); new games only, keep old saved games on their rule. CCN: option FEWEST_IGNORE. CCA already does this (0.1.327). Medieval and Neptune: switch from "ignore all" now.

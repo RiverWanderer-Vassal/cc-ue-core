@@ -33,7 +33,10 @@ public final class FlagIgnore {
   /**
    * THE rule (Mark, 29 Dec 2026: "it must ignore as many as needed to avoid losing blocks. Once that requirement is
    * meet, the unit must take a retreat path the avoids blocking terrain for as long a path as possible. beyond that, any
-   * ignoring is voluntary"; from CCA UE 0.1.327): the fewest flags that lose no more blocks than ignoring all it may, so the unit
+   * ignoring is voluntary"; then "only the specific methods (support, leader, unit, terrain) of ignoring flags are
+   * mandatory. iron will etc are voluntary always", and "once it reaches a choice between equal outcomes, the player is
+   * given the decision": lost[] counts only those free ignores, and the game asks for the end hex when the best are
+   * equal; from CCA UE 0.1.327): the fewest flags that lose no more blocks than ignoring all it may, so the unit
    * still retreats as far as is free. lost[k]: the blocks the unit loses if it ignores k flags (k = 0 .. all it may ignore
    * for free), worked out by the game (CCA plays each answer out on a copy). Returns that k, 0 when there is nothing to
    * ignore, or {@link #ASK} when the player should choose (a card could change it, a classic log answers, or ignoring
