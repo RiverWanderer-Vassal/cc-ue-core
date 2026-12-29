@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.137.0 (29 Dec 2026): strength on a single block
+- **`PieceLook.faceNumber`** (new, from CCM 0.0.70): a single block's strength in the game's own numeral art at the block's scale, else a dark disc. Standard "Strength on a single block": number on the face or block icons up the side (`strengthIcons`), plus Labels, Blocks and Leaders on full blocks in every module.
+- **Games:** **CCM** moves its hits-N drawing onto `faceNumber` and adds the icons choice. **CCA, CCSB, Neptune:** offer the single-block choice (number or icons). **CCN** already has both (its disc stays: no numeral art).
+
 ## v0.136.0 (29 Dec 2026): best of Ancients
 - **`FlagIgnore.fewest(lost, cardCouldChange, classicLog)`** (new, from CCA 0.1.327): the fewest flags that lose no more blocks than ignoring all; the game supplies the blocks lost for each number ignored. Which rule every game uses is open for Mark (standards row "Flags a blocked retreat would cost…").
 - **`DiceLanding.place(…, allowed)`** (new overload, from CCA): the game's own places to keep the dice off (CCA: key area, balloons, First Strike card, Epic Initiative boxes). CCA can now use `place` itself; the old overload is unchanged (CCN).
