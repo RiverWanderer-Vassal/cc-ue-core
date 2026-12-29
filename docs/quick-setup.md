@@ -21,7 +21,7 @@ Every page lists its answers closest to the board game first, most help last (Ma
 6. **Show:** Brisk / Standard ★ / Cinematic (None dropped 19 Dec 2026: Brisk is light, the slow computer's answer; a stored None reads as Brisk), and **Sound:** Off / Key moments / On ★.
 7. **Units:** Labels (v4 counters) / Blocks ★ / Figures (only the ways the game offers).
 7a. **Where do you usually play?** (Mark, 26 Nov 2026; only where `offersScreen()`): Laptop (one screen) / Desktop (a big screen or two); preselected from the screens now (`ScreenLayouts.looksLikeLaptop`). Sets the starting layout; after that the module keeps a layout for each set of screens and switches by itself (`ScreenLayouts`).
-8. **Usual opponent:** A person online ★ / By email / The computer (VarRobot) / Myself, both sides (not in the Guest). Under Myself, **Solo play:** Normal (open hands) ★ / Power of Three (Richard Borg) / CDG Solo System (GMT), only the systems the game has (Mark, 24 Nov 2026).
+8. **Usual opponent:** A person online ★ / By email / The computer (Varrobot) / Myself, both sides (not in the Guest). Under Myself, **Solo play:** Normal (open hands) ★ / Power of Three (Richard Borg) / CDG Solo System (GMT), only the systems the game has (Mark, 24 Nov 2026).
 9. **What may the module send?** Test reports; Game results and the C&C.net name on them (once results run). Fair Play and voice recording are explained, not asked (voice is asked in each test game).
 10. Summary: only what will change. **Apply**, then the About page. The About page carries **Quick setup…** to run it again, starting from the current answers.
 

@@ -50,7 +50,7 @@ public class TableTest {
     SeatRecord r = new SeatRecord(7, "abc", true, false, Arrays.asList(
       new SeatRecord.Row("abc", "Mark, the host | 1;2", Arrays.asList(k("TOP", "CARDS"), k("TOP", "C")), true, false, "0.1.136", ""),
       new SeatRecord.Row("def", "Ærø 東京 %+", Collections.singletonList(k("TOP", "L")), false, false, "0.1.136", k("TOP", "R")),
-      new SeatRecord.Row(SeatRecord.robotTag("BOTTOM"), "VarRobot", Arrays.asList(k("BOTTOM", "CARDS"), k("BOTTOM", "L")), true, true, "", "")));
+      new SeatRecord.Row(SeatRecord.robotTag("BOTTOM"), "Varrobot", Arrays.asList(k("BOTTOM", "CARDS"), k("BOTTOM", "L")), true, true, "", "")));
     String e = r.encode();
     check(!e.contains("\t") && !e.contains("\n") && !e.contains("\u001b"), "record text has no tabs, newlines or ESC");
     check(SeatRecord.decode(e).equals(r), "record round trip: " + e);
@@ -212,11 +212,11 @@ public class TableTest {
     TableHost nhh = byTag(room, newHost); nhh.request(Kind.HAND_HOST, alex.myTag()); room.run();
     boolean all = alex.isHost(); for (TableHost h : room.in) all &= h.record().host.equals(alex.myTag());
     check(all, "host handed over");
-    // VarRobot plays a whole army (queued in play)
+    // Varrobot plays a whole army (queued in play)
     alex.request(Kind.ROBOT, "BOTTOM", "1"); room.run(); alex.turnEnded(); room.run();
     TableHost other = room.in.get(room.in.size() - 1);
     SeatRecord.Row rob = other.record().row(SeatRecord.robotTag("BOTTOM"));
-    check(rob != null && rob.robot && rob.holds.size() == 4 && other.record().playing("BOTTOM").size() == 1, "VarRobot holds the whole army");
+    check(rob != null && rob.robot && rob.holds.size() == 4 && other.record().playing("BOTTOM").size() == 1, "Varrobot holds the whole army");
   }
   static String dbg(TableHost h, TableHost of) { try { java.lang.reflect.Field f = TableHost.class.getDeclaredField("connOf"); f.setAccessible(true); return ((Map<?,?>) f.get(h)).get(of.myTag()) + " vs " + of.connection() + " away " + h.awayFor(of.myTag()); } catch (Exception e) { return e.toString(); } }
   static long CICT() { return TableHost.CIC_APPROVE_MS + 2000; }

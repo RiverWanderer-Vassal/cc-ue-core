@@ -20,7 +20,7 @@ public class GameOverTest {
     @Override public String text(String key, Object... args) { return words.get(key); }
     @Override public Component owner() { return null; }
     @Override public String sideName(int s) { return s == 0 ? "Yorkist" : "Lancastrian"; }
-    @Override public String player(int s) { return s == 0 ? "Mark" : "VarRobot"; }
+    @Override public String player(int s) { return s == 0 ? "Mark" : "Varrobot"; }
     @Override public String winsLine(int s) { return sideName(s) + " wins"; }
     @Override public int turns() { return 9; }
     @Override public int actions() { return 368; }
