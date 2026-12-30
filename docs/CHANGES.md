@@ -4,6 +4,12 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
 
 
+## v0.178.2 (30 Dec 2026): Mac builds find a JDK 17, the newest Vassal, and stop at a failed compile
+From Medieval's second MacBook run (core v0.175.0 scripts):
+- `templates/repo/tools/mac-build.sh`: uses a JDK 17 or later from PATH or `java_home`; when the Mac has none (the MacBook has only 14, and Vassal's jars are Java 17 classes), it fetches Eclipse Temurin 17 into the scratch folder for the build only, or stops with a clear message. A failed `javac` into `build/mod` now ends package.sh at once (exit 4, "MAC BUILD FAILED at the compile"); before, package.sh's `javac ... || true` went on to "cp: build/mod/ccue: No such file".
+- `templates/repo/tools/vassal-lib.sh`: on a Mac, picks the Vassal app with the highest version number (from its name, else its Info.plist), never a SNAPSHOT or Big Mac build; before, name order chose "VASSAL-3.8.2-SNAPSHOT-....app" over "VASSAL 3.8.4.app".
+- **Games:** run `tools/align-repo.sh` (or copy the two files); no code change. Your own package.sh may also stop on a failed compile itself (`set -o pipefail` and no `|| true` on the main javac), so Linux builds stop there too.
+
 ## v0.178.1 (30 Dec 2026): a fixed place fits its labels in every role's look
 - `FixedButtons` measures each label a place can take in every role's type and mark (Go bold and larger, Costly's "!", a Go's tick), not only as the button looks now. Neptune 0.0.68 found it: "Finish movement" turning from Costly to Go with a tick grew its place from 304 to 326 px and moved its neighbour (and the prototype pictures showed "Start game" cut to "Start ga…"). Places may be a little wider; none grows during a run.
 - **Games:** bump; drop any workaround that reserves both labels for this.
