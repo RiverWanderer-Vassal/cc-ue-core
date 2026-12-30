@@ -133,14 +133,43 @@ public final class ChatPlaceTest {
     check(ChatPlace.box().getHeight() < ChatPlace.SHOWN_MIN, "squeezed to a thin strip (" + ChatPlace.box().getHeight() + ")");
     SwingUtilities.invokeAndWait(() -> check(ChatPlace.show(), "shown")); idle();
     check(ChatPlace.box().getHeight() >= ChatPlace.SHOWN_MIN, "a thin strip opened out (" + ChatPlace.box().getHeight() + ")");
-    SwingUtilities.invokeAndWait(() -> { ChatPlace.box().setVisible(false); ChatPlace.split.setDividerSize(0); }); idle();
-    SwingUtilities.invokeAndWait(ChatPlace::show); idle();
-    check(ChatPlace.box().isShowing() && ChatPlace.split.getDividerSize() > 0, "left hidden: shown again, with its divider");
     SwingUtilities.invokeAndWait(() -> ChatPlace.setPlace(ChatPlace.Place.WINDOW)); idle();
     SwingUtilities.invokeAndWait(() -> { ChatPlace.win.setVisible(false); }); idle();
     SwingUtilities.invokeAndWait(ChatPlace::show); idle();
     check(ChatPlace.isWindowOpen() && ChatPlace.win.isShowing(), "its own window: brought back into view");
-    SwingUtilities.invokeAndWait(() -> { ChatPlace.offBoard = true; check(!ChatPlace.available() && !ChatPlace.show(), "off the battlefield: no chat to show"); ChatPlace.offBoard = false; });
+
+    // only during a game (Mark, 30 Dec 2026): off the battlefield no chat, in any place; back as it was
+    for (ChatPlace.Place pl : ChatPlace.Place.values()) {
+      SwingUtilities.invokeAndWait(() -> ChatPlace.setPlace(pl)); idle();
+      Dimension was = ChatPlace.box().getSize();
+      SwingUtilities.invokeAndWait(() -> { ChatPlace.offBoard(true); check(!ChatPlace.available() && !ChatPlace.show(), "off the battlefield: no chat to show"); }); idle();
+      check(!ChatPlace.box().isShowing() && !ChatPlace.isWindowOpen() && ChatPlace.split == null && game.getSize().equals(ChatPlace.root.getSize()), pl + ", off the battlefield: no chat, no divider, the page has the whole window");
+      check(ChatPlace.place() == pl, pl + ": the place is kept");
+      say("a line of set-up");
+      check(ChatPlace.unread() == 0, pl + ": nothing counted off the battlefield");
+      SwingUtilities.invokeAndWait(() -> ChatPlace.offBoard(false)); idle();
+      check(ChatPlace.box().isShowing() && Math.abs(ChatPlace.box().getHeight() - was.height) <= 2 && Math.abs(ChatPlace.box().getWidth() - was.width) <= 2, pl + ", on the battlefield: back at its size (" + was + ", " + ChatPlace.box().getSize() + ")");
+      // minimised with its button: gone, counted, still gone after the browser, back with Window > Chat or F4
+      SwingUtilities.invokeAndWait(() -> ChatPlace.minimiseButton.doClick(0)); idle();
+      check(ChatPlace.minimised() && !ChatPlace.box().isShowing() && !ChatPlace.isWindowOpen() && game.getSize().equals(ChatPlace.root.getSize()), pl + ", minimised: the battlefield has the whole window");
+      if (pl == ChatPlace.Place.BELOW) shot("minimised");
+      say("<Ian> - are you there?");
+      check(ChatPlace.unread() == 1, pl + ", minimised: a new line counted (" + ChatPlace.unread() + ")");
+      SwingUtilities.invokeAndWait(() -> { ChatPlace.offBoard(true); ChatPlace.offBoard(false); }); idle();
+      check(!ChatPlace.box().isShowing(), pl + ": still minimised after the Start Screen");
+      SwingUtilities.invokeAndWait(() -> check(ChatPlace.available() && ChatPlace.show(), "brought back")); idle();
+      check(!ChatPlace.minimised() && ChatPlace.box().isShowing() && ChatPlace.lines.isVisible() && ChatPlace.unread() == 0, pl + ": back in view, the count cleared");
+    }
+    // going online brings a minimised chat back, a strip at least as high as asked; a place chosen does too
+    SwingUtilities.invokeAndWait(() -> { ChatPlace.setPlace(ChatPlace.Place.BELOW); p.putInt("below", 80); ChatPlace.minimise(true); }); idle();
+    SwingUtilities.invokeAndWait(() -> ChatPlace.openAtLeast(130)); idle();
+    check(ChatPlace.box().isShowing() && ChatPlace.box().getHeight() >= 128, "going online: the chat back, 130 high (" + ChatPlace.box().getHeight() + ")");
+    SwingUtilities.invokeAndWait(() -> { ChatPlace.minimise(true); ChatPlace.menuItems()[1].doClick(0); }); idle();
+    check(ChatPlace.box().isShowing() && ChatPlace.place() == ChatPlace.Place.RIGHT, "a place chosen: the chat back, there");
+    SwingUtilities.invokeAndWait(() -> { ChatPlace.minimise(true); ChatPlace.offBoard(true); ChatPlace.setPlace(ChatPlace.Place.WINDOW); ChatPlace.restoreLayout(ChatPlace.layoutState()); }); idle();
+    check(!ChatPlace.isWindowOpen(), "a screen layout put back off the battlefield opens no chat window");
+    SwingUtilities.invokeAndWait(() -> { ChatPlace.offBoard(false); ChatPlace.minimise(false); }); idle();
+    SwingUtilities.invokeAndWait(() -> ChatPlace.minimise(true));
     SwingUtilities.invokeAndWait(() -> ChatPlace.setPlace(ChatPlace.Place.LINE)); idle();
 
     // kept on this computer: a new start comes up where the player left it
@@ -150,6 +179,8 @@ public final class ChatPlaceTest {
       ChatPlace.install(g2, c2, null);
     });
     check(ChatPlace.place() == ChatPlace.Place.LINE, "the place is kept for the next start");
+    check(ChatPlace.minimised(), "minimised is kept for the next start");
+    SwingUtilities.invokeAndWait(() -> ChatPlace.minimise(false));
 
     // the Quick setup's suggestion: only when the player has never chosen
     check(!ChatPlace.suggest(ChatPlace.Place.RIGHT), "a suggestion never overrides the player's choice");

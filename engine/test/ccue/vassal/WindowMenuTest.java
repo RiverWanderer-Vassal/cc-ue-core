@@ -18,9 +18,15 @@ public final class WindowMenuTest {
     ccue.ui.ChatPlace.install(new JPanel(), chat, (k, x) -> k);
     WindowMenu.fill(m, "No windows");
     check(m.getItemCount() >= 2 && "Chat".equals(m.getItem(0).getText()) && m.getItem(0).isEnabled() && m.getItem(1) == null, "Chat first, then a line: " + m.getItem(0).getText());
-    ccue.ui.ChatPlace.offBoard = true; WindowMenu.fill(m, "No windows");
-    check(!m.getItem(0).isEnabled(), "Chat greyed off the battlefield");
-    ccue.ui.ChatPlace.offBoard = false;
+    try { SwingUtilities.invokeAndWait(() -> {
+      ccue.ui.ChatPlace.offBoard(true); WindowMenu.fill(m, "No windows");
+      check(!m.getItem(0).isEnabled(), "Chat greyed off the battlefield");
+      ccue.ui.ChatPlace.offBoard(false);
+      ccue.ui.ChatPlace.minimise(true); WindowMenu.fill(m, "No windows");
+      check(m.getItem(0).isEnabled(), "Chat live while minimised");
+      m.getItem(0).doClick(0);
+      check(!ccue.ui.ChatPlace.minimised(), "Window > Chat brings a minimised chat back");
+    }); } catch (Exception e) { throw new RuntimeException(e); }
     JMenuBar mb2 = new JMenuBar(); WindowMenu.install(mb2, "Window", "-", null);
     check(mb2.getMenuCount() == 1, "at the end without Help");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
