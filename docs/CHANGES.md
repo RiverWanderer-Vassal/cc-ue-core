@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.199.4 (30 Dec 2026): the chosen "How do you want to play?" tile reads on a Mac
+Mark, MacBook, Ancients 0.1.378: the chosen tile showed its light text on a pale face, because the Mac look paints its own face for a selected toggle over any fill. `PlayModes` now draws the chosen tile whole (face, edge, label) and no platform face or border.
+- **Games:** bump; nothing else.
+
 ## v0.199.3 (30 Dec 2026): a smaller Leader block stands closer in
 Mark, 30 Dec 2026 (on the multi-block demo): "smaller leader blocks (CCSB foot leader) can be a little closer into their hex".
 - `StandingBlocks.ground(…, leaderMm)`, `mountedFile(…, leaderMm)`, `leaderBeside(…, leaderMm)`, `standBack(…, leaderMm)`: the places for this Leader's own block width (Samurai Battles' foot Leader 16 mm), not the spec's widest; a single file then brings him in as close as a big Leader. Pass the Leader's width wherever a Leader block stands (flat and tilted).
