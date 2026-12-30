@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.175.1 (30 Dec 2026): the module-name tab check reads only names
+- Register `settings.noModuleTab` now matches only a text that is the module's name alone ("CCM UE", "CCN Ultimate Edition"), so chat lines such as "CCM UE: last step undone." no longer count (Samurai Battles thread found it). No game needs to change its chat prefix; checked all five: 0 failing.
+- **Games:** bump with v0.175.0.
+
 ## v0.175.0 (30 Dec 2026): every action's time in the game's files, and when a game ended
 Mark, 30 Dec 2026, on logging a replayed game's result: "for replays do we know the date the game ends ?"; "spin those checks off - it needs to be core regardless of the outcome here."
 - **Standard:** new row "Every action's time in the game's files" (the CCN 0.1.155 behaviour, core `GameTimes`/`LogTimes` since v0.154.0). Register: `gameTimes.record` (code `GameTimes.seen(`) and `gameTimes.inFiles` (code `GameTimes.all()`).
