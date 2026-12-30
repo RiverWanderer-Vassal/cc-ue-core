@@ -2,6 +2,10 @@
 
 Adopted 4 Nov 2026. The rules, data and tests of every UE module must be usable without VASSAL and without our Java code: by the planned web app, and by any developer GMT might license a digital C&C edition to (they would rebuild in their own engine, so what carries over is the specification, the data and the tests).
 
+**Checked at every build:** the rows a search or the screen walk can check are in the register
+(`docs/standards-register.md`); each game's build fails on a missing item that is neither owed nor an exception Mark
+agreed. A new row gets its register line in the same PR.
+
 Status in the existing code is noted against each; "partly" means the idea is there but not yet in a neutral, documented form.
 
 ## Working rule for every implementation (Mark, 4 Nov 2026)

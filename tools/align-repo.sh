@@ -57,6 +57,9 @@ fi
 if ! cmp -s "$T/tools/jdk-check.sh" tools/jdk-check.sh; then
   note "tools/jdk-check.sh differs"; [ -z "$CHECK" ] && { cp "$T/tools/jdk-check.sh" tools/jdk-check.sh; chmod +x tools/jdk-check.sh; }
 fi
+for f in standards_check.py; do   # the build check against core's register of standards (docs/standards-register.md)
+  if ! cmp -s "$T/tools/$f" "tools/$f"; then note "tools/$f differs"; [ -z "$CHECK" ] && cp "$T/tools/$f" "tools/$f"; fi
+done
 for f in release_guide.py release_guide_core.md; do   # the release guide generator and core's part of it (docs/release-guide.md)
   if ! cmp -s "$T/tools/$f" "tools/$f"; then note "tools/$f differs"; [ -z "$CHECK" ] && cp "$T/tools/$f" "tools/$f"; fi
 done
