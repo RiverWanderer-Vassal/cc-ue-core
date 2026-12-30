@@ -2,6 +2,19 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.172.0 (30 Dec 2026): Mark's rulings on the review's open choices
+Mark, 30 Dec 2026: "1: Community - providing that it is also offered as a button on the game finish as \"log result\" ... 3. \"Make a Game Report...\" 4. Browse Scenarios"; "5- above for sure"; the four Settings tabs confirmed through the coordinator.
+- **Help:** `ModuleMenus.Help` puts the scenario's page first in Community › by default; `scenarioPageInCommunity(false)` keeps it below Rules. The game-finish **Log result** button that goes with it is being prototyped by another thread: games leave the game-finish window alone until Mark approves it.
+- **Tools:** the report item is **Make a Game Report…** in every game: `StartStrings` keys `tools.gameReport`, `tools.gameReportTip`; `ModuleMenus.Tools.gameReport(t, run)`.
+- **Start Screen:** the first verb is **Browse scenarios**, never "New game": `StartStrings` keys `start.browse`, `start.browseTip` (Napoleonics' words).
+- **Settings:** four tabs in every game, in this order: Game Display, Game Manual, Game Setup, Game System (`ccue.ui.SettingsTabs`, Napoleonics' keys `ui.prefs.tabUi`, `tabManual`, `tabGame`, `tabSystem`); no tab named after the module. Standards row renamed "Settings in four tabs".
+- **Prompt strip:** above the side bars, across the window, in every game (standards row "The two side bars share the width half each"; a screen item).
+- **Register:** `help.scenarioPage` (no `scenarioPageInCommunity(false)`), `tools.gameReport`, `start.browse` (no "New game" text), `settings.fourTabs` ("Game Manual"), `settings.noModuleTab`, `prompt.aboveBars` (screen).
+- **Games:** bump; copy the four new `StartStrings` keys into all 11 languages (from Napoleonics' `tools/i18n`); rename the Tools item and the Start Screen verb; move preferences into the four tabs. What each lacks at v0.172.0:
+  - Napoleonics: `tools.gameReport` (it has no Tools report item) and `help.scenarioPage` (keeps the page below Rules): both owed, because 12 Days players would see them.
+  - Ancients: `start.browse`, `settings.fourTabs`, `settings.noModuleTab`.
+  - Medieval, Samurai Battles, Neptune: `tools.gameReport`, `start.browse`, `settings.fourTabs`, `settings.noModuleTab`.
+
 ## v0.171.0 (30 Dec 2026): a tournament with no round to play opens at the player's latest
 - `TournamentBar.currentRound`: when every round of the player's is reported or past its due date, it opens at their latest round, not their first (Napoleonics OT2026: RiverWanderer has played Round 5, Rounds 1 to 4 have no results listed).
 - **Games:** bump; nothing else.

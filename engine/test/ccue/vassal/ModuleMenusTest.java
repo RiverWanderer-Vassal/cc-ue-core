@@ -43,10 +43,10 @@ public class ModuleMenusTest {
   }
 
   public static void main(String[] a) {
-    List<String> l = labels(sample());
+    List<String> l = labels(sample().scenarioPageInCommunity(false));
     check(l.equals(Arrays.asList("Rules ›", "Scenario Page", "Player Aids", "Board colours", "Battle notes", "Community ›", "Submit ›", "Report an issue…", "Privacy…")), "standard order: " + l);
 
-    ModuleMenus.Help h = sample().scenarioPageInCommunity(true);
+    ModuleMenus.Help h = sample();   // the default: the scenario page in Community › (Mark, 30 Dec 2026)
     List<ChildProxy<?>> got = new ArrayList<>(); h.sink(got::add).install();
     List<String> l2 = new ArrayList<>(); for (ChildProxy<?> c : got) l2.add(label(c));
     check(!l2.contains("Scenario Page"), "page not loose when in Community: " + l2);
