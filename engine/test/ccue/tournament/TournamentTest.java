@@ -177,7 +177,7 @@ public final class TournamentTest {
     day[0] = "2027-02-15";
     check("a round past its due date and unreported is passed over for the live one", "R2".equals(bar.currentRound(late).id));
     day[0] = "2027-05-01";
-    check("all past: the first unreported round", "R1".equals(bar.currentRound(late).id));
+    check("all past: the player's latest round", "R2".equals(bar.currentRound(late).id));
     check("placeholder schedule: never anyone's games", pp.me(s) == null);
     check("bundled schedules read through the index", new Players("CCM", rules("0.0.42"), "t.txt", n -> n.equals("t.txt") ? "a.tournament.json\n" : n.equals("a.tournament.json") ? MT : null).schedules().size() == 1);
 
