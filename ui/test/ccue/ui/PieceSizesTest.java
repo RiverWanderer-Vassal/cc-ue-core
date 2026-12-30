@@ -98,6 +98,23 @@ public class PieceSizesTest {
     BufferedImage im3 = new BufferedImage(100, 100, BufferedImage.TYPE_INT_ARGB);
     Graphics2D g4 = im3.createGraphics(); BannerTrack.badge(g4, "4", new Rectangle(0, 0, 100, 100), new Font("SansSerif", Font.BOLD, 19), true); g4.dispose();
     check((im3.getRGB(95, 96) >>> 24) == 0 || new Color(im3.getRGB(95, 96), true).getRed() > 40, "in Labels and One block the edge shows the numeral, not the disc");
+    // v0.199.0: one numeral size on every piece (Mark 19:06), the same whatever the block
+    int[] hs = new int[2]; double[][] picks = {{56, 56}, {96, 96}};
+    for (int i = 0; i < 2; i++) {
+      BufferedImage q = new BufferedImage(120, 120, BufferedImage.TYPE_INT_ARGB);
+      Graphics2D gq = q.createGraphics(); PieceSizes.numeralMm(gq, 3, 10, 10, picks[i][0], picks[i][1], 4); gq.dispose();
+      int tp = 999, bo = -1; for (int y = 0; y < 120; y++) for (int x = 0; x < 120; x++) if ((q.getRGB(x, y) >>> 24) > 0) { tp = Math.min(tp, y); bo = Math.max(bo, y); }
+      hs[i] = bo - tp;
+    }
+    check(Math.abs(hs[0] - hs[1]) <= 1, "the numeral is one size on a 14 mm and a 24 mm picture (" + hs[0] + ", " + hs[1] + ")");
+    check(Math.abs(hs[0] - PieceSizes.NUMERAL_MM * 4) < 6, "the numeral about 6.3 mm high with its edge (" + hs[0] + ")");
+    // Leader names on a plate: cream in game, army colour before the game, readable ink
+    BufferedImage pl = new BufferedImage(200, 100, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D gp = pl.createGraphics(); java.awt.geom.Rectangle2D.Double pb = LeaderName.plate(gp, "Hannibal", 100, 80, 4, null); gp.dispose();
+    check(pb != null && pb.getMaxY() <= 80 - 3.9 && Math.abs(pb.getCenterX() - 100) < 0.01, "the name plate centred above the piece, clear of it");
+    Color pc = new Color(pl.getRGB((int) pb.getX() + 3, (int) pb.getCenterY()), true);
+    check(pc.getRed() > 230 && pc.getGreen() > 220, "the in-game plate is cream");
+    check(LeaderName.inkOn(new Color(40, 60, 150)).equals(Color.WHITE) && !LeaderName.inkOn(new Color(240, 200, 40)).equals(Color.WHITE), "white text on a dark army plate, dark on a light one");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
