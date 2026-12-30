@@ -91,6 +91,16 @@ public class StandingBlocksTest {
     }
     double[] sa = sb.standardAt(tv, hex, hex, sb.mountedFile(3, 22, false), 3, 22, im, 1.0);
     check(sa.length == 5 && sa[2] > 0 && !Double.isNaN(sa[3]), "standardAt: a place, a medal, and the front block to clear");
+    // v0.199.3: a smaller Leader block stands closer in to his unit (Mark: "smaller leader blocks (CCSB foot leader) can be
+    // a little closer into their hex")
+    StandingBlocks.Spec sbs = new StandingBlocks.Spec(); sbs.leaderMm = 21; StandingBlocks sbb = new StandingBlocks(sbs);
+    for (boolean two : new boolean[] { false }) {   // two up he stands behind the files, centred on the same place
+      double[][] big = sbb.ground(3, two, 16, true, 0, 1), small = sbb.ground(3, two, 16, true, 0, 1, 16);
+      double[] bl = big[big.length - 1], sl = small[small.length - 1], bu = big[big.length - 2], su = small[small.length - 2];
+      double gapBig = Math.abs(bl[0] - bu[0]) - 21 / 2.0, gapSmall = Math.abs(sl[0] - su[0]) - 16 / 2.0;
+      check(gapSmall <= gapBig + 1e-6, (two ? "two up" : "a file") + ": the 16 mm Leader no farther from his unit than the 21 mm one (" + Math.round(gapSmall * 10) / 10.0 + " vs " + Math.round(gapBig * 10) / 10.0 + ")");
+      check(sbb.ground(3, two, 16, true, 0, 1) == big, "the default Leader's places still cached apart");
+    }
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
