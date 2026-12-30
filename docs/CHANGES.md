@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.193.0 (30 Dec 2026): the chat's minimise button is the standard one
+Mark, 30 Dec 2026: "“a – button” i hope you mean the standard window minimise button ?"
+- **`ChatPlace`, the chat in its own window:** the system's own minimise button in its title bar puts the chat away (Window › Chat or F4 brings it back); ours is no longer on that window's heading. On the Mac it is still a dialog of the main window (in front of it, same menu bar), with the yellow button asked for (`Window.minimizable`). Elsewhere a dialog cannot have one, so it is a frame kept in front of the main window without taking the keys, and minimised and closed with it. Minimising every window at once does not put the chat away.
+- **Docked:** the heading's button is drawn as the player's system draws its minimise button (the Mac's yellow disc, elsewhere the low bar).
+- **Games:** bump; nothing else (no new keys). Tests: `ccue.ui.ChatPlaceTest`; `ccue.ui.ChatWindowWmTest` with a window manager (openbox, xdotool, wmctrl).
+
 ## v0.192.1 (30 Dec 2026): Quick setup no longer promises lessons a module does not have
 - **`QuickSetupLink`**: its wrapper passed every question to the game except `hasLessons()`, so games without lessons still saw texts about lessons in Quick setup opened from the module (found by `QuickSetupLinkTest`, which failed on main).
 - **Games:** bump; nothing else.
