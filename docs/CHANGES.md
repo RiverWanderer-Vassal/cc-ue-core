@@ -4,6 +4,12 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
 
 
+## v0.186.0 (30 Dec 2026): the scenario browser's middle column laid out by core
+Mark, 30 Dec 2026, on Ancients 0.1.367 at the MacBook's window size (a map at its least height over an empty band under the tour buttons): "I mean CCN does this, can't you make that core and use the same ?". Mark also prefers Ancients' set-up column and box picture: those stay each game's own.
+- **`ccue.ui.BrowserColumn`**, a layout for the middle column: `HEAD` (the battle's heading), `SPLIT` (the map and armies' split, `BrowserMapFit`), `BAR` (the tour's card), `TOURS` (the tour buttons' panel, any wrapping FlowLayout), `ENDS` (Feedback and the scenario's page). Heights are worked out in `layoutContainer` at the column's real width (the tour row's height was asked before its width was known); the divider is fitted after the split's children have their sizes, on the first show too. Napoleonics' gaps to the pixel (its browser identical at 1283x760, 1000x875, 1440x875, 1920x1200 and 1100x1000). `-Dccue.browserDebug=true` prints the column's, split's, divider's, lower part's and foot's sizes at each layout.
+- Standards row "Scenario browser: one middle column for every game". Register `browser.column` (code `BrowserColumn\(`, every game).
+- **Games:** bump, then: `JPanel right = new JPanel(new BrowserColumn())`; add the heading as `HEAD`, the split as `SPLIT`, the tour card as `BAR`, the tour buttons' panel as `TOURS` and the right-hand buttons as `ENDS` (drop the old BorderLayout rows that held them). Keep your split's lower part (Ancients: the box picture as EAST) and your set-up column. Until done, add `browser.column` to `standards-owed.txt`.
+
 ## v0.185.0 (30 Dec 2026): greyed prompt buttons readable
 Found while drawing the fixed-buttons prototypes; released once Mark had reviewed the fixed-button changes (30 Dec 2026, "Agreed").
 - **`PromptKit`**: a greyed prompt button draws the stone face #d6d3c9 with a #4a4944 label (as `ReadableButton`), never Swing's pale embossed text. Every game's greyed answers (a greyed Next, Reset or Back, a card button waiting for a unit) become readable.
