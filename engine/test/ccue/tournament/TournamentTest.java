@@ -166,6 +166,18 @@ public final class TournamentTest {
     check("a name entered: looked at again by itself", !p3.checked(pub));
     p3.check(pub);
     check("then proven", p3.proven(pub));
+    // the round it opens at: the first unreported one not past its due date (OT2026 lists only the latest results; 30 Dec 2026)
+    String lateText = MT.replace("\"placeholder\":true,", "").replace("\"organiser\"", "\"host\":{\"idKind\":\"ccnet\"},\"links\":{\"forum\":\"https://f.example/t\"},\"organiser\"").replace("\"heat\":2,", "\"heat\":2,\"due\":\"2027-03-31\",");
+    Schedule late = Schedule.parse(lateText.substring(0, lateText.indexOf("\"results\"")) + "\"results\":[]," + lateText.substring(lateText.indexOf("\"reporting\"")));
+    p3.check(late);
+    ccue.ui.TournamentBar bar = new ccue.ui.TournamentBar(p3, () -> { });
+    String[] day = { "2027-01-10" };
+    p3.today = () -> day[0];
+    check("opens at the first unreported round", late.results.isEmpty() && bar.currentRound(late) != null && "R1".equals(bar.currentRound(late).id));
+    day[0] = "2027-02-15";
+    check("a round past its due date and unreported is passed over for the live one", "R2".equals(bar.currentRound(late).id));
+    day[0] = "2027-05-01";
+    check("all past: the first unreported round", "R1".equals(bar.currentRound(late).id));
     check("placeholder schedule: never anyone's games", pp.me(s) == null);
     check("bundled schedules read through the index", new Players("CCM", rules("0.0.42"), "t.txt", n -> n.equals("t.txt") ? "a.tournament.json\n" : n.equals("a.tournament.json") ? MT : null).schedules().size() == 1);
 

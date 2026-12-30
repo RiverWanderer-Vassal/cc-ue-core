@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.170.0 (30 Dec 2026): a tournament opens at the round being played now
+- `TournamentBar.currentRound`: the player's first unreported round that is not past its due date, else their first unreported round. Organisers often list only the latest results (Napoleonics OT2026 shows Round 5 results only), so a player in Round 5 was opened at Round 1. `TournamentTest` covers the three cases.
+- **Games:** bump; nothing else.
+
 ## v0.169.0 (30 Dec 2026): a Leader's name stays beside his own star
 - `SheetMap`: a name is never placed more than half a hex from its star, nor nearer another Leader's star or an enemy unit (Samurai Battles MY11: Yashiro Mototsuna's name sat two hexes off, over other units). Where its usual places are taken it goes on two lines beside the star, or a little smaller, before it would go further; only in a row of Leaders with long names may one go up to a hex off, rather than cover a code. `Sheet.strays` and `SheetMap.STRAYS` count names that still read as not theirs; `-Dccue.sheetDebug=true` prints each with the reason.
 - Sweeps, both ways round: Samurai Battles 52 sheets, 11 stray names before, 0 now; Ancients 651, Medieval 115, Neptune 3: 0 before and after; Napoleonics 273 sheets with art: 13 sheets change (names now beside their stars, e.g. KP01 Bernadotte, MM14 Saint Hilaire on two lines), 0 strays, 0 clashes.
