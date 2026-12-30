@@ -4,6 +4,11 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
 
 
+## v0.187.0 (30 Dec 2026): the browser's page buttons go under the tour buttons when that saves height
+From Samurai Battles on v0.186.0: at 1283 points its long page button ("Scenario page on commandsandcolors.net") beside Feedback left the tour buttons about 110 px, one per line, and the map lost about 120 px.
+- **`BrowserColumn`**: `ENDS` goes on a line of its own at the right, under `TOURS` (which then has the column's full width), whenever that makes the foot shorter; otherwise beside it as before. Napoleonics at 1000x875 and 1100x1000 gains 20 to 90 px for its details; at 1440 and wider nothing changes.
+- **Games:** bump. Samurai Battles may put its page button back in `ENDS`.
+
 ## v0.186.0 (30 Dec 2026): the scenario browser's middle column laid out by core
 Mark, 30 Dec 2026, on Ancients 0.1.367 at the MacBook's window size (a map at its least height over an empty band under the tour buttons): "I mean CCN does this, can't you make that core and use the same ?". Mark also prefers Ancients' set-up column and box picture: those stay each game's own.
 - **`ccue.ui.BrowserColumn`**, a layout for the middle column: `HEAD` (the battle's heading), `SPLIT` (the map and armies' split, `BrowserMapFit`), `BAR` (the tour's card), `TOURS` (the tour buttons' panel, any wrapping FlowLayout), `ENDS` (Feedback and the scenario's page). Heights are worked out in `layoutContainer` at the column's real width (the tour row's height was asked before its width was known); the divider is fitted after the split's children have their sizes, on the first show too. Napoleonics' gaps to the pixel (its browser identical at 1283x760, 1000x875, 1440x875, 1920x1200 and 1100x1000). `-Dccue.browserDebug=true` prints the column's, split's, divider's, lower part's and foot's sizes at each layout.

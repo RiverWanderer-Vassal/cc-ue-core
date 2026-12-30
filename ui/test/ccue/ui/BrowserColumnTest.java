@@ -47,6 +47,16 @@ public final class BrowserColumnTest {
       check(os.getBounds().equals(ns.getBounds()), "tour card: split as Napoleonics' " + os.getBounds() + " vs " + ns.getBounds());
       check(SwingUtilities.convertRectangle(obar.getParent(), obar.getBounds(), old).equals(nbar.getBounds()), "tour card where Napoleonics' is");
       check(BrowserColumn.split(c2) == s2, "split() finds the split");
+      // a long page button in a narrow column: it goes under the tour buttons rather than squeezing them one per line
+      JPanel c3 = new JPanel(new BrowserColumn()); JSplitPane s3 = split(); JPanel t3 = tours();
+      JPanel e3 = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 4)); e3.add(new JButton("Feedback…")); e3.add(new JButton("Scenario page on commandsandcolors.net"));
+      c3.add(s3, BrowserColumn.SPLIT); c3.add(t3, BrowserColumn.TOURS); c3.add(e3, BrowserColumn.ENDS);
+      int w3 = e3.getPreferredSize().width + 120; c3.setSize(w3, 700); c3.doLayout();
+      check(e3.getY() > t3.getY() && t3.getWidth() == w3, "page buttons under the tour buttons when narrow: tours " + t3.getBounds() + " ends " + e3.getBounds());
+      int beside = Math.max(BrowserColumn.wrapHeight(t3, w3 - e3.getPreferredSize().width - BrowserColumn.ENDS_GAP), e3.getPreferredSize().height);
+      check(700 - s3.getHeight() - BrowserColumn.GAP - BrowserColumn.ROW_GAP < beside, "and the foot is shorter for it");
+      c3.setSize(2400, 700); c3.doLayout();
+      check(e3.getY() == t3.getY(), "beside them when wide");
     });
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED"); System.exit(fails == 0 ? 0 : 1);
   }
