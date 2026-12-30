@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.160.0 (30 Dec 2026): GMT-style maps for every scenario
+- `ccue.ui.SheetMap` (from CCN UE, unchanged but its package): draws a battlefield as GMT's printed setup sheets do: tan frame, white hexes with grey outlines, the game's terrain over them, dashed section lines, each side's name on a ribbon, unit stickers with their type codes, Leaders as stars in their army's colour with italic names, place names set where they read, and badges, closed areas and Field Works. The game fills a `SheetMap.Sheet` (hex centres, its terrain painter, units, Leaders, labels, ribbons; `layout` EPIC, BOOK or BOOK_2012) and calls `SheetMap.paint`. Test `SheetMapTest`.
+- **Games:** draw the browser's printed-sheet (GMT) view from the scenario with `SheetMap` for every scenario, Community ones included, instead of only showing scanned sheets (Medieval: drop "only for the battles GMT printed"). CCN's `SetupSheet` is the worked example of filling a `Sheet`: hex centres from the board, terrain from its tiles, each unit's sticker and code, Leaders, place names. CCN now uses the core copy; its pictures are unchanged.
+
 ## v0.159.3 (30 Dec 2026): a Leader's standard stands beside or rises behind; crown on the ground
 - `LeaderMark.stand(footX, footY, dia, blocksTop)`: beside the blocks (blocksTop NaN) the usual staff; behind them the staff grows so the whole medal is above their tops. `standard(..., staffLen)` draws it so. `LeaderMark.name(g, text, font, ink, x, y, dia)`: the name to the side of the medal, with a light halo. `StandingBlocks.leaderBeside(ground, n, w)`: whether the Leader's place shares no width with a block (beside) or not (behind).
 - `LeaderMark.crownOnGround(g, crown, x, y, dia, squash)`: a crown or rank marker flat on the board, squash = sin of the camera's elevation tilted (1 flat), with its own small shadow. The upright `crown` is no longer for the battlefield.
