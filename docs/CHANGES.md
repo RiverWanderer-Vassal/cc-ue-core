@@ -2,6 +2,18 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.194.0 (30 Dec 2026): one set of Match tie-breaks for both players, told before the start
+Mark, 30 Dec 2026: "Yes, tie break settings apply to both but any variations should be clear to players before the start."
+- **`MatchScore.Rule`**: the tie-breaks of the player who starts the Match, fixed then and carried in the Match's id ("1a2btBLz"), so both games and both modules have them. An older module reads them as part of the id. A Match without them (begun earlier) is decided as before.
+- **Told before the start** when they differ from the standard (blocks lost only): in the game-over window above Swap sides (Match), in the question to the opponent, and, for an opponent who was not asked (turn-based), in a window in the Match game's first turn. The Match window lists only the Match's own tie-breaks, with no ticks to change.
+- **Games:** bump, then
+  1. in `restart(swap, asMatch)`: `String tag = asMatch ? over.matchTag() : "";` and end the request's id with it (`"-x" + seq + tag`);
+  2. in the opponent's question: `over.askMatch(I18n.t("ui.flow.askMatch", who), r.id)`;
+  3. the option from the instance: `over.nextMatchOption(id, figures)` (the static one is gone);
+  4. at the top of `afterAction`, after the checks for no game and a log being stepped through: `over.matchBegins();`;
+  5. the keys `ui.flow.match.noteFixed`, `.varies`, `.variesNext`, `.noTie`, `.startTitle` in every language (Napoleonics' `tools/i18n` has them).
+- Standards row "Game over and what next". Register `tieBreaks.shared`. Tests: `ccue.ui.GameOverTest`.
+
 ## v0.193.2 (30 Dec 2026): Mac builds open no window on Mark's screen
 From Samurai Battles. `mac-build.sh` no longer puts an `xvfb-run` stand-in on PATH, so package.sh skips the load check and window tests on a Mac (Mark, 29 Dec 2026: never run tests on his screen; the cloud's LOADCHECK covers it). `MAC_SCREEN_TESTS=1` opts in, only when Mark asks.
 - **Games:** run `tools/align-repo.sh`; repo tools only.
