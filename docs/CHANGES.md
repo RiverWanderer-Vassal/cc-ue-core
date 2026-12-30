@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.159.1 (30 Dec 2026): no note under "What may the module send?"; a short tip for "Online dice"
+- Quick setup's last page no longer ends with a note: `setup.share.note` is gone (Mark: voice recording "was a dev idea", used nowhere; online dice "would be suitable for a mouseover by \"online dice\" and detail in the privacy policy", which already has it: `ui.privacy.sum.dice`, `ui.privacy.fair`).
+- New `ui.fairplay.onlineTip` in `FairPlaySignIn.EN`: "Each roll is made online, so neither player can change it." The hover text for an "Online dice" choice says only what the choice does; what is kept and for how long stays in the privacy notice alone (Mark: "don't duplicate there or in a mouseover").
+- **Games:** delete `setup.share.note` from every language file; copy `ui.fairplay.onlineTip` into every language file and show it as the hover text wherever a player chooses Online dice, unless that choice already has a short hover text of its own (keep yours then, without repeating what is kept or for how long). CCN has no Online dice choice for players, so it only swaps the texts.
+
 ## v0.159.0 (30 Dec 2026): blocks standing on the tilted ground; Leaders as a standard or a block
 - `ccue.ui.StandingBlocks` (from CCN UE's BoardCanvas, the GMT-box look): `ground(n, twoUp, w, leader, more, spread)` gives each block's foot on the ground of its hex (mm from the centre, back rows first, a Leader's place last), closing up only as far as the hex needs; `standOn(tilt, uprightAt, hex, foot, picture, scale)` where to draw the picture so it stands there, smaller further back; `shadow(g, picture, x, y, scale)` the crisp shadow, drawn just before each block, tilted only; `standBack` moves a unit back in its hex to clear the ground in front. All sizes, gaps, the block pictures' geometry (face, clear px, the depth's side face) and the shadow are a `Spec`, one per game (defaults are CCN's). Test `StandingBlocksTest`.
 - `ccue.ui.LeaderMark`: Leaders shown as a STANDARD (Ancients' medal on a staff with ribbons, `medal(blockW, attached)` = 0.76 / 1.04 of a block, `crown` 0.8 of the medal, `face` the head as a disc, `bounds` for clicks) or a BLOCK (his place from `StandingBlocks.ground(..., leader = true, ...)`). Test `LeaderMarkTest`.
