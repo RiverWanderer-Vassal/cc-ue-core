@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.159.2 (30 Dec 2026): the privacy summary's online dice line
+- `PrivacyNotice` `ui.privacy.sum.dice` now reads "Online dice: each game's rolls are kept for 12 months. Players can check them from the Dice record in their game. No names are shown." (Mark, 30 Dec 2026: "sure", to this wording; the old "without your name, so the players can check them" sounded unusable). Same facts, new words: nothing kept changes, and players are not asked to read the notice again (it has no acceptance step). True of every module: all five have the Dice record, and the online record shows only the scenario and its date.
+- **Games:** put the new wording in `ui.privacy.sum.dice` in every language file.
+
 ## v0.159.1 (30 Dec 2026): no note under "What may the module send?"; a short tip for "Online dice"
 - Quick setup's last page no longer ends with a note: `setup.share.note` is gone (Mark: voice recording "was a dev idea", used nowhere; online dice "would be suitable for a mouseover by \"online dice\" and detail in the privacy policy", which already has it: `ui.privacy.sum.dice`, `ui.privacy.fair`).
 - New `ui.fairplay.onlineTip` in `FairPlaySignIn.EN`: "Each roll is made online, so neither player can change it." The hover text for an "Online dice" choice says only what the choice does; what is kept and for how long stays in the privacy notice alone (Mark: "don't duplicate there or in a mouseover").
