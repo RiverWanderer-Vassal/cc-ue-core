@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.199.2 (30 Dec 2026): Leader name plates stay small and inside the Leader's hex
+Mark, 30 Dec 2026, 19:56: "those leader label are too big. they should not impinge on other pieces."
+- `LeaderName.plate(…, army, room)`: pass the Leader's own hex (board units) as `room`: the plate shrinks (to 60%) and slides sideways to stay inside it, so it never reaches another hex's pieces. v0.199.1's growth when zoomed out is gone (plates stay at real scale).
+
 ## v0.199.1 (30 Dec 2026): Leader name plates stay readable when zoomed out
 - `LeaderName.plate` keeps its capitals at least `MIN_TEXT_PX` (10) device pixels high: at a whole-board zoom 2.6 mm is only a few pixels (seen in Napoleonics' Roliça). Nothing to change in games.
 
