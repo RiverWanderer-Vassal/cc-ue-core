@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.191.0 (30 Dec 2026): the chat only during a game, with a minimise button
+Mark, 30 Dec 2026: "chat window - only display during a game. provide a minimise option whereby the chat window is dismissed but can be recovered from the Window menu."
+- **`ChatPlace.offBoard(boolean)`** (was a field; **the old assignment no longer compiles, on purpose**): off the battlefield core itself takes the chat out of the window, wherever it sits, closes its own window, and puts it back as it was on the battlefield. Nothing opens it there any more: a kept screen layout, a change of place or going online waits for the battlefield. Lines arriving off the battlefield are not counted.
+- **`ChatPlace.minimise(boolean)`** and a **–** button on the chat's heading (all five places, its own window too): the chat goes and the battlefield takes its room. Window › Chat, or F4, brings it back where it was; meanwhile that entry counts the new lines ("Chat (3 new)"). Kept on this computer. Going online (`openAtLeast`) or choosing a place brings it back too.
+- Standards rows "The chat is always one step away" and "The toolbar off the battlefield". Register `chat.offBoard` (code `ChatPlace\.offBoard\(`, every game).
+- **Games:** bump, then in `PreGameBar`: call `ccue.ui.ChatPlace.offBoard(on)` first thing in `apply()`, and delete what hid the chat there (the loop over `Window.getWindows()` for `ccue.chatBox`, `dividers` and its restore; keep `hiddenHere` for Vassal's buttons, `named` where a harness uses it). Medieval: also drop the assignment in `CCMUEModule.show`. Neptune: its harness reads `ChatPlace.available()` instead of the field. Add the new key `ui.chat.minimiseTip` in 11 languages (texts for every game: this release's pull request). Napoleonics' harness `ChatInGameCheck` checks it in real Vassal.
+
 ## v0.190.0 (30 Dec 2026): the card chooser fits the screen
 From Samurai Battles: six Dragon cards at a third of a 1200 px screen's height made a 2401 px wide chooser, the last card off the screen.
 - **`CardChooser`**: the cards shrink so one row fits 95% of the screen's width (`fitHeight`), never under 200 px (`MIN_H`); below that they go onto more rows (`perRow`). The window is kept wholly on the screen, also where it was last left.
