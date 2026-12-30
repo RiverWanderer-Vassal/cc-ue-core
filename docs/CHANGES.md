@@ -4,6 +4,13 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
 
 
+## v0.183.0 (30 Dec 2026): a unit's actions in its right-click menu; double-click ends movement whenever the side can battle
+Mark, 30 Dec 2026: "we do have unit commands in ccn. also, ergonomically - play selects unit - then plays, so a right click menu would provide a quick way to do the action in minimum clicks (right-click, choose option, release)". And on the double-click card (Ancients: a double-click on a unit that had just moved and had no target did nothing): "End movement anyway".
+- **`ccue.ui.UnitMenu`**: mark each prompt-strip button that acts on the selected unit with `forUnit(b)`. On a right-click on one of the player's own units: select it, rebuild the strip as for a left-click, then `mirror(menu, strip)` adds those buttons to the hex's menu (same words, picture, hover; greyed with its reason). Choosing an item presses the button. Swing's popup lets press, drag and release choose.
+- **`DoubleClick.judge`'s `actsNext`**: now "can the side act in the next phase at all", not "can the double-clicked piece". The piece still gets its single click there.
+- Standards rows "A unit's actions in its right-click menu" (new) and "Clicks" (double-click). Register `unitMenu.core` (code `UnitMenu\.`, every game).
+- **Games:** bump. Every game: mark its unit buttons (cards played on a unit, Un-order where kept, Leader actions) and mirror them in the right-click menu; Samurai Battles first (Dragon cards on a unit). Until done, add `unitMenu.core` to `standards-owed.txt`. Ancients, Napoleonics: pass an `actsNext` that is true when the new decision has any piece to act (`!nd.pieces.isEmpty()` for ORDER / MOVE / COMBAT).
+
 ## v0.182.0 (30 Dec 2026): the "?" help mark on special cards
 Mark, 30 Dec 2026: "dragon cards should have information (help) icons bottom right, like Tactician cards in CCN, right? likewise the button mouseover could indicate that a unit has to be selected."
 - **`ccue.ui.CardHelp`**: `place(card, visW, visH)` and `paint(gr, card, visW, visH)` (returns the rectangle to keep for hover and click), Napoleonics' Tactician "?" moved to core (same places, 14 to 20 px).
