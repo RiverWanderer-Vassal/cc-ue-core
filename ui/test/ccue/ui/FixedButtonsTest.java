@@ -82,6 +82,21 @@ public class FixedButtonsTest {
     List<String> mc = FixedButtons.moved(c, 900, cr);
     check(mc.isEmpty() && FixedButtons.drift().isEmpty(), "countless places: counts change, two figures fit, Hold greyed then back: nothing moves " + mc + FixedButtons.drift());
     check(c.places().keySet().toString().equals("[Ignore #, Hold, Retreat]"), "keyed without counts " + c.places().keySet());
+    // Neptune 0.0.68: Finish movement turns from Costly ("!") to Go with a tick; its place must not grow
+    FixedButtons f = new FixedButtons(); FixedButtons.clearDrift();
+    JButton fin = b("Finish movement (3 can still move)", PromptKit.Role.COSTLY);
+    f.answers("MOVE", false, java.util.Arrays.asList(b("Back", PromptKit.Role.DECLINE), fin)).done();
+    JButton fin2 = b("Finish movement", PromptKit.Role.GO); PromptKit.setRole(fin2, PromptKit.Role.GO, true);
+    f.answers("MOVE", false, java.util.Arrays.asList(b("Back", PromptKit.Role.DECLINE), fin2), x -> PromptKit.text(x).startsWith("Finish") ? "finish" : "back").done();
+    // same run, explicit ids from the start
+    FixedButtons f2 = new FixedButtons(); FixedButtons.clearDrift();
+    java.util.function.Function<JButton, String> ids = x -> PromptKit.text(x).startsWith("Finish") ? "finish" : "back";
+    f2.answers("MOVE", false, java.util.Arrays.asList(b("Back", PromptKit.Role.DECLINE), b("Finish movement (3 can still move)", PromptKit.Role.COSTLY)), ids).done();
+    JButton g2 = b("Finish movement", PromptKit.Role.GO); PromptKit.setRole(g2, PromptKit.Role.GO, true);
+    f2.answers("MOVE", false, java.util.Arrays.asList(b("Back", PromptKit.Role.DECLINE), g2), ids).done();
+    JButton g3 = b("Finish movement (1 can still move)", PromptKit.Role.COSTLY);
+    f2.answers("MOVE", false, java.util.Arrays.asList(b("Back", PromptKit.Role.DECLINE), g3), ids).done();
+    check(FixedButtons.drift().isEmpty(), "Finish movement Costly -> Go with a tick -> Costly: nothing moves " + FixedButtons.drift());
     // the bubble beside the unit keeps its side and size for the run
     ChoiceBubble.Held held = new ChoiceBubble.Held();
     java.awt.Rectangle r1 = held.place(new java.awt.Dimension(200, 40), 600, 300, 30, java.util.Collections.emptyList(), 1000, 700);
