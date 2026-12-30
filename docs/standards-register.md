@@ -31,3 +31,6 @@ Every new row in `docs/standards.md` that a search or the screen walk can check 
 with `since` = the release it ships in. A game that lacks it adds the id to its `standards-owed.txt` at its next core
 bump (or asks Mark for an exception). Prefer a check on a core part (`code UnitStates\.`) over one on words: when a
 standard becomes a core part, change its line to the part's name.
+
+## Exceptions granted
+- Ancients, `ruleTags.core` (30 Dec 2026): commandsandcolors.net has no Battle Notes rule tags for Ancients, so the module has none. Mark: "if they do not existing on cca .net then we shan't have them, shall we ?" (Ancients `standards-exceptions.txt`, PR 84.)
