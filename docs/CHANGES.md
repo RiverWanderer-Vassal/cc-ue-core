@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.197.1 (30 Dec 2026): the Banner track follows the view too
+- **`BannerTrack.Host.numeral()`** (default false): return true while the board shows Labels or One block, and the Banner track draws its strengths in Medieval's numeral, as the board and edge do; otherwise the small black disc.
+
 ## v0.197.0 (30 Dec 2026): the disc only in multi-block and Figures; the marker the same gap from both pieces
 Mark, 30 Dec 2026, 17:37-17:38: "that's fine for the multi block format. keep to the other labelling for single label and block displays"; on the marker: "up a bit, off to the left a bit more. use the same relative spacing away from the other 2 in all cases". Proof sheet: project files `cca-ue/card-sizes/samples/proof-labels-one-block.png`.
 - **Labels and One block go back to Medieval's numeral**: `PieceSizes.numeralOn` is no longer deprecated and draws the numeral as in v0.195.0. **`strengthOn` is removed**: a game that switched to it in v0.196.0 goes back to `numeralOn(g, n, picX, picY, picW, picH, faceH, onBlock)` (its compile error points at each call).
