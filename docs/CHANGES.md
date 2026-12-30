@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.173.0 (30 Dec 2026): fixed buttons in the prompt strip
+Mark, 30 Dec 2026: "in dialogues within the strip, a button does not alter it's position between presses ... This needs to be a core standard, it is essential to prevent errors in button presses. An example is the objectives tour."
+- **`ccue.ui.FixedButtons`**: a dialogue names its places once, each with every label it can take (`begin(name, answersLeft).place(id, labels...)`); each step puts the buttons that apply (`put(id, button)`, `done()`); a place left empty shows its button greyed, so nothing slides. Places sit at the strip's end (left-handed: the left), the way on last. `FixedButtons.moved(panel, width, steps)` steps a dialogue and lists any button that moved: use it in the game's harness over every tour and question run.
+- **Tours:** places Back, Next, Start game / End tour; Next stays greyed on the last page (the coordinator's call), Back greyed on the first.
+- Standards: new row "Fixed buttons"; "Prompt buttons" no longer says buttons follow the sentence. Register: `fixedButtons.core` (code), `fixedButtons.walk` (screen).
+- **Games:** bump; put the prompt strip's answers in a `FixedButtons` (tours first: the objectives tour was Mark's example; then the game's questions, the way on last), and add a harness check with `FixedButtons.moved` over every tour. All five owe `fixedButtons.core` today. Napoleonics waits for Mark on its Classic look and on whether the tour fix reaches 12 Days players now.
+
 ## v0.172.1 (30 Dec 2026): the Make a Game Report check looks at the code
 - Register `tools.gameReport.core` (renamed: `tools.gameReport` is the older screen item) is now a `code` check (`"tools.gameReport"` or `ModuleMenus.Tools.gameReport(`), not a text one: copying core's words into a game's strings no longer counted as having the Tools item.
 - **Games:** bump with v0.172.0.
