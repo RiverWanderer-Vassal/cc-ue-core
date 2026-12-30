@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.174.0 (30 Dec 2026): every action's time in the game's files, and when a game ended
+Mark, 30 Dec 2026, on logging a replayed game's result: "for replays do we know the date the game ends ?"; "spin those checks off - it needs to be core regardless of the outcome here."
+- **Standard:** new row "Every action's time in the game's files" (the CCN 0.1.155 behaviour, core `GameTimes`/`LogTimes` since v0.154.0). Register: `gameTimes.record` (code `GameTimes.seen(`) and `gameTimes.inFiles` (code `GameTimes.all()`).
+- **`ccue.results.GameEnd`**: when a game ended. `GameEnd.of(path or bytes, tag)` for a save or log, `GameEnd.of(text, tag, dateSaved)`, `GameEnd.live(dateSaved)` for the game in play (a log stepped through brings its times in). Answer: the last timed action's time (`Source.ACTIONS`, with `upTo` = that action), else Vassal's dateSaved (`Source.SAVED`, files from older modules), else `Source.NONE`; `date()` gives the local day for a results form. A null tag reads any record in the times format.
+- Checked 30 Dec 2026: Napoleonics (`CCN6T`), Ancients (`CCAUEI`, 0.1.343) and Samurai Battles (`CCSB6T`, 0.0.67) already pass. Medieval and Neptune wrote only the side `.times` file (TimelineRecorder), not the record in the game's own files: they take it with tags `CCMUEI` and `CCNEPUEI` (thread "Record play times in every game's logs").
+- **Games:** bump. Medieval and Neptune: wire `GameTimes` as Samurai Battles does (time each action, `resumed` on a file opened to play on, the record in `getRestoreCommand` and the log's starting state). No change for the other three.
+
 ## v0.173.0 (30 Dec 2026): fixed buttons in the prompt strip
 Mark, 30 Dec 2026: "in dialogues within the strip, a button does not alter it's position between presses ... This needs to be a core standard, it is essential to prevent errors in button presses. An example is the objectives tour."
 - **`ccue.ui.FixedButtons`**: a dialogue names its places once, each with every label it can take (`begin(name, answersLeft).place(id, labels...)`); each step puts the buttons that apply (`put(id, button)`, `done()`); a place left empty shows its button greyed, so nothing slides. Places sit at the strip's end (left-handed: the left), the way on last. `FixedButtons.moved(panel, width, steps)` steps a dialogue and lists any button that moved: use it in the game's harness over every tour and question run.
