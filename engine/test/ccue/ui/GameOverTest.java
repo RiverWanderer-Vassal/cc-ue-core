@@ -1,6 +1,8 @@
 package ccue.ui;
 
 import ccue.results.MatchScore;
+import ccue.results.SiteResults;
+import ccue.results.SiteResultsTest;
 import ccue.results.MatchScore.Tie;
 import java.awt.Component;
 import java.util.*;
@@ -16,11 +18,21 @@ public class GameOverTest {
     EnumSet<Tie> ties = EnumSet.allOf(Tie.class);
     boolean canStart = true; String restarted; int exits; String end;
     @Override public String endLine() { return end; }
+    boolean pages; String page; double[] d0, d1; int[] siteFig; int deficit = -1; GameOver.Finish fin; String bot; String p1 = "Varrobot";
+    @Override public boolean sitePages() { return pages; }
+    @Override public String scenarioPage() { return page; }
+    @Override public double[] dieChances(int s) { return s == 0 ? d0 : d1; }
+    @Override public int[] siteFigures() { return siteFig; }
+    @Override public int worstDeficit(int s) { return deficit; }
+    @Override public GameOver.Finish finish() { return fin; }
+    @Override public String botName() { return bot; }
+    @Override public java.time.LocalDate endDate() { return java.time.LocalDate.of(2026, 11, 23); }
+    @Override public String gameKey() { return "game-a"; }
     Map<String, String> words = new HashMap<>();
     @Override public String text(String key, Object... args) { return words.get(key); }
     @Override public Component owner() { return null; }
     @Override public String sideName(int s) { return s == 0 ? "Yorkist" : "Lancastrian"; }
-    @Override public String player(int s) { return s == 0 ? "Mark" : "Varrobot"; }
+    @Override public String player(int s) { return s == 0 ? "Mark" : p1; }
     @Override public String winsLine(int s) { return sideName(s) + " wins"; }
     @Override public int turns() { return 9; }
     @Override public int actions() { return 368; }
@@ -40,6 +52,67 @@ public class GameOverTest {
     f.winner = b0 > b1 ? 0 : b1 > b0 ? 1 : -1;
     return f;
   }
+
+  /** Top/Bottom Army tags, the Log result button's states, luck share, the lead-in (Mark, 30 Dec 2026). */
+  static void logResult() {
+    H h = new H(); h.f = fig(6, 3, 0, 0); h.options = new ArrayList<>();
+    GameOver go = new GameOver(h);
+    EndDialog.Model m = GameOver.overModel(go);
+    check(!m.columns()[0].contains("Top Army") && m.columnTip(0) == null, "no site pages: no tags");
+    for (EndDialog.Button b : m.buttons()) check(!b.text.startsWith("Log result"), "no site pages: no Log result button");
+    h.pages = true; h.page = null;
+    go.startSiteCheck();
+    m = GameOver.overModel(go);
+    check(m.columns()[0].contains("↑ Top Army") && m.columns()[1].contains("↓ Bottom Army"), "tags");
+    check(m.columnTip(1).equals("The Lancastrian are orientated from the bottom edge on commandsandcolors.net."), "tag hover: " + m.columnTip(1));
+    EndDialog.Button log = logBtn(m);
+    check(log != null && !log.enabled && log.tip.contains("no page on commandsandcolors.net"), "no scenario page: greyed");
+    List<EndDialog.Button> bs = m.buttons(); check(bs.get(bs.size() - 3).text.startsWith("Log result") && bs.size() == 5, "Log result just before Save and exit");
+    h.page = "https://example.invalid/x.html";
+    go.siteDone(null); log = logBtn(GameOver.overModel(go));
+    check(!log.enabled && log.tip.contains("can't be reached"), "offline: greyed");
+    go.siteDone(SiteResults.parse(SiteResultsTest.PAGE)); log = logBtn(GameOver.overModel(go));
+    check(log.enabled && log.tip.contains("Varrobot") == false, "not logged: live");
+    h.bot = "Varrobot"; log = logBtn(GameOver.overModel(go));
+    check(log.tip.endsWith("Your opponent was Varrobot: tick Solo."), "bot hover: " + log.tip);
+    h.bot = null; h.p1 = "Mark"; log = logBtn(GameOver.overModel(go));
+    check(log.tip.contains("You played both sides: tick Solo and choose Both sides (Solo)."), "both sides hover");
+    h.p1 = "Parry"; h.f = fig(8, 4, 0, 0);
+    go.siteDone(SiteResults.parse(SiteResultsTest.PAGE)); log = logBtn(GameOver.overModel(go));
+    check(!log.enabled && log.tip.contains("RiverWanderer (8) vs Parry (4)"), "already logged: greyed, names the row: " + log.tip);
+    // luck share row and lead-in
+    h.f = fig(6, 5, 0, 0); h.f.hits[0] = 4; h.f.hits[1] = 0;
+    h.d0 = new double[] { 0.5, 0.5, 0.5, 0.5 }; h.d1 = new double[] { 0.5, 0.5, 0.5, 0.5 };
+    go.siteDone(null);
+    m = GameOver.overModel(go);
+    EndDialog.Row share = m.rows().get(2);
+    check(share.label.equals("Luck better than this share of games") && share.a.equals("97%") && share.b.equals("3%"), "luck share row: " + share.label + " " + share.a + " " + share.b);
+    String sub = m.sub();
+    check(sub.contains("(97% against 3%)") && sub.contains("Lancastrian") == false || sub.contains("97% against 3%"), "big luck line: " + sub);
+    check(sub.contains("It went to the last banner.") || sub.contains("It could not have been closer."), "close: " + sub);
+    check(sub.equals(GameOver.overModel(go).sub()), "same game, same words");
+    h.f.hits[0] = 2; h.f.hits[1] = 2; check(GameOver.overModel(go).sub().matches("(?s).*(Luck was even|Neither side could blame|fair to both).*"), "even luck");
+    h.siteFig = new int[] { 35, 24, 11 };   // Top Army 69%
+    check(GameOver.overModel(go).sub().matches("(?s).*(As expected|favourites came through).*69% of the 35 games.*"), "favoured side: " + GameOver.overModel(go).sub());
+    h.f.winner = 1; h.f.banners[0] = 2; h.f.banners[1] = 6;
+    check(GameOver.overModel(go).sub().matches("(?s).*(An upset|Against the run).*Yorkist have won 69%.*"), "upset");
+    check(GameOver.overModel(go).sub().matches("(?s).*(A clear win|A decisive victory).*"), "clear win");
+    h.deficit = 3; check(GameOver.overModel(go).sub().contains("came back from") || GameOver.overModel(go).sub().contains("recovered from"), "comeback");
+    // how the last banner came, and the deciding attack
+    GameOver.Finish f = new GameOver.Finish(GameOver.Finish.Kind.PICKED_OFF);
+    f.unit = "a Yorkist Mounted Knights unit"; f.attackers = "Lancastrian Longbowmen"; f.chance = 1.0 / 3;
+    h.fin = f; sub = GameOver.overModel(go).sub();
+    check(sub.contains("a Yorkist Mounted Knights unit") && sub.contains("one chance in 3") && !sub.contains("about"), "picked off by a lucky potshot: " + sub);
+    f.chance = 5.0 / 16; check(GameOver.overModel(go).sub().contains("about one chance in 3"), "about one chance in 3");
+    f.chance = 0.9; check(GameOver.overModel(go).sub().matches("(?s).*(overwhelming attack|no escaping it): Lancastrian Longbowmen.*"), "overwhelming");
+    f.chance = 0.6; check(GameOver.overModel(go).sub().contains("It fell to Lancastrian Longbowmen."), "plain attack");
+    GameOver.Finish o = new GameOver.Finish(GameOver.Finish.Kind.OBJECTIVE); o.place = "the bridge"; o.attackers = "x"; h.fin = o;
+    sub = GameOver.overModel(go).sub(); check(sub.contains("the bridge") && !sub.contains("fell to x"), "objective: no attack line: " + sub);
+    // a Match's window has no Log result button
+    EndDialog.Model mm = GameOver.matchModel(go, fig(6, 3, 0, 0), fig(4, 6, 0, 0), "Mark", "Lars");
+    for (EndDialog.Button b : mm.buttons()) check(!b.text.startsWith("Log result"), "Match window: no Log result");
+  }
+  static EndDialog.Button logBtn(EndDialog.Model m) { for (EndDialog.Button b : m.buttons()) if (b.text.startsWith("Log result")) return b; return null; }
 
   public static void main(String[] a) {
     H h = new H(); h.f = fig(6, 3, 0, 1);
@@ -97,6 +170,7 @@ public class GameOverTest {
     check(GameOver.EN.get("ui.flow.btn.close").equals("Close"), "EN table");
     // Tip moved with EndDialog
     check(Tip.wrap("short").equals("short") && Tip.wrap("a b c d e f g h i j k l m n o p q r s t u v w x y z aa bb cc dd ee ff").contains("<br>"), "Tip.wrap");
+    logResult();
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     System.exit(fails == 0 ? 0 : 1);
   }

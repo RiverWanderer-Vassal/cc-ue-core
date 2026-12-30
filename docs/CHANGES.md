@@ -2,6 +2,16 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.177.0 (30 Dec 2026): Log result on the game-over window, Top/Bottom Army, luck share, the lead-in
+Mark, 30 Dec 2026 (thread "Prototype a Log result button", prototype https://claude.ai/artifact/3cWZkVPkZsHxi7PAtMHV6S): the scenario page goes in Help › Community "providing that it is also offered as a button on the game finish as \"log result\", along with a clear indication in the results list as to which is the official \"top army\" side"; "go with this".
+- **Standard:** new row "Log the result on commandsandcolors.net". Register: `logResult.core` (code `scenarioPage()`) and `logResult.luck` (code `dieChances(`), for ccnue, ccaue, ccmue, ccsbue.
+- **`GameOver.Host`** new defaults (nothing changes until a game overrides them): `sitePages()` (false: no tags, no button), `scenarioPage()` (null: greyed "no page"), `knownNames()`, `endDate()` (give `GameEnd.live(dateSaved).date()`, or `GameEnd.of(...)` for a log), `botName()`, `bothSides()`, `dieChances(side)` (each die thrown for hits as its chance: hit faces over faces as the game decided for that roll; leave out Leader checks), `siteFigures()` ({games, Top Army wins, Bottom Army wins} the module carries; the live page replaces it), `worstDeficit(side)`, `finish()` (a `GameOver.Finish`: kind STORM / PICKED_OFF / NO_RETREAT / OBJECTIVE / LEADER / OTHER, `unit` WITH its article and formal type, e.g. "a British Line Infantry unit", `place`, `banners`, `attackers`, `chance` from `LuckShare.atLeast`), `gameKey()` (e.g. the first action's text).
+- **Log result…** (blue, before Save and exit): the window reads the page off the event thread (8 s) and redraws (`EndDialog.refresh`): greyed when already logged / no page / unreachable, each with its hover. Match window: none.
+- **`ccue.results.SiteResults`** (parse a page: Total Plays, Top/Bottom shares, the logged games; `logged(...)`; `fetch(url, ms)`), **`ccue.results.LuckShare`** (`betterThan`, `atLeast`, `oneIn`).
+- **`EndDialog`**: `Button` may be greyed (6-argument constructor) or `blue`; `Model.columnTip(i)`; `refresh(dialog)`.
+- **Words:** `ui.flow.top/bottom(Tip)`, `ui.flow.btn.log`, `ui.flow.log.*`, `ui.flow.row.luckShare(Tip)`, `ui.flow.row.bonus` ("Bonus combat dice used": the game adds the row above its "Orders used"), `ui.flow.lead.*` (numbered wordings: a game's translation may give fewer; English fills the gaps). Core English only: games translate.
+- **Games:** bump; with pages, override the Host methods above, put the scenario page in Community (drop `scenarioPageInCommunity(false)`), add the "Bonus combat dice used" row where the game has bonus dice. Napoleonics: in the full build only, not the 12 Days alpha.
+
 ## v0.176.0 (30 Dec 2026): question places keyed as Ancients keys them
 Ancients 0.1.359 already held places through changing labels (9,000 questions, no button moved); core now uses its way.
 - **`FixedButtons.answers(run, left, buttons)`** keys each answer by **`FixedButtons.countless(b)`**: the label without its counts (digits become `#`) or a bracketed note, or the id the game sets on the button with `b.putClientProperty(FixedButtons.ID, "...")`. Two answers with the same key get `~2`, `~3`.
