@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.197.0 (30 Dec 2026): the disc only in multi-block and Figures; the marker the same gap from both pieces
+Mark, 30 Dec 2026, 17:37-17:38: "that's fine for the multi block format. keep to the other labelling for single label and block displays"; on the marker: "up a bit, off to the left a bit more. use the same relative spacing away from the other 2 in all cases". Proof sheet: project files `cca-ue/card-sizes/samples/proof-labels-one-block.png`.
+- **Labels and One block go back to Medieval's numeral**: `PieceSizes.numeralOn` is no longer deprecated and draws the numeral as in v0.195.0. **`strengthOn` is removed**: a game that switched to it in v0.196.0 goes back to `numeralOn(g, n, picX, picY, picW, picH, faceH, onBlock)` (its compile error points at each call).
+- The **small black disc** stays for the multi-block (flat and tilted) and Figures views (`strengthBadge`, `strengthDisc`).
+- **`BannerTrack.badge(g, t, r, f, numeral)`**: the edge banners and the Banner track follow the view in use; pass `numeral = true` in Labels and One block (the 4-argument `badge` is the disc).
+- **`PieceSizes.places`**: the marker now stands **2.5 mm (`MARKER_GAP_MM`) from the unit and 2.5 mm from the Leader**, the same from both in every case, measured from what shows (a block's sides included), as high and as far out as the hex allows. Only a large block (Ancients' elephants, chariots) with a full Leader in One block has no room: the marker touches them. Nothing to change in games: places() gives the new spot.
+
 ## v0.196.0 (30 Dec 2026): the strength is the small black disc everywhere
 Mark, 30 Dec 2026, shown the black disc everywhere, the cream edge badge everywhere and a smaller cream one (project files `cca-ue/card-sizes/strength/`): "let's make the existing small number icon standard". Standards row "Strength: the small black disc".
 - **`PieceSizes.strengthDisc(g, text, cx, cy, d)`**: Napoleonics' board disc (black, 70% opaque, white bold number 2/3 of d). **`strengthBadge(g, n, cornerX, cornerY, upm)`**: 7.5 mm (`STRENGTH_MM`) at a multi-block front block's lower right corner, as Napoleonics' Blocks view. **`strengthOn(g, n, picX, picY, picW, picH, upm)`**: Labels and One block, 0.6 mm (`STRENGTH_GAP_MM`) inside the picture's lower right corner.
