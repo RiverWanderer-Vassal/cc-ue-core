@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.199.1 (30 Dec 2026): Leader name plates stay readable when zoomed out
+- `LeaderName.plate` keeps its capitals at least `MIN_TEXT_PX` (10) device pixels high: at a whole-board zoom 2.6 mm is only a few pixels (seen in Napoleonics' Roliça). Nothing to change in games.
+
 ## v0.199.0 (30 Dec 2026): one strength numeral size, Leader blocks in multi-block, Leader names on plates
 Mark, 30 Dec 2026, 19:06-19:39. Pictures: project files `cca-ue/card-sizes/samples/demo-fixed-numeral-multiblock.png`, `multiblock-leader-blocks.png`, `leader-name-styles.png`. Standards rows "Strength numbers", "Leaders as a standard or a block", "Leader names on a plate"; register `pieces.numeralFixed`, `leaders.namePlate` (add them to standards-owed.txt until done).
 - **Strength: `PieceSizes.numeralMm(g, n, picX, picY, picW, picH, unitsPerMm)`**: Medieval's numeral at one size, `NUMERAL_MM` 6.3 mm, centred `NUMERAL_GAP_MM` 1.5 mm in from the picture's lower right corner. Use it in **Labels, One block and the multi-block view** (flat and tilted; on the front block, the front-right one in a two-up formation; on a block the picture is `labelOnBlock`'s rect). `numeralOn` is deprecated. The edge and Banner track show the numeral wherever the board does (`BannerTrack.Host.numeral()` true in multi-block too). Figures keep the disc.
