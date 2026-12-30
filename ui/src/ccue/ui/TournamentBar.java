@@ -98,14 +98,15 @@ public final class TournamentBar extends JPanel {
 
   final Players players;
   final Host host;
-  final JLabel who = new JLabel();
-  final JButton act = new ReadableButton(" ");
-  final JButton signup;
-  final JButton copy = new ReadableButton(" ");
-  final JButton check;
-  final JButton page;
+  /** The bar's parts (public for the games' screen checks). */
+  public final JLabel who = new JLabel();
+  public final JButton act = new ReadableButton(" ");
+  public final JButton signup;
+  public final JButton copy = new ReadableButton(" ");
+  public final JButton check;
+  public final JButton page;
   final JLabel gameLabel;
-  final JComboBox<String> game = new JComboBox<>();
+  public final JComboBox<String> game = new JComboBox<>();
   Runnable actRun, copyRun;
   volatile boolean checking;
   boolean filling;
