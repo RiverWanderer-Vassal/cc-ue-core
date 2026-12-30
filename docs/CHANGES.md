@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.199.5 (30 Dec 2026): Mac builds: no javac stub hang, vassal-lib.sh runs in bash 3.2
+From Samurai Battles' iMac build of 0.0.89. Repo tools only (`templates/repo`, run `tools/align-repo.sh`).
+- **`mac-build.sh`** never runs macOS's `/usr/bin/javac` stub (it hung 10 minutes offering to install a JDK): `java_home -v 17+` first, then a javac on PATH that is not the stub, every probe time-limited.
+- **`vassal-lib.sh`**: the app loop is a function (`mac_apps`), because bash 3.2 cannot parse a `case` inside `$( )`; the load check had been skipped.
+- **Games:** align the repo tools; no core code change.
+
 ## v0.199.4 (30 Dec 2026): the chosen "How do you want to play?" tile reads on a Mac
 Mark, MacBook, Ancients 0.1.378: the chosen tile showed its light text on a pale face, because the Mac look paints its own face for a selected toggle over any fill. `PlayModes` now draws the chosen tile whole (face, edge, label) and no platform face or border.
 - **Games:** bump; nothing else.
