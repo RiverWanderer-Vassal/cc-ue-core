@@ -63,6 +63,34 @@ public class StandingBlocksTest {
     Graphics2D gc = canvas.createGraphics(); sb.shadow(gc, im, 50, 50, 1); gc.dispose();
     boolean any = false; for (int y = 0; y < 300 && !any; y++) for (int x = 0; x < 300; x++) if ((canvas.getRGB(x, y) >>> 24) != 0) { any = true; break; }
     check(!any, "shadows off: nothing drawn");
+    s.shadows = true;
+    // mountedFile: Napoleonics' cavalry unchanged; a small hex (Ancients' 37 mm against a 17.6 mm block) never meaner
+    // than the plain file
+    for (int n = 1; n <= 4; n++) for (boolean lb : new boolean[] { false, true })   // (Napoleonics stands 5 or 6 cavalry two up)
+      check(java.util.Arrays.deepEquals(sb.mountedFile(n, 22, lb), sb.ground(n, false, 22, lb, 2, 4)), "Napoleonics' cavalry file n" + n + (lb ? " +Leader" : "") + " unchanged");
+    StandingBlocks.Spec ca = new StandingBlocks.Spec();
+    ca.hexR = 75; ca.unitsPerMm = 75 * Math.cos(Math.PI / 6) * 2 / 37.1; ca.depthMm = 6.8; ca.depthX = ca.depthY = 12; ca.padW = ca.padH = 12; ca.clear = 0; ca.leaderMm = 14.5;
+    StandingBlocks cb = new StandingBlocks(ca);
+    for (int n = 2; n <= 4; n++) {
+      double plain = StandingBlocks.step(cb.ground(n, false, 17.6, false, 0, 1), n), got = StandingBlocks.step(cb.mountedFile(n, 17.6, false), n);
+      check(got >= plain - 1e-6, "small hex n" + n + ": mounted file " + got + " not meaner than plain " + plain);
+    }
+    check(StandingBlocks.step(cb.mountedFile(3, 17.6, false), 3) > 6, "small hex, three cavalry: about Napoleonics' 6.75 mm step");
+    // standardFoot: tucked in front of the second block, a quarter of the medal over its left edge, inside the hex
+    for (StandingBlocks t : new StandingBlocks[] { sb, cb }) for (int n = 1; n <= 4; n++) {
+      double w = t == sb ? 22 : 17.6, dia = LeaderMark.medal(w, true);
+      double[][] gr = t.mountedFile(n, w, false); double[] f = t.standardFoot(gr, n, w, dia);
+      StandingBlocks.Spec q = t.spec; double qr = (q.hexR - q.marginMm * q.unitsPerMm / Math.cos(Math.PI / 6)) / q.unitsPerMm;
+      check(Math.abs(f[0]) / Math.sqrt(3) + Math.abs(f[1]) <= qr + 1e-6 && Math.abs(f[0]) <= qr * Math.cos(Math.PI / 6), "standard n" + n + ": foot inside the hex");
+      if (n >= 2) {
+        double[] sec = gr[n - 2];
+        check(f[1] > sec[1] && f[1] < gr[n - 1][1], "standard n" + n + ": in front of the second block, behind the front one");
+        double over = (f[0] + dia / 2 - (sec[0] - w / 2)) / dia;
+        check(over > 0 && over < 0.5, "standard n" + n + ": medal a little over the second block (" + over + ")");
+      }
+    }
+    double[] sa = sb.standardAt(tv, hex, hex, sb.mountedFile(3, 22, false), 3, 22, im, 1.0);
+    check(sa.length == 5 && sa[2] > 0 && !Double.isNaN(sa[3]), "standardAt: a place, a medal, and the front block to clear");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }

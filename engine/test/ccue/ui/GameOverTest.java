@@ -98,7 +98,7 @@ public class GameOverTest {
     h.f.winner = 1; h.f.banners[0] = 2; h.f.banners[1] = 6;
     check(GameOver.overModel(go).sub().matches("(?s).*(An upset|Against the run).*Yorkist have won 69%.*"), "upset");
     check(GameOver.overModel(go).sub().matches("(?s).*(A clear win|A decisive victory).*"), "clear win");
-    h.deficit = 3; check(GameOver.overModel(go).sub().contains("came back from") || GameOver.overModel(go).sub().contains("recovered from"), "comeback");
+    h.deficit = 3; check(GameOver.overModel(go).sub().contains("recovered from 3 banners behind"), "comeback without the score: " + GameOver.overModel(go).sub());
     // how the last banner came, and the deciding attack
     GameOver.Finish f = new GameOver.Finish(GameOver.Finish.Kind.PICKED_OFF);
     f.unit = "a Yorkist Mounted Knights unit"; f.attackers = "Lancastrian Longbowmen"; f.chance = 1.0 / 3;
