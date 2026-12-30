@@ -148,6 +148,24 @@ public final class TournamentTest {
     web.put("https://f.example/t", "<a href=\"#12\">#12</a><a href=\"/forum/user/6-bob.html\">Bob</a><p>quote <a href=\"/forum/user/5-ann.html\">Ann</a> " + code + "</p>");
     pp.check(pub);
     check("Bob's post holding the code counts for Bob", pp.who(pub) == Players.Who.PLAYER);
+    // on another computer: no name yet, found again from the post holding the code (Mark, 30 Dec 2026)
+    Players p2 = new Players("CCM", rules("0.0.42"), null, n -> null);
+    p2.account = pp.account; p2.secret = pp.secret; p2.fetch = web::get; p2.registry = null;
+    try { p2.init(java.nio.file.Files.createTempDirectory("pl2")); } catch (java.io.IOException e) { throw new RuntimeException(e); }
+    web.put("https://f.example/t", "<a href=\"#11\">#11</a><a class=\"x\" href=\"/forum/user/5-mark-mcg.html\" title=\"y\">Mark McG</a><p>in! " + code + "</p>");
+    check("another computer: name not known, worth checking", p2.who(pub) == Players.Who.NEED_CCNET && p2.worthChecking(pub) && !p2.checked(pub));
+    p2.check(pub);
+    check("name found from the post holding the code, and proven", "Mark McG".equals(p2.ccnetName()) && p2.proven(pub) && p2.checked(pub));
+    Players p3 = new Players("CCM", rules("0.0.42"), null, n -> null);
+    p3.account = pp.account; p3.secret = pp.secret; p3.fetch = web::get; p3.registry = null;
+    try { p3.init(java.nio.file.Files.createTempDirectory("pl3")); } catch (java.io.IOException e) { throw new RuntimeException(e); }
+    web.put("https://f.example/t", "<a href=\"#11\">#11</a><a href=\"/forum/user/5-ann.html\">Ann</a><p>" + code + "</p><a href=\"#12\">#12</a><a href=\"/forum/user/6-bob.html\">Bob</a><p>" + code + "</p>");
+    p3.check(pub);
+    check("two authors hold the code: no guess, both offered", p3.ccnetName() == null && p3.candidates.get(pub.id).size() == 2);
+    p3.setCcnetName("Bob");
+    check("a name entered: looked at again by itself", !p3.checked(pub));
+    p3.check(pub);
+    check("then proven", p3.proven(pub));
     check("placeholder schedule: never anyone's games", pp.me(s) == null);
     check("bundled schedules read through the index", new Players("CCM", rules("0.0.42"), "t.txt", n -> n.equals("t.txt") ? "a.tournament.json\n" : n.equals("a.tournament.json") ? MT : null).schedules().size() == 1);
 
