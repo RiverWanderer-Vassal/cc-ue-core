@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.199.7 (30 Dec 2026): the game-over window keeps a sensible width
+Mark, 30 Dec 2026: "how on earth did we end up with such a wide (default??) window". The lines under the heading (v0.177.0's lead-in) were one unwrapped line each, so the window opened as wide as the longest sentence (about 1,200 pixels).
+- **`EndDialog`**: the lines under the heading wrap at 560 pixels (`SUB_WIDTH`); the window now opens about 770 pixels wide.
+- **Games:** bump; nothing else.
+
 ## v0.199.6 (30 Dec 2026): the commands panel at the foot of the side column (standard)
 Mark, 30 Dec 2026, on Ancients 0.1.378, where the panel stood under the army bars in a band layout: "It was great in the bottom right corner below the combat log (which surely by now should have been the core standard!!!)". New standards row and register item `tools.underLog` (screen).
 - **Games:** the panel (Back, Forward, Reset, More…, and so on) at the foot of the side column under the battle log in every hand layout. Napoleonics and Medieval already do. Ancients, Samurai Battles and Neptune: in `relayout`'s band branch, `east.add(tools, BorderLayout.SOUTH)` as in the other layouts, not `bandRight.add(tools, …)`.
