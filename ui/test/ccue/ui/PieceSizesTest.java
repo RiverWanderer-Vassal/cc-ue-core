@@ -4,48 +4,67 @@ import java.awt.*;
 import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 
-/** PieceSizes: the shared Labels and One block sizes (Mark, 30 Dec 2026, "go with medium"). Headless. */
+/** PieceSizes: GMT's block sizes in the Labels and One block views, the Leader behind his unit on the right, the marker
+ *  clear at the upper left, all inside the hex (Mark, 30 Dec 2026, 15:56-16:54). Headless. */
 public class PieceSizesTest {
   static int fails;
   static void check(boolean ok, String what) { if (ok) System.out.println("ok   " + what); else { fails++; System.out.println("FAIL " + what); } }
   public static void main(String[] a) {
-    check(PieceSizes.Kind.FOOT.wMm == 21 && PieceSizes.Kind.MOUNTED.wMm == 24, "medium: foot 21 mm, cavalry 24 mm");
-    check(PieceSizes.Kind.LEADER.wMm == 18 && PieceSizes.Kind.LEADER.hMm == 22, "Leader 18 x 22 mm, tall");
-    check(PieceSizes.Kind.FOOT_LEADER.wMm == 14 && PieceSizes.Kind.FOOT_LEADER.hMm == 18, "Samurai Battles foot Leader 14 x 18 mm, smaller");
-    check(PieceSizes.Kind.MARKER.wMm == 13, "marker 13 mm");
-    double u = TrueSize.unitsPerMm(75, TrueSize.GMT_HEX_MM), R = 75, apothem = R * Math.cos(Math.PI / 6);
-    // every piece of the crowded case inside the hex (its inscribed circle is the strict test; corners are looser)
-    for (boolean block : new boolean[] { false, true }) {
-      double k = block ? PieceSizes.BLOCK_FACE : 1, um = PieceSizes.Kind.MOUNTED.wMm;
-      Point2D un = PieceSizes.unitAt(um, true, block, u), ld = PieceSizes.leaderAt(um, block, u), mk = PieceSizes.markerAt(um, block, u);
-      double[][] boxes = {
-        { un.getX(), un.getY(), um * k * u, um * k * u },
-        { ld.getX(), ld.getY(), PieceSizes.Kind.LEADER.wMm * k * u, PieceSizes.Kind.LEADER.hMm * k * u },
-        { mk.getX(), mk.getY(), PieceSizes.Kind.MARKER.wMm * k * u, PieceSizes.Kind.MARKER.wMm * k * u } };
+    check(PieceSizes.Kind.FOOT.wMm == 16 && PieceSizes.Kind.MOUNTED.wMm == 21 && PieceSizes.Kind.LARGE.wMm == 26, "GMT's blocks: foot 16, cavalry 21, large 26 mm");
+    check(PieceSizes.Kind.WIDE.wMm == 26 && PieceSizes.Kind.WIDE.hMm == 21, "artillery 26 x 21 mm");
+    check(PieceSizes.Kind.LEADER.wMm == 21 && PieceSizes.Kind.LEADER.hMm == 26, "Leader 21 x 26 mm, tall");
+    check(PieceSizes.Kind.FOOT_LEADER.wMm == 16 && PieceSizes.Kind.FOOT_LEADER.hMm == 21, "Samurai Battles foot Leader 16 x 21 mm");
+    check(Math.abs(PieceSizes.Kind.MOUNTED.stickerMm() - 21 * 0.86) < 1e-9, "a label on a block is 86% of it");
+    PieceSizes.Kind[] units = { PieceSizes.Kind.FOOT, PieceSizes.Kind.MOUNTED, PieceSizes.Kind.LARGE, PieceSizes.Kind.WIDE };
+    PieceSizes.Kind[] leaders = { PieceSizes.Kind.LEADER, PieceSizes.Kind.FOOT_LEADER };
+    long t0 = System.currentTimeMillis();
+    for (boolean block : new boolean[] { false, true }) for (PieceSizes.Kind u : units) for (PieceSizes.Kind l : leaders) {
+      PieceSizes.Places p = PieceSizes.places(u, l, block);
+      double mk = PieceSizes.Kind.MARKER.wMm, d = block ? PieceSizes.DEPTH_MM : 0;
+      double[][] boxes = { { p.unit.getX(), p.unit.getY(), u.wMm, u.hMm }, { p.leader.getX(), p.leader.getY(), l.wMm, l.hMm }, { p.marker.getX(), p.marker.getY(), mk, mk } };
       boolean in = true;
       for (double[] b : boxes) for (int sx = -1; sx <= 1; sx += 2) for (int sy = -1; sy <= 1; sy += 2) {
         double x = b[0] + sx * b[2] / 2, y = b[1] + sy * b[3] / 2;
-        if (!insideHex(x, y, R * 1.02)) in = false;
+        if (PieceSizes.margin(x, y) < PieceSizes.EDGE_MM - 1e-6) in = false;
+        if (block && sx > 0 && PieceSizes.margin(x + d, y - d) < PieceSizes.EDGE_MM - 1e-6) in = false;   // its depth, up and right
       }
-      check(in, (block ? "One block" : "Labels") + ": cavalry, Leader and marker inside one hex");
+      String w = (block ? "One block" : "Labels") + ", " + u + " with " + l;
+      check(in, w + ": unit, Leader and marker inside the hex, 1 mm clear");
+      double ov = PieceSizes.overlap(p.leader.getX(), p.leader.getY(), l.wMm, l.hMm, p.unit.getX(), p.unit.getY(), u.wMm, u.hMm);
+      check(ov > 0 && 1 - ov / (l.wMm * l.hMm) >= (u == PieceSizes.Kind.LARGE ? 0.55 : 0.80), w + ": the Leader touches his unit and most of him shows (" + Math.round(100 - 100 * ov / (l.wMm * l.hMm)) + "%)");
+      check(p.leader.getX() >= p.unit.getX() && p.leader.getY() < p.unit.getY(), w + ": the Leader stands at the upper right");
+      check(p.marker.getX() < p.leader.getX() && p.marker.getY() < p.unit.getY(), w + ": the marker at the upper left, beside the Leader");
+      double g = 2 * PieceSizes.MARKER_GAP_MM - 1e-6;
+      check(PieceSizes.overlap(p.marker.getX(), p.marker.getY(), mk + g, mk + g, p.unit.getX(), p.unit.getY(), u.wMm, u.hMm) == 0
+          && PieceSizes.overlap(p.marker.getX(), p.marker.getY(), mk + g, mk + g, p.leader.getX(), p.leader.getY(), l.wMm, l.hMm) == 0, w + ": the marker 1.5 mm clear of both");
     }
-    check(PieceSizes.unitAt(21, false, false, u).distance(0, 0) == 0, "a unit alone stands in the middle");
-    BufferedImage sq = new BufferedImage(57, 57, BufferedImage.TYPE_INT_ARGB);
-    Graphics2D g = sq.createGraphics(); g.setColor(new Color(120, 70, 40)); g.fillRect(0, 0, 57, 57); g.setColor(Color.YELLOW); g.fillRect(6, 6, 45, 45); g.dispose();
-    BufferedImage t = PieceSizes.tallFace(sq, PieceSizes.Kind.LEADER, true, null);
-    check(Math.abs((double) t.getHeight() / t.getWidth() - 22.0 / 18) < 0.02, "a tall face 18 x 22");
-    int bottom = t.getRGB(t.getWidth() / 2, (int) (t.getHeight() * 0.85));
-    check(new Color(bottom).equals(Color.YELLOW), "the portrait fills the tall face (no blank strip)");
-    check(new Color(t.getRGB(1, t.getHeight() / 2)).equals(new Color(120, 70, 40)), "a framed sticker keeps its frame");
+    System.out.println("places worked out in " + (System.currentTimeMillis() - t0) + " ms");
+    check(PieceSizes.alone().distance(0, 0) == 0, "a unit alone stands in the middle");
+    // a framed square sticker: its frame redrawn at the unit's width, the portrait filling the rest
+    BufferedImage sq = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g = sq.createGraphics(); g.setColor(new Color(120, 70, 40)); g.fillRect(0, 0, 50, 50); g.setColor(Color.YELLOW); g.fillRect(3, 3, 44, 44); g.dispose();
+    check(PieceSizes.frameWidth(sq) == 3, "the frame drawn into the art is found (3 px)");
+    BufferedImage t = PieceSizes.tallFace(sq, PieceSizes.Kind.LEADER, true, null, 1.2);
+    check(Math.abs((double) t.getHeight() / t.getWidth() - 26.0 / 21) < 0.02, "a tall face 21 x 26");
+    int fr = 0; while (new Color(t.getRGB(fr, t.getHeight() / 2)).equals(new Color(120, 70, 40))) fr++;
+    check(Math.abs(fr - t.getWidth() * 1.2 / 21) <= 1.5, "his frame is drawn 1.2 mm wide, as the unit's (" + fr + " px)");
+    check(new Color(t.getRGB(t.getWidth() / 2, (int) (t.getHeight() * 0.85))).equals(Color.YELLOW), "the portrait fills the tall face");
+    // tall art (Samurai Battles) keeps all of its picture: a mark at its foot still shows
+    BufferedImage tall = new BufferedImage(54, 72, BufferedImage.TYPE_INT_ARGB);
+    g = tall.createGraphics(); g.setColor(Color.BLUE); g.fillRect(0, 0, 54, 72); g.setColor(Color.WHITE); g.fillRect(3, 3, 48, 66); g.setColor(Color.RED); g.fillRect(3, 62, 48, 7); g.dispose();
+    BufferedImage tt = PieceSizes.tallFace(tall, PieceSizes.Kind.LEADER, true, null, 0.6);
+    check(new Color(tt.getRGB(tt.getWidth() / 2, tt.getHeight() - (int) (tt.getWidth() * 0.6 / 21) - 3)).equals(Color.RED), "tall Leader art keeps its foot (nothing cut off)");
+    // Napoleonics: a line drawn into the portrait is taken off, so the game's edge is the same on every label
+    BufferedImage lined = new BufferedImage(42, 53, BufferedImage.TYPE_INT_ARGB);
+    g = lined.createGraphics(); g.setColor(new Color(218, 33, 41)); g.fillRect(0, 0, 42, 53); g.setColor(new Color(223, 198, 153)); g.fillRect(2, 2, 38, 49); g.dispose();
+    BufferedImage nl = PieceSizes.tallFace(lined, PieceSizes.Kind.LEADER, false, null, 0);
+    check(!new Color(nl.getRGB(0, nl.getHeight() / 2)).equals(new Color(218, 33, 41)), "an unframed portrait loses the line in its art");
+    // the numeral: the same distance from the picture's corner whatever the frame
     BufferedImage im = new BufferedImage(100, 100, BufferedImage.TYPE_INT_ARGB);
-    Graphics2D g2 = im.createGraphics(); PieceSizes.numeral(g2, 3, 50, 50, 100, 100); g2.dispose();
-    Point2D at = PieceSizes.numeralAt(50, 50, 100, 100);
-    check(at.getX() > 75 && at.getY() > 75 && (im.getRGB((int) at.getX(), (int) at.getY()) >>> 24) > 0, "the numeral at the lower right");
+    Graphics2D g2 = im.createGraphics(); PieceSizes.numeralOn(g2, 3, 0, 0, 100, 100, 100, false); g2.dispose();
+    int lo = 100, hi = 0; for (int x = 0; x < 100; x++) for (int y = 50; y < 100; y++) if ((im.getRGB(x, y) >>> 24) > 0) { lo = Math.min(lo, x); hi = Math.max(hi, x); }
+    check(lo > 65 && hi >= 90, "the numeral near the picture's lower right corner, not on it");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
-  }
-  static boolean insideHex(double x, double y, double r) {   // pointy-top hex of circumradius r
-    double ax = Math.abs(x), ay = Math.abs(y), ap = r * Math.cos(Math.PI / 6);
-    return ax <= ap && ay <= r - ax * Math.tan(Math.PI / 6);
   }
 }

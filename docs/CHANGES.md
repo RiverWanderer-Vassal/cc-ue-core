@@ -2,6 +2,15 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.195.0 (30 Dec 2026): Labels and One block at GMT's sizes, the Leader behind his unit on the right
+Mark, 30 Dec 2026, 15:56-16:54 (sheet: project files `cca-ue/card-sizes/samples/leader-behind-spaced.png`, rows 2 and 4; Napoleonics prototype pictures `cca-ue/card-sizes/ccn/rolica-leader-behind-*.png`): "put the leader behind the unit. and scale to match GMT relative dimensions"; "right for the single block / label".
+- **`PieceSizes.Kind`** now holds GMT's block sizes: FOOT 16, MOUNTED 21, LARGE 26, WIDE 26 x 21, LEADER 21 x 26, FOOT_LEADER 16 x 21, MARKER 13. Labels: the label is that size. One block: the **block** is that size (`blockMm()` = `wMm`) and its label `stickerMm()`, 86% of it, **with no border**. `scale(kind, block, …)` gives the face at `wMm` in both views.
+- **`PieceSizes.places(unitKind, leaderKind, block)`** (mm from the hex centre; `Places.unit/leader/marker(unitsPerMm)` in board units) replaces `unitAt`, `leaderAt`, `markerAt` (**gone, on purpose**): the Leader **behind** the unit at its upper right, the marker at the upper left 1.5 mm clear, all 1 mm inside the hex. Draw the marker, then the Leader, then the unit. A unit alone: `alone()` (the middle).
+- **`tallFace(sticker, kind, framed, fill, frameMm)`**: the art's own frame is found (`frameWidth`) and drawn again `frameMm` wide; pass `PieceSizes.frameMm(oneUnitSticker, itsKind)`, so a Leader's frame is as wide as his army's unit frames. Tall art keeps all of its picture. Unframed stickers (Napoleonics) lose a line drawn into the art.
+- **`numeralOn(g, n, picX, picY, picW, picH, faceH, onBlock)`**: the strength at the same distance from the picture's lower right corner in every game; give the picture inside any frame drawn into the sticker.
+- **`BORDER_MM`** is 0.8 (Napoleonics' army-colour edge in Labels only, the same on every label).
+- **Games:** bump, then in Labels and One block: sizes from the new kinds, places from `places`, the Leader drawn before his unit, no border round a label on a block, markers drawn as their flat sticker in Labels and as the game's block only in One block, Leader names above the pieces, `tallFace` with the unit frame width, `numeralOn`. Check the multi-block view keeps the Leader on the left (tucked in, `StandingBlocks`) and Figures in the centre at the apex. Test: `ccue.ui.PieceSizesTest`.
+
 ## v0.194.0 (30 Dec 2026): one set of Match tie-breaks for both players, told before the start
 Mark, 30 Dec 2026: "Yes, tie break settings apply to both but any variations should be clear to players before the start."
 - **`MatchScore.Rule`**: the tie-breaks of the player who starts the Match, fixed then and carried in the Match's id ("1a2btBLz"), so both games and both modules have them. An older module reads them as part of the id. A Match without them (begun earlier) is decided as before.
