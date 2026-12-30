@@ -3,7 +3,7 @@
 # Synced from cc-ue-core templates/repo by tools/align-repo.sh: edit it there, not here.
 # Order: $VASSAL_LIB if set; else the newest VASSAL 3.8.x under $VASSAL_HOME (default /home/claude/vassal, or
 # ~/.ccue-vassal where there is no /home/claude); on a Mac, else the stock /Applications/VASSAL*.app with the highest
-# version number (never "VASSAL Big Mac", Mark's test build: Mark, 8 Dec 2026; never a SNAPSHOT build); else VASSAL 3.8.1 is downloaded into $VASSAL_HOME from GitHub
+# version number (never "VASSAL Big Mac" or "VASSAL BigMac", Mark's test build: Mark, 8 Dec 2026; never a SNAPSHOT build); else VASSAL 3.8.1 is downloaded into $VASSAL_HOME from GitHub
 # (Medieval thread, 30 Dec 2026: the first Mac run stopped at "mkdir: /home/claude"). Modules keep <VassalVersion>3.8.0</VassalVersion> in moduledata and use
 # nothing newer than 3.8.0's API, so they run on 3.8.0 and later.
 set -euo pipefail
@@ -15,7 +15,7 @@ if [ -z "$best" ] && [ "$(uname)" = Darwin ]; then   # a stock Vassal app: its j
   # "VASSAL-3.8.2-SNAPSHOT-....app" over "VASSAL 3.8.4.app", as "-" sorts before " ")
   best=$(for app in /Applications/VASSAL*.app; do
       [ -d "$app" ] || continue
-      case "$app" in *[Bb]ig\ [Mm]ac*|*SNAPSHOT*|*[Ss]napshot*) continue;; esac
+      case "$app" in *[Bb][Ii][Gg][Mm][Aa][Cc]*|*[Bb][Ii][Gg]\ [Mm][Aa][Cc]*|*SNAPSHOT*|*[Ss]napshot*) continue;; esac   # "VASSAL BigMac.app" too (CCSB, 30 Dec 2026)
       v=$(basename "$app" | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)
       [ -n "$v" ] || v=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$app/Contents/Info.plist" 2>/dev/null || true)
       # 3.8 or later only (the modules compile against 3.8's API; coordinator, 30 Dec 2026: the iMac's "VASSAL 3.7.30.app"

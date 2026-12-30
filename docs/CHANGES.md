@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.193.1 (30 Dec 2026): Mac build tools: no "VASSAL BigMac", source bundle into src
+From Samurai Battles' iMac build. Repo tools only (`templates/repo`, run `tools/align-repo.sh`).
+- **`vassal-lib.sh`** also skips "VASSAL BigMac.app" (no space). Since v0.178.2 it picks by version, 3.8 or later only; games with an older copy took "VASSAL 3.7.30.app".
+- **`deliver.sh`** puts a `*.bundle` into `<game>/src`, where each game's CLAUDE.md keeps it; its old copy still goes to `Previous`.
+- **Games:** align the repo tools; no core code change.
+
 ## v0.193.0 (30 Dec 2026): the chat's minimise button is the standard one
 Mark, 30 Dec 2026: "“a – button” i hope you mean the standard window minimise button ?"
 - **`ChatPlace`, the chat in its own window:** the system's own minimise button in its title bar puts the chat away (Window › Chat or F4 brings it back); ours is no longer on that window's heading. On the Mac it is still a dialog of the main window (in front of it, same menu bar), with the yellow button asked for (`Window.minimizable`). Elsewhere a dialog cannot have one, so it is a frame kept in front of the main window without taking the keys, and minimised and closed with it. Minimising every window at once does not put the chat away.
