@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.165.0 (30 Dec 2026): a tournament player's name found again on any computer
+- Mark, 30 Dec 2026, on a second computer: "I just had to reenter my CCM tourney name and effectively refresh the data to get my status correct." The commandsandcolors.net name and its proof were kept on one computer only.
+- `Players.check` now finds the name from the sign-up thread: the author of the post holding the player's code (the code comes from the Discord sign-in, so it is the same everywhere; nothing new is stored online). More than one author: no guess, `Players.candidates` holds them and Change… offers them. `SignupProof.authorsWithCode(html, code)`.
+- The check runs by itself once per sign-in: when a tournament is opened, after signing in and after a name is entered (`Players.worthChecking`, `checked` per sign-in), showing "Checking…" off the event thread. Check again is only for a post made since. Discord tournaments: the registered name comes back through the code the same way.
+- `ui.tourn.ccnetAsk` corrected (it said the name was kept with the Discord sign-in): new English in `TournamentBar.EN`.
+- **Games:** bump; take the new `ui.tourn.ccnetAsk` wording in every language (Medieval's `tools/i18n/*.json` has all 11).
+
 ## v0.164.0 (30 Dec 2026): tournaments only under By tournament, the cup in Group by
 - Mark, 30 Dec 2026: "not to mix the categories. Have twisties. Put the cup icon in the drop down."
 - `TournamentBar.links()`, `TournamentBar.Link` and the text `ui.tourn.goto` are gone: no 🏆 line under the other groupings any more.
