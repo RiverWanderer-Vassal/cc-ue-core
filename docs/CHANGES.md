@@ -4,6 +4,12 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
 
 
+## v0.182.0 (30 Dec 2026): the "?" help mark on special cards
+Mark, 30 Dec 2026: "dragon cards should have information (help) icons bottom right, like Tactician cards in CCN, right? likewise the button mouseover could indicate that a unit has to be selected."
+- **`ccue.ui.CardHelp`**: `place(card, visW, visH)` and `paint(gr, card, visW, visH)` (returns the rectangle to keep for hover and click), Napoleonics' Tactician "?" moved to core (same places, 14 to 20 px).
+- Standards row "Special cards carry a \"?\" help mark" (also: a card button that needs a unit names only the card and says what to select in its hover). Register `cards.help` (code `CardHelp\.`).
+- **Games:** bump. Samurai Battles: the mark on Dragon cards in the Dragon column and hand, hover explains the card. Napoleonics: switch `drawHelp` to `CardHelp.paint` (no change in look). Ancients, Medieval, Neptune: use it on any special card a hand shows (the register item applies to Napoleonics and Samurai Battles only).
+
 ## v0.181.0 (30 Dec 2026): mounted files at the core spacing; a Leader's standard tucked in beside its unit
 Mark, 30 Dec 2026, on Ancients' Akragas (Dionysius with three medium cavalry): "leader pennant could be lower into the hex in this example. make use of space available within the hex. but also the spacing of the blocks is too mean. See CCN for an established standard"; on the prototype: "tuck the pennant in closer to the unit blocks it can overlap the second block a little"; "go with a little. the spacing of the blocks should be core. the positioning of the pennant is applicable to pennant-leader modules (CCA, CCM and any others where a full length leader portrait is not available - e.g. CCN with Leaders of Honor)". Pictures: project files cca-ue/leader-spacing/.
 - **`StandingBlocks.mountedFile(n, w, leaderBlock)`**: a mounted single file at Napoleonics' cavalry spacing (`Spec.fileMore` 2 mm, `Spec.fileSpread` 4: the same places as Napoleonics' `ground(n, false, w, leader, 2, 4)` for 1 to 4 blocks). With no Leader's block on the ground and a hex too small for the even step to beat the plain file, each block stands as far right as the hex allows (Ancients: three cavalry 6.5 mm apart, was about 3).
