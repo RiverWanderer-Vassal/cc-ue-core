@@ -59,7 +59,7 @@ Round robin and knockout rounds may omit `pairs`: the module generates them (cir
 ## Who may play a listed player's games (Mark, 29 Dec 2026)
 A module offers a listed player's games only to the person whose own id of the schedule's kind matches (`Schedule.playerById`): the commandsandcolors.net name they entered, kept with their Discord sign-in, or their Discord name. Anyone else can play the tournament's battles for practice.
 
-## Proving who a player is (Mark, 29 Dec 2026: "A with C"; CCM 0.0.62, `ccmue.ui.SignupProof`, a core candidate)
+## Proving who a player is (Mark, 29 Dec 2026: "A with C"; CCM 0.0.62; core `ccue.tournament.SignupProof` and `Players` from v0.162.0)
 - Each player has a code for each tournament, `UE-` + 6 characters, made from `Identity.secret("cctourn1:<id>")` of their Discord sign-in: the same on every computer, and nobody else can make it. Never change the purpose.
 - **commandsandcolors.net tournaments:** the player puts the code in their sign-up post. The module reads `links.forum` and lets them play a listed player's games only once a post **by** that name holds the code. A copy in someone else's post or in a quote doesn't count. Once found, the proof is kept per account and tournament.
 - **Other tournaments:** the player posts `register <ID> <name> <code>` in an open text channel that Berthier reads (not a forum channel or a thread). The first person to register a name keeps it. They can play at once, shown as not yet confirmed.
