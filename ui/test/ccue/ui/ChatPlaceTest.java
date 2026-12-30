@@ -150,7 +150,11 @@ public final class ChatPlaceTest {
       SwingUtilities.invokeAndWait(() -> ChatPlace.offBoard(false)); idle();
       check(ChatPlace.box().isShowing() && Math.abs(ChatPlace.box().getHeight() - was.height) <= 2 && Math.abs(ChatPlace.box().getWidth() - was.width) <= 2, pl + ", on the battlefield: back at its size (" + was + ", " + ChatPlace.box().getSize() + ")");
       // minimised with its button: gone, counted, still gone after the browser, back with Window > Chat or F4
-      SwingUtilities.invokeAndWait(() -> ChatPlace.minimiseButton.doClick(0)); idle();
+      check(ChatPlace.minimiseButton.isShowing() == (pl != ChatPlace.Place.WINDOW), pl + ": a minimise button of ours only where the system has none");
+      if (pl == ChatPlace.Place.WINDOW) {   // the system's own button; as it tells us
+        SwingUtilities.invokeAndWait(() -> ChatPlace.win.dispatchEvent(new java.awt.event.WindowEvent(ChatPlace.win, java.awt.event.WindowEvent.WINDOW_ICONIFIED))); Thread.sleep(ChatPlace.ALL_MS + 100);
+      } else SwingUtilities.invokeAndWait(() -> ChatPlace.minimiseButton.doClick(0));
+      idle();
       check(ChatPlace.minimised() && !ChatPlace.box().isShowing() && !ChatPlace.isWindowOpen() && game.getSize().equals(ChatPlace.root.getSize()), pl + ", minimised: the battlefield has the whole window");
       if (pl == ChatPlace.Place.BELOW) shot("minimised");
       say("<Ian> - are you there?");
@@ -160,6 +164,13 @@ public final class ChatPlaceTest {
       SwingUtilities.invokeAndWait(() -> check(ChatPlace.available() && ChatPlace.show(), "brought back")); idle();
       check(!ChatPlace.minimised() && ChatPlace.box().isShowing() && ChatPlace.lines.isVisible() && ChatPlace.unread() == 0, pl + ": back in view, the count cleared");
     }
+    // the window has the system's minimise button: a frame, or on the Mac a dialog of the main window that asks for it
+    SwingUtilities.invokeAndWait(() -> {
+      Window f = ChatPlace.minimisable(frame, false), d = ChatPlace.minimisable(frame, true);
+      check(f instanceof Frame, "elsewhere: a frame");
+      check(d instanceof JDialog && d.getOwner() == frame && Boolean.TRUE.equals(((JDialog) d).getRootPane().getClientProperty("Window.minimizable")), "the Mac: a dialog of the main window with the minimise button");
+      f.dispose(); d.dispose();
+    });
     // going online brings a minimised chat back, a strip at least as high as asked; a place chosen does too
     SwingUtilities.invokeAndWait(() -> { ChatPlace.setPlace(ChatPlace.Place.BELOW); p.putInt("below", 80); ChatPlace.minimise(true); }); idle();
     SwingUtilities.invokeAndWait(() -> ChatPlace.openAtLeast(130)); idle();
