@@ -4,6 +4,12 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
 
 
+## v0.188.0 (30 Dec 2026): "How do you want to play?" in core
+Mark, 30 Dec 2026: "I do prefer Ancients approach to selecting player and scenario configuration", then "Tiles plus box picture" on the comparison card (https://claude.ai/artifact/72N9WcygZeCTFqbj7FwHL8).
+- **`ccue.ui.PlayModes`**: the four tiles (Against the computer, against other players, Solo, Watch), two to a row, each a bold title over one short line, from Ancients' browser. Words from the game (`browser.mode.<MODE>` and `.tip`, mapped to the game's keys); `select(m)` shows a mode without calling back, `choose(m)` as if pressed, `offer(m, on, why)` greys one with its reason; a mode left out of `shown` has no tile. Lessons point at `coach.browser.mode` and `coach.browser.mode.<MODE>`.
+- Standards row "Scenario browser: one question first". Register `browser.playModes` (code `PlayModes\(`, every game).
+- **Games:** bump, then put `PlayModes` at the top of the set-up column and show under it only the rows each mode needs; keep your other groups below. Ancients: move `buildModes`/`setMode` onto it. Napoleonics: done with this release (tiles over Players, Cards and Rules kept, the box beside the details). Until done, add `browser.playModes` to `standards-owed.txt`.
+
 ## v0.187.0 (30 Dec 2026): the browser's page buttons go under the tour buttons when that saves height
 From Samurai Battles on v0.186.0: at 1283 points its long page button ("Scenario page on commandsandcolors.net") beside Feedback left the tour buttons about 110 px, one per line, and the map lost about 120 px.
 - **`BrowserColumn`**: `ENDS` goes on a line of its own at the right, under `TOURS` (which then has the column's full width), whenever that makes the foot shorter; otherwise beside it as before. Napoleonics at 1000x875 and 1100x1000 gains 20 to 90 px for its details; at 1440 and wider nothing changes.
