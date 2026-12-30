@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.199.3 (30 Dec 2026): a smaller Leader block stands closer in
+Mark, 30 Dec 2026 (on the multi-block demo): "smaller leader blocks (CCSB foot leader) can be a little closer into their hex".
+- `StandingBlocks.ground(…, leaderMm)`, `mountedFile(…, leaderMm)`, `leaderBeside(…, leaderMm)`, `standBack(…, leaderMm)`: the places for this Leader's own block width (Samurai Battles' foot Leader 16 mm), not the spec's widest; a single file then brings him in as close as a big Leader. Pass the Leader's width wherever a Leader block stands (flat and tilted).
+- **Leader blocks in every block view, tilted too** (Mark 19:39): a game that shows the standard only as an option draws his block from `ground(…, leader = true, …, leaderMm)` in the tilted view as well, not `standardAt`. A mounted file of four with its Leader: use `mountedFile(n, w, true, leaderMm)` (Napoleonics' echelon: the Leader at least a row back, left, the front blocks passing across his front, as much of him showing as the hex allows).
+- Labels and One block: `PieceSizes.places` already gives each Leader kind its own place (FOOT_LEADER closer in); nothing to change.
+
 ## v0.199.2 (30 Dec 2026): Leader name plates stay small and inside the Leader's hex
 Mark, 30 Dec 2026, 19:56: "those leader label are too big. they should not impinge on other pieces."
 - `LeaderName.plate(…, army, room)`: pass the Leader's own hex (board units) as `room`: the plate shrinks (to 60%) and slides sideways to stay inside it, so it never reaches another hex's pieces. v0.199.1's growth when zoomed out is gone (plates stay at real scale).
