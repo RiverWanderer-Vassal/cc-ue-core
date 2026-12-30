@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.193.2 (30 Dec 2026): Mac builds open no window on Mark's screen
+From Samurai Battles. `mac-build.sh` no longer puts an `xvfb-run` stand-in on PATH, so package.sh skips the load check and window tests on a Mac (Mark, 29 Dec 2026: never run tests on his screen; the cloud's LOADCHECK covers it). `MAC_SCREEN_TESTS=1` opts in, only when Mark asks.
+- **Games:** run `tools/align-repo.sh`; repo tools only.
+
 ## v0.193.1 (30 Dec 2026): Mac build tools: no "VASSAL BigMac", source bundle into src
 From Samurai Battles' iMac build. Repo tools only (`templates/repo`, run `tools/align-repo.sh`).
 - **`vassal-lib.sh`** also skips "VASSAL BigMac.app" (no space). Since v0.178.2 it picks by version, 3.8 or later only; games with an older copy took "VASSAL 3.7.30.app".
