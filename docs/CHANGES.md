@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.171.0 (30 Dec 2026): a tournament with no round to play opens at the player's latest
+- `TournamentBar.currentRound`: when every round of the player's is reported or past its due date, it opens at their latest round, not their first (Napoleonics OT2026: RiverWanderer has played Round 5, Rounds 1 to 4 have no results listed).
+- **Games:** bump; nothing else.
+
 ## v0.170.0 (30 Dec 2026): a tournament opens at the round being played now
 - `TournamentBar.currentRound`: the player's first unreported round that is not past its due date, else their first unreported round. Organisers often list only the latest results (Napoleonics OT2026 shows Round 5 results only), so a player in Round 5 was opened at Round 1. `TournamentTest` covers the three cases.
 - **Games:** bump; nothing else.
