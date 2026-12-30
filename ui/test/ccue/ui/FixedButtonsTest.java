@@ -52,7 +52,7 @@ public class FixedButtonsTest {
       List<JButton> bs = new java.util.ArrayList<>();
       for (String l : st) bs.add(b(l, l.startsWith("Ignore") ? PromptKit.Role.OPTIONAL : PromptKit.Role.GO));
       q.begin("IGNORE_FLAGS", false); q.reserve("OPTIONAL 1", "Ignore 1 flag", "Ignore 2 flags", "Ignore 3 flags"); q.reserve("OPTIONAL 2", "Ignore 1 flag", "Ignore 2 flags", "Ignore 3 flags");
-      q.answers("IGNORE_FLAGS", false, bs).done();
+      q.answers("IGNORE_FLAGS", false, bs, FixedButtons.byRole()).done();
     });
     List<String> mq = FixedButtons.moved(q, 900, run);
     check(mq.isEmpty(), "a run of flag questions, counts 2 -> 1 -> 0: no button moves " + mq);
@@ -68,13 +68,20 @@ public class FixedButtonsTest {
     jr.add(() -> j.answers("RESPOND", false, java.util.Arrays.asList(b("Not now", PromptKit.Role.DECLINE), b("Battle back", PromptKit.Role.GO))).done());
     jr.add(() -> j.answers("RESPOND", false, java.util.Arrays.asList(b("Play card", PromptKit.Role.OPTIONAL), b("Not now", PromptKit.Role.DECLINE), b("Battle back", PromptKit.Role.GO))).done());
     List<String> mj = FixedButtons.moved(j, 900, jr);
-    check(mj.size() == 1 && mj.get(0).contains("OPTIONAL 1 appeared"), "a new answer appears at the far side only " + mj);
+    check(mj.size() == 1 && mj.get(0).contains("Play card appeared"), "a new answer appears at the far side only " + mj);
     check(FixedButtons.drift().isEmpty(), "and the others did not move " + FixedButtons.drift());
     // a label wider than its place grows it: the watch reports the far neighbour moving
     FixedButtons g = new FixedButtons(); FixedButtons.clearDrift();
-    g.answers("ADV", false, java.util.Arrays.asList(b("No", PromptKit.Role.DECLINE), b("Go", PromptKit.Role.GO))).done();
-    g.answers("ADV", false, java.util.Arrays.asList(b("No", PromptKit.Role.DECLINE), b("Take the ground and more", PromptKit.Role.GO))).done();
+    g.answers("ADV", false, java.util.Arrays.asList(b("No", PromptKit.Role.DECLINE), b("Go", PromptKit.Role.GO)), FixedButtons.byRole()).done();
+    g.answers("ADV", false, java.util.Arrays.asList(b("No", PromptKit.Role.DECLINE), b("Take the ground and more", PromptKit.Role.GO)), FixedButtons.byRole()).done();
     check(FixedButtons.drift().size() >= 1, "a place that grows is caught by the watch " + FixedButtons.drift());
+    // Ancients' way (default): places by the label without counts; "Ignore (2)" -> "Ignore (1)" keeps its place
+    FixedButtons c = new FixedButtons(); FixedButtons.clearDrift(); List<Runnable> cr = new java.util.ArrayList<>();
+    String[][] stepsC = { { "Ignore 2", "Hold", "Retreat" }, { "Ignore 1", "Retreat" }, { "Ignore 12", "Hold", "Retreat" } };
+    for (String[] st : stepsC) cr.add(() -> { List<JButton> bs = new java.util.ArrayList<>(); for (String l : st) bs.add(b(l, PromptKit.Role.GO)); c.answers("FLAGS", false, bs).done(); });
+    List<String> mc = FixedButtons.moved(c, 900, cr);
+    check(mc.isEmpty() && FixedButtons.drift().isEmpty(), "countless places: counts change, two figures fit, Hold greyed then back: nothing moves " + mc + FixedButtons.drift());
+    check(c.places().keySet().toString().equals("[Ignore #, Hold, Retreat]"), "keyed without counts " + c.places().keySet());
     // the bubble beside the unit keeps its side and size for the run
     ChoiceBubble.Held held = new ChoiceBubble.Held();
     java.awt.Rectangle r1 = held.place(new java.awt.Dimension(200, 40), 600, 300, 30, java.util.Collections.emptyList(), 1000, 700);
