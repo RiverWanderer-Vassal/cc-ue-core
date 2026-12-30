@@ -108,6 +108,21 @@ public final class TournamentTest {
     check("C&C.net name found, listed name only when no other given", s.playerById(" ann ").name.equals("Ann") && Schedule.parse(MT.replace("{\"name\":\"Ann\",", "{\"name\":\"Ann\",\"ccnet\":\"AnnTheBold\",")).playerById("Ann") == null);
     check("bad sign-up page is a problem", !Schedule.parse(MT.replace("\"organiser\"", "\"host\":{\"signup\":\"http://x\"},\"organiser\"")).problems(rules("0.0.42")).isEmpty());
 
+    // presets, some or all (Mark, 30 Dec 2026), and the pages the browser links
+    Schedule pl = Schedule.parse(MT.replace("\"results\":[{", "\"standard\":{\"options\":[\"WOTR\"],\"off\":[\"WOTR\"]},\"links\":{\"forum\":\"https://f.example/t\"},\"results\":[],\"x\":[{"));
+    Schedule.Locks lk = pl.locks(pl.round("R1"), null);
+    check("an option switched on is locked on; one the schedule doesn't name is free", Boolean.TRUE.equals(lk.value("WOTR")) && lk.value("TOUCH_MOVE") == null && lk.value(Schedule.SECURE_DICE) == null && lk.side == null);
+    Schedule la = Schedule.parse(MT.replace("\"results\":[{", "\"standard\":{\"secureDice\":true,\"lockAll\":true},\"results\":[],\"x\":[{"));
+    Schedule.Locks ll = la.locks(la.round("R1"), la.slots(la.round("R1"), "Ann").get(0));
+    check("lockAll: dice on, every other option off and locked, side from the game", Boolean.TRUE.equals(ll.value(Schedule.SECURE_DICE)) && Boolean.FALSE.equals(ll.value("TOUCH_MOVE")) && ll.all() && ll.side != null);
+    Schedule ro = Schedule.parse(MT.replace("\"results\":[{", "\"standard\":{\"touchMove\":false},\"results\":[],\"x\":[{").replace("{\"round\":\"Final\",", "{\"round\":\"Final\",\"page\":\"https://f.example/final\",\"standard\":{\"off\":[\"WOTR\"]},"));
+    check("a round's own presets; touchMove named false is locked off", Boolean.FALSE.equals(ro.locks(ro.round("Final"), null).value("WOTR")) && ro.locks(ro.round("R1"), null).value("WOTR") == null && Boolean.FALSE.equals(ro.locks(ro.round("R1"), null).value(Schedule.TOUCH_MOVE)));
+    check("round page read; others none", "https://f.example/final".equals(ro.round("Final").page) && ro.round("R1").page == null);
+    check("main page: forum thread when no main or sign-up page", "https://f.example/t".equals(pl.mainPage()) && s.mainPage() == null || s.links.containsKey("forum"));
+    check("main page: sign-up page before the forum", su.mainPage().equals("https://example.org/signup"));
+    check("heading tag", "signup".equals(su.tag("2026-12-29")) && (su.placeholder ? "placeholder" : "tournament").equals(su.tag("2027-02-01")));
+    check("a round page must be https", !Schedule.parse(MT.replace("{\"round\":\"Final\",", "{\"round\":\"Final\",\"page\":\"http://x\",")).problems(rules("0.0.42")).isEmpty());
+
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }

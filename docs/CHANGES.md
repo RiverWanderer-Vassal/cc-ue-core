@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.161.0 (30 Dec 2026): By tournament in the scenario browser; tournament settings preset in part or whole
+- `ccue.ui.ScenarioGroups.BY_TOURNAMENT` (3): the browser's 4th grouping (Mark, 30 Dec 2026: "a separate browser grouping - by tournament - it can include duplicate scenario references, and they may be options-locked (partially or entirely preset)"; "this will, of course, be a core matter"). Each tournament a heading (`Schedule.tag(today)`: signup / placeholder / tournament), its rounds' battles under it in round order; a battle may appear in several tournaments and rounds and keeps its place under the other groupings.
+- `Schedule.Standard`: `off` (option keys switched off and locked), `lockAll` (every option not switched on is off and locked), `secureDiceSet` / `touchMoveSet` (dice and touch-move locked only when the schedule names them; before, `secureDice` was always locked). `Schedule.locks(round, slot)` gives a `Locks`: `side` (TOP/BOTTOM from the player's game, null when free or drawn) and `value(key)` (TRUE locked on, FALSE locked off, null the player's choice; `Schedule.SECURE_DICE`, `Schedule.TOUCH_MOVE` for those two).
+- Pages (Mark: "link from the tournament heading to the tourney main page and from rounds (scenarios) to a round/scenario page"): `Schedule.mainPage()` (`links.main`, else the sign-up page, else the forum thread); `Round.page` (optional https; else the battle's own page). `problems()` checks they are https.
+- **Games:** add "By tournament" as the 4th Group by choice and list the tournaments only there (no longer ahead of the boxes); for a round, lock only what `locks` presets (side, dice, touch move, the game's own options) and leave the rest to the player; link the tournament's main page from the round's bar and the round's page (else the scenario's) from the scenario page button. New text: the grouping's name and the page button (CCM: `ui.browser.by.tournament`, `ui.tourn.mainPage`).
+
 ## Docs (30 Dec 2026, after v0.160.0): online dice said once in the privacy texts
 - These texts are each game's own (core has no English for them). In line with v0.159.2's `ui.privacy.sum.dice`, same facts:
   - `ui.privacy.fair` (the notice's full details): "When a game uses online dice, the dice are rolled on our server so neither player can change them. Each game's rolls are kept for 12 months. Players can check them from the Dice record in their game. No names are shown."

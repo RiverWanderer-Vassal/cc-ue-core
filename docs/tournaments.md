@@ -32,6 +32,8 @@ unknown to it. Size cap 256 KB.
 e.g. GAR_ORIGINAL, community keys], `competitive` (COMPETITIVE), `secureDice` (the game's own secure dice), `touchMove` (TOUCH_MOVE), `edition` 1 / 2 (EPIC,
 Grand Battles), `minVersion`.
 
+**Preset in part or whole** (Mark, 30 Dec 2026, v0.161.0): `options` are switched on and locked; `off` [keys] switched off and locked; `secureDice` and `touchMove` are locked only when named; `lockAll: true` switches every option not in `options` off and locks it. Whatever the schedule doesn't preset stays the player's choice. A round's `standard` replaces the tournament's for that round. The game reads them with `Schedule.locks(round, slot)`.
+
 ## structure stages
 - `{"stage":"swiss","rounds":5,"match":"bothSides","scoring":"OT","ties":["points","banners","oppBanners"]}`
 - `{"stage":"roundRobin","legs":1|2,"match":"bothSides"|"single","scoring":"wins"|"banners"|...,"groups":["A","B"]?}`
@@ -47,7 +49,7 @@ Grand Battles), `minVersion`.
 ## rounds
 A heat of a `groups` stage gives `"heat":n` and `"groupSides":{"Red":"TOP","White":"BOTTOM"}` instead of `pairs`: player i of the first group named meets player (i + n - 1) of the second, so each heat meets someone new, the first group playing its side. `"training":true` marks a practice round (no pairs, not scored). Sides are written `TOP` / `BOTTOM` (the scenario's two sides; the module shows their names).
 
-`{"round":"R3","stage":0,"scenario":"B004","opens":"2027-03-01","due":"2027-03-31","standard":{...}?,"pairs":[{"a":"X","b":"Y","game1":{"a":"TOP"}}]}`
+`{"round":"R3","stage":0,"scenario":"B004","opens":"2027-03-01","due":"2027-03-31","page":"https://…"?,"standard":{...}?,"pairs":[{"a":"X","b":"Y","game1":{"a":"TOP"}}]}`
 Round robin and knockout rounds may omit `pairs`: the module generates them (circle method; seeds 1v8, 4v5, 2v7, 3v6;
 `"a":"winner:QF1"`). Sides use the scenario's side names; `die` lets the module draw them with secure dice.
 
@@ -68,6 +70,9 @@ A module offers a listed player's games only to the person whose own id of the s
 - `confirm <ID> <name> @member` gives the name to that member, to settle a dispute.
 - `remove <ID> <name>` deletes a registration.
 - `end <ID>` when the tournament is over: new registrations are then refused, and the names are deleted 60 days later. `reopen <ID>` undoes it. A tournament nobody ends loses its names 12 months after the last sign-up or confirmation. So the list of a finished tournament empties: a module that needs who played after that keeps its own copy (results and logs already name them).
+
+## In the scenario browser (v0.161.0)
+"By tournament" is a Group by choice of its own: each tournament a heading (tagged sign-ups open, placeholder or tournament), its rounds' battles under it in round order, each entry carrying the round's presets. The same battle may appear in several tournaments and rounds, and keeps its place under the other groupings. The tournament's main page (`links.main`, else the sign-up page, else the forum thread) is a button on the round's bar; the scenario page button opens the round's `page`, else the battle's own page.
 
 ## In the game
 Option `TOURNAMENT:<id>:<round>:G<n>:P<k>:<side of a>` (k: the pair's place in the round's pairs; side TOP, BOTTOM or OPEN), so either module can name both players and sides; log name `<id>-<round>-G<n>-<a>-v-<b>`.
