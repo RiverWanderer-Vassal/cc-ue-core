@@ -2,6 +2,16 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.167.0 (30 Dec 2026): one first run; Start here ends in the battle; starters by rule; no promise of lessons
+- Step 3 of the 30 Dec standards review (four windows stacked at first launch; Start here stopped one page short; Medieval offered a tournament round needing the Crusades box; Medieval and Samurai Battles promised a lesson they do not have).
+- `ccue.ui.FirstRun`: the game lists its first-run steps (`step(name, next -> ...)`: the look question, Quick setup, the Start Screen, Start here); each opens only after the one before calls `next`. `FirstRun.closed(next)` is a window listener for a window's close.
+- `StartHere.Host.start` (`Consumer<String>`): start the starter's battle at once, a side at random, against the computer; used in place of `play` (the browser) when set.
+- `StartHere.starters(candidates, first, max)` with `StartHere.Candidate(code, labelHtml, vsComputer, tournament, boxesOwned, size, lopsided)`: only battles playable against the computer, not tournament rounds, boxes owned; the game's named ones first (still checked), then the most even, then the smallest.
+- `QuickSetupGame.hasLessons()` (default true): false swaps the two texts that speak of lessons for `setup.experience.NEW.textNoLessons` ("The Start Screen offers Start here: a first battle against the computer, with a hint for each step.") and `setup.boxes.noteNoLessons` (the note without "Lessons are open to everyone."). English in `SetupStrings`; translate both into every language.
+- Register lines `firstRun.core`, `starters.rule`, `startHere.start`.
+- **Games:** build the first run with `FirstRun`; set `Host.start`; pick starters with `starters`; Medieval, Samurai Battles and Neptune return false from `hasLessons` (and set `rulesStep`/`moduleStep` false, v0.150.0). Napoleonics owes the three register lines for now: its first run is what 12 Days players see, so it changes only when Mark says.
+- Test `FirstRunTest`.
+
 ## v0.166.1 (30 Dec 2026): the register's Tools check accepts core's ModuleMenus
 - `vassalTools.hidden` now also passes on `ModuleMenus.Tools` (which hides Vassal's unused Tools entries); before, a game that had moved onto core's Tools failed it. `menus.core` dates from v0.165.0.
 - **Games:** bump (from v0.165.0 on, `ModuleMenus` is in core).
