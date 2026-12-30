@@ -3,6 +3,11 @@
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
 
+
+## v0.178.1 (30 Dec 2026): a fixed place fits its labels in every role's look
+- `FixedButtons` measures each label a place can take in every role's type and mark (Go bold and larger, Costly's "!", a Go's tick), not only as the button looks now. Neptune 0.0.68 found it: "Finish movement" turning from Costly to Go with a tick grew its place from 304 to 326 px and moved its neighbour (and the prototype pictures showed "Start game" cut to "Start ga…"). Places may be a little wider; none grows during a run.
+- **Games:** bump; drop any workaround that reserves both labels for this.
+
 ## v0.178.0 (30 Dec 2026): the scenario browser's map as large as it can be
 Mark, 30 Dec 2026, with Ancients 0.1.359 beside Napoleonics 0.1.523: "CCA poor use of space to display the map as large a possible. CCN bang on. Get it? Make CCN's approach core."
 - **`ccue.ui.BrowserMapFit`**: Napoleonics' `fitMapSplit` in core. `install(split, mapArea, picture, cardsHeight, lineHeight, factLines)` sets the middle column's split up (resize weight 1) and refits it on every resize; `fit(split)` after a new battle; `divider(...)` is the rule itself (the same as Napoleonics' on 200,000 random columns). The map gets the height its picture needs at the column's width (less the map buttons' strip, `MapButtons.W`), the army cards and at least three lines of details keep their room, and all the first facts show when the map keeps nine tenths of its height.
