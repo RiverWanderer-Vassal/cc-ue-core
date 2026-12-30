@@ -48,6 +48,9 @@ public final class BackReset {
     /** A move shown on the battlefield but not yet sent: Back takes that back first. Its hover, or null for none. */
     default String tentative() { return null; }
     default void undoTentative() { }
+    /** Nothing taken yet that Back or Reset could take back (the hover says "Nothing to take back yet."): by default only
+     *  the start; Napoleonics also counts the set-up steps before the first turn. */
+    default boolean nothingYet() { return size() <= 1; }
   }
 
   // ------------------------------------------------------------------ the rules (pure)
@@ -116,12 +119,12 @@ public final class BackReset {
     boolean prev = previous(n, h::stepKey, h.nowKey());
     JButton rb = button.apply(t(words, "ui.panel.resetPhase"), () -> { reset(h); if (after != null) after.run(); });
     String rtip = resetOn ? t(words, prev ? "ui.panel.resetPrevTip" : rt > phaseStart(n, h::stepKey, h.nowKey()) ? "ui.panel.resetPhasePartTip" : "ui.panel.resetPhaseTip")
-        : n <= 1 ? t(words, "ui.panel.resetPhaseNone") : why != null && !why.isEmpty() ? why : t(words, "ui.panel.backLimit");
+        : h.nothingYet() ? t(words, "ui.panel.resetPhaseNone") : why != null && !why.isEmpty() ? why : t(words, "ui.panel.backLimit");
     FrontDoor.available(rb, resetOn, Tip.wrap(rtip)); rb.setToolTipText(Tip.wrap(rtip));
     String tent = h.tentative();
     boolean backOn = canBack(h);
     JButton bb = button.apply(t(words, "ui.panel.backPhase"), () -> { back(h); if (after != null) after.run(); });
-    String btip = tent != null ? tent : backOn ? t(words, "ui.panel.backPhaseTip") : n <= 1 ? t(words, "ui.panel.resetPhaseNone") : why != null && !why.isEmpty() ? why : t(words, "ui.panel.backLimit");
+    String btip = tent != null ? tent : backOn ? t(words, "ui.panel.backPhaseTip") : h.nothingYet() ? t(words, "ui.panel.resetPhaseNone") : why != null && !why.isEmpty() ? why : t(words, "ui.panel.backLimit");
     FrontDoor.available(bb, backOn, Tip.wrap(btip)); bb.setToolTipText(Tip.wrap(btip));
     return new JButton[] { rb, bb };
   }
