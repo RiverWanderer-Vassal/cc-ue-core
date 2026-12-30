@@ -4,6 +4,11 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
 
 
+## v0.184.0 (30 Dec 2026): greyed prompt buttons readable
+Found while drawing the fixed-buttons prototypes; released once Mark had reviewed the fixed-button changes (30 Dec 2026, "Agreed").
+- **`PromptKit`**: a greyed prompt button draws the stone face #d6d3c9 with a #4a4944 label (as `ReadableButton`), never Swing's pale embossed text. Every game's greyed answers (a greyed Next, Reset or Back, a card button waiting for a unit) become readable.
+- **Games:** bump; nothing else.
+
 ## v0.183.0 (30 Dec 2026): a unit's actions in its right-click menu; double-click ends movement whenever the side can battle
 Mark, 30 Dec 2026: "we do have unit commands in ccn. also, ergonomically - play selects unit - then plays, so a right click menu would provide a quick way to do the action in minimum clicks (right-click, choose option, release)". And on the double-click card (Ancients: a double-click on a unit that had just moved and had no target did nothing): "End movement anyway".
 - **`ccue.ui.UnitMenu`**: mark each prompt-strip button that acts on the selected unit with `forUnit(b)`. On a right-click on one of the player's own units: select it, rebuild the strip as for a left-click, then `mirror(menu, strip)` adds those buttons to the hex's menu (same words, picture, hover; greyed with its reason). Choosing an item presses the button. Swing's popup lets press, drag and release choose.
