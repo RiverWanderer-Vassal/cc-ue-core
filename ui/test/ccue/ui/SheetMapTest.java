@@ -29,6 +29,7 @@ public class SheetMapTest {
     Graphics2D g = img.createGraphics(); g.setColor(Color.GRAY); g.fillRect(0, 0, img.getWidth(), img.getHeight());
     SheetMap.paint(g, s); g.dispose();
     check(near(img.getRGB(14, (int) s.frame.getCenterY()), SheetMap.TAN, 40), "tan frame");
+    check(s.clashes == 0, "no name over a code");
     check(near(img.getRGB(60 + (int) w, 70 + 4), Color.WHITE, 10), "white hex");
     int reds = 0; for (int y = 0; y < img.getHeight(); y++) for (int x = 0; x < img.getWidth(); x++) if (near(img.getRGB(x, y), Color.RED, 30)) reds++;
     check(reds > 400, "unit sticker drawn");

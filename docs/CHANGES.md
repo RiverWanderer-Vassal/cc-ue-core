@@ -8,6 +8,10 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 - Pages (Mark: "link from the tournament heading to the tourney main page and from rounds (scenarios) to a round/scenario page"): `Schedule.mainPage()` (`links.main`, else the sign-up page, else the forum thread); `Round.page` (optional https; else the battle's own page). `problems()` checks they are https.
 - **Games:** add "By tournament" as the 4th Group by choice and list the tournaments only there (no longer ahead of the boxes); for a round, lock only what `locks` presets (side, dice, touch move, the game's own options) and leave the rest to the player; link the tournament's main page from the round's bar and the round's page (else the scenario's) from the scenario page button. New text: the grouping's name and the page button (CCM: `ui.browser.by.tournament`, `ui.tourn.mainPage`).
 
+## v0.160.1 (30 Dec 2026): a Leader's name never covers a code on the GMT-style map
+- `SheetMap`: where a Leader's name could only go over a unit's type code or another name (Samurai Battles MY03: "Honda Tadatomo" over "AB"), it now slides sideways, goes to the star's far side, or is set a little smaller (0.8), first where it is clear of everything, else where it is clear of the codes and names. Sheets change only there (CCN: 52 of 273, every one a name that covered a code or name). `Sheet.clashes` (after `paint`) and `SheetMap.CLASHES` (all sheets) count what still covers one: 0 over CCN's 273 scenarios.
+- **Games:** bump; add the clash count to your sheet sweep and expect 0.
+
 ## Docs (30 Dec 2026, after v0.160.0): online dice said once in the privacy texts
 - These texts are each game's own (core has no English for them). In line with v0.159.2's `ui.privacy.sum.dice`, same facts:
   - `ui.privacy.fair` (the notice's full details): "When a game uses online dice, the dice are rolled on our server so neither player can change them. Each game's rolls are kept for 12 months. Players can check them from the Dice record in their game. No names are shown."
