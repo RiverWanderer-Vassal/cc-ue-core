@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.177.2 (30 Dec 2026): the lead-in names armies as its sentences need
+- **`GameOver.Host.armyName(side)`** (default `sideName`): the side as the lead-in's sentences name it, plural where the language needs it ("the Austrians"; Napoleonics' side names are adjectives). The heading and columns keep `sideName`.
+- The comeback line: "came back from 2–5 down" only for a Host that implements `GameOver.WorstScore` (the score at the winner's worst moment); otherwise "recovered from 3 banners behind" (v0.177.0 showed wrong numbers).
+- **Games:** bump; give `armyName` if your side names are not what a sentence wants after "the".
+
 ## v0.177.1 (30 Dec 2026): the lead-in only for games that give its figures
 - The game-over lead-in appears only when the game gives any of `sitePages()`, `dieChances`, `finish()` or `worstDeficit`: a bump alone changes nothing on the window (v0.177.0 added a margin line to every game).
 - **Games:** bump; nothing else.

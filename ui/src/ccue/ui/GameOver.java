@@ -83,6 +83,9 @@ public final class GameOver {
     default Collection<String> knownNames() { List<String> l = new ArrayList<>(); for (int s = 0; s < 2; s++) if (player(s) != null) l.add(player(s)); return l; }
     /** The day the game ended ({@link ccue.results.GameEnd}: its last action's time), or null for today. */
     default java.time.LocalDate endDate() { return null; }
+    /** A side as the lead-in's sentences name it, plural where the language needs it ("the French", "the Austrians"):
+     *  Napoleonics' side names are adjectives ("Austrian"). Default: {@link #sideName}. */
+    default String armyName(int side) { return sideName(side); }
     /** The computer's name when it played a side (Bernabotte, Varrobot), or null. */
     default String botName() { return null; }
     /** Did one player hold both sides (at one table, by hand)? */
@@ -234,7 +237,7 @@ public final class GameOver {
       { "ui.flow.lead.luckEven.2", "Neither side could blame the dice." },
       { "ui.flow.lead.luckEven.3", "The dice were fair to both sides." },
       { "ui.flow.lead.comeback.1", "The {0} came back from {1}–{2} down." },
-      { "ui.flow.lead.comeback.2", "The {0} recovered from {1} banners behind." },
+      { "ui.flow.lead.comeback.2", "The {0} recovered from {3} banners behind." },
       { "ui.flow.lead.close.1", "It went to the last banner." },
       { "ui.flow.lead.close.2", "It could not have been closer." },
       { "ui.flow.lead.clear.1", "A clear win." },
@@ -438,7 +441,7 @@ public final class GameOver {
     Host h = go.host;
     Finish x = f.winner < 0 ? null : h.finish();
     if (x == null) return null;
-    String w = h.sideName(f.winner), l = h.sideName(1 - f.winner);
+    String w = h.armyName(f.winner), l = h.armyName(1 - f.winner);
     String first;
     switch (x.kind) {
       case STORM: first = pick(go, "ui.flow.lead.storm", w, l, x.banners); break;
@@ -479,13 +482,13 @@ public final class GameOver {
   static String lead(GameOver go, MatchScore.Figures f) {
     Host h = go.host;
     int w = f.winner, l = 1 - w;
-    String W = h.sideName(w), L = h.sideName(l);
+    String W = h.armyName(w), L = h.armyName(l);
     List<String> out = new ArrayList<>();
     int[] site = siteNow(go);
     if (site != null && site[0] >= SITE_GAMES && site[1] + site[2] > 0) {
       int topPct = (int) Math.round(100.0 * site[1] / (site[1] + site[2]));
       int fav = topPct >= 50 ? 0 : 1, favPct = Math.max(topPct, 100 - topPct);
-      if (favPct >= SITE_FAVOURED) out.add(pick(go, w == fav ? "ui.flow.lead.expected" : "ui.flow.lead.upset", h.sideName(fav), favPct, site[0]));
+      if (favPct >= SITE_FAVOURED) out.add(pick(go, w == fav ? "ui.flow.lead.expected" : "ui.flow.lead.upset", h.armyName(fav), favPct, site[0]));
     }
     int[] share = luckShares(h, f);
     if (share != null) {
@@ -498,14 +501,15 @@ public final class GameOver {
       else out.add(pick(go, "ui.flow.lead.luckUsual"));
     }
     int behind = h.worstDeficit(w);
-    if (behind >= 2) out.add(pick(go, "ui.flow.lead.comeback", W, worstScore(h, w)[0], worstScore(h, w)[1], behind));
+    if (behind >= 2) {
+      int[] ws = h instanceof WorstScore ? ((WorstScore) h).worstScore(w) : null;
+      out.add(ws != null ? pick(go, "ui.flow.lead.comeback", W, ws[0], ws[1], behind) : go.t("ui.flow.lead.comeback.2", W, 0, 0, behind));
+    }
     int m = f.banners[w] - f.banners[l];
     if (m == 1) out.add(pick(go, "ui.flow.lead.close"));
     else if (f.banners[w] > 0 && f.banners[l] * 2 <= f.banners[w]) out.add(pick(go, "ui.flow.lead.clear"));
     return String.join(" ", out);
   }
-  /** {winner's banners, loser's banners} at the winner's worst moment (Host#worstScore), or {0, deficit}. */
-  static int[] worstScore(Host h, int w) { int[] s = h instanceof WorstScore ? ((WorstScore) h).worstScore(w) : null; return s != null ? s : new int[] { 0, h.worstDeficit(w) }; }
   /** A Host that can say the score at the winner's worst moment ("came back from 2–5 down"); else "from 2 banners behind". */
   public interface WorstScore { int[] worstScore(int side); }
 
