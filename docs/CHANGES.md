@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.165.0 (30 Dec 2026): the browser's code column fits the widest code
+- `BrowserLook.RowRenderer` measures every row's `code()` in the list (collapsed groups too, again whenever the tree's root or row count changes) and makes the code column that wide, at least the old 44 px. Medieval cut "WOTR12" to "WOTR…"; Ancients' "MMcG01" needs 46 px. Test in `BrowserPartsTest`.
+- **Games:** nothing to do; codes you shortened or hid to fit 44 px can be shown whole.
+
 ## v0.164.0 (30 Dec 2026): tournaments only under By tournament, the cup in Group by
 - Mark, 30 Dec 2026: "not to mix the categories. Have twisties. Put the cup icon in the drop down."
 - `TournamentBar.links()`, `TournamentBar.Link` and the text `ui.tourn.goto` are gone: no 🏆 line under the other groupings any more.
