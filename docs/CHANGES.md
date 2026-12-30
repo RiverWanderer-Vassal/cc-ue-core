@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.166.0 (30 Dec 2026): the browser's code column fits the widest code
+- `BrowserLook.RowRenderer` measures every row's `code()` in the list (collapsed groups too, again whenever the tree's root or row count changes) and makes the code column that wide, at least the old 44 px. Medieval cut "WOTR12" to "WOTR…"; Ancients' "MMcG01" needs 46 px. Test in `BrowserPartsTest`.
+- **Games:** nothing to do; codes you shortened or hid to fit 44 px can be shown whole.
+
 ## v0.165.0 (30 Dec 2026): a tournament player's name found again on any computer
 - Mark, 30 Dec 2026, on a second computer: "I just had to reenter my CCM tourney name and effectively refresh the data to get my status correct." The commandsandcolors.net name and its proof were kept on one computer only.
 - `Players.check` now finds the name from the sign-up thread: the author of the post holding the player's code (the code comes from the Discord sign-in, so it is the same everywhere; nothing new is stored online). More than one author: no guess, `Players.candidates` holds them and Change… offers them. `SignupProof.authorsWithCode(html, code)`.

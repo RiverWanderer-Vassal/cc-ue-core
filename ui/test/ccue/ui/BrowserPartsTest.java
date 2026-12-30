@@ -68,6 +68,26 @@ public class BrowserPartsTest {
       BrowserLook.RowRenderer rs = new BrowserLook.RowRenderer(u -> u == s ? s : null);
       check(rs.getTreeCellRendererComponent(t, s, false, false, true, 0, false).getPreferredSize().height == 26 && !rs.name.getText().contains("<html>"), "a short name stays one line");
     }
+    { // the code column is as wide as the widest code in the list, never cut ("WOTR…", Medieval; MMcG01, Ancients)
+      javax.swing.tree.DefaultMutableTreeNode root = new javax.swing.tree.DefaultMutableTreeNode("all"), grp = new javax.swing.tree.DefaultMutableTreeNode("Wars of the Roses");
+      root.add(grp);
+      java.util.Map<String, BrowserLook.Row> rows = new java.util.HashMap<>();
+      for (String c : new String[] { "001", "WOTR12", "MMcG01" }) {
+        BrowserLook.Row r = new BrowserLook.Row() { public String code() { return c; } public String name() { return "Battle " + c; }
+          public String year() { return "1461"; } public boolean community() { return false; } public boolean ready() { return true; } };
+        rows.put(c, r); grp.add(new javax.swing.tree.DefaultMutableTreeNode(c));
+      }
+      javax.swing.JTree t = new javax.swing.JTree(root); t.setSize(330, 400); t.collapseRow(1);   // collapsed: still measured
+      BrowserLook.RowRenderer rr = new BrowserLook.RowRenderer(u -> rows.get(u));
+      rr.getTreeCellRendererComponent(t, grp.getChildAt(0), false, false, true, 2, false);
+      java.awt.FontMetrics fm = rr.code.getFontMetrics(rr.code.getFont());
+      int need = Math.max(fm.stringWidth("WOTR12"), fm.stringWidth("MMcG01"));
+      check(rr.code.getPreferredSize().width >= need && rr.codeW >= need, "code column " + rr.codeW + " holds the widest code (" + need + ")");
+      javax.swing.tree.DefaultMutableTreeNode one = new javax.swing.tree.DefaultMutableTreeNode("x"); one.add(new javax.swing.tree.DefaultMutableTreeNode("001"));
+      t.setModel(new javax.swing.tree.DefaultTreeModel(one));
+      rr.getTreeCellRendererComponent(t, one.getChildAt(0), false, false, true, 1, false);
+      check(rr.codeW == BrowserLook.RowRenderer.CODE_MIN, "short codes keep the usual width: " + rr.codeW);
+    }
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
