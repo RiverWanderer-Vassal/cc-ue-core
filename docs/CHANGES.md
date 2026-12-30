@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.159.3 (30 Dec 2026): a Leader's standard stands beside or rises behind; crown on the ground
+- `LeaderMark.stand(footX, footY, dia, blocksTop)`: beside the blocks (blocksTop NaN) the usual staff; behind them the staff grows so the whole medal is above their tops. `standard(..., staffLen)` draws it so. `LeaderMark.name(g, text, font, ink, x, y, dia)`: the name to the side of the medal, with a light halo. `StandingBlocks.leaderBeside(ground, n, w)`: whether the Leader's place shares no width with a block (beside) or not (behind).
+- `LeaderMark.crownOnGround(g, crown, x, y, dia, squash)`: a crown or rank marker flat on the board, squash = sin of the camera's elevation tilted (1 flat), with its own small shadow. The upright `crown` is no longer for the battlefield.
+- **Games showing standards (CCA, CCM, CCSB, Neptune):** with a unit, put the standard beside its blocks when `leaderBeside` says so, else behind them: draw the standard before the blocks at `stand(...)` with the blocks' highest top, so its staff hides behind them and the medal shows whole above; the name with `name`, never above the medal. Lay a crown (Medieval's royalty) with `crownOnGround` at the staff's foot when beside, else on open ground in view below the standard, before the blocks.
+
 ## v0.159.2 (30 Dec 2026): the privacy summary's online dice line
 - `PrivacyNotice` `ui.privacy.sum.dice` now reads "Online dice: each game's rolls are kept for 12 months. Players can check them from the Dice record in their game. No names are shown." (Mark, 30 Dec 2026: "sure", to this wording; the old "without your name, so the players can check them" sounded unusable). Same facts, new words: nothing kept changes, and players are not asked to read the notice again (it has no acceptance step). True of every module: all five have the Dice record, and the online record shows only the scenario and its date.
 - **Games:** put the new wording in `ui.privacy.sum.dice` in every language file.

@@ -39,6 +39,8 @@ public class StandingBlocksTest {
     double[][] inf = sb.ground(4, true, 18, false, 0, 1);
     check(inf[0][0] - inf[2][0] > s.sideMm(), "two up: rear block's strip shows");
     check(inf[1][0] - inf[0][0] > 18, "two up: two files");
+    check(sb.leaderBeside(sb.ground(1, false, 22, true, 0, 1), 1, 22), "one block: Leader beside it");
+    check(!sb.leaderBeside(sb.ground(4, true, 18, true, 0, 1), 4, 18), "four two up: Leader behind them");
     // standBack: moved back, never forward, a copy
     double[][] g = sb.ground(2, true, 18, true, 0, 1), b = sb.standBack(g, 18, 2);
     check(b != g && b[0][1] <= g[0][1] && b[0][0] == g[0][0], "standBack moves back");

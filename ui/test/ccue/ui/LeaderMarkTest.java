@@ -30,6 +30,20 @@ public class LeaderMarkTest {
     check((c.getRGB(150, 100 - 40 - 10) & 0xffffff) == 0xffff00, "crown above the medal");
     double[] b = LeaderMark.bounds(150, 100, 80);
     check(b[1] <= 60 && b[1] + b[3] >= 100 + 40 + 64, "bounds hold the medal and staff");
+    // standing behind blocks: the whole medal above their tops, the staff down to the ground; beside: the usual staff
+    double[] be = LeaderMark.stand(100, 300, 40, 200);
+    check(be[1] + 20 <= 200 - 40 * LeaderMark.ABOVE + 1e-9 && Math.abs(be[1] + 20 + be[2] - 300) < 1e-9, "behind: medal wholly above the blocks, staff to the ground");
+    double[] bs = LeaderMark.stand(100, 300, 40, Double.NaN);
+    check(Math.abs(bs[2] - 40 * LeaderMark.STAFF) < 1e-9, "beside: the usual staff");
+    check(LeaderMark.stand(100, 300, 40, 290)[1] == bs[1], "low blocks in front: no taller than usual");
+    BufferedImage nm = new BufferedImage(300, 200, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D ng = nm.createGraphics(); LeaderMark.name(ng, "York", new java.awt.Font("Serif", java.awt.Font.BOLD, 14), Color.BLACK, 100, 100, 40); ng.dispose();
+    int minX = 999; for (int y = 0; y < 200; y++) for (int x = 0; x < 300; x++) if ((nm.getRGB(x, y) >>> 24) != 0) minX = Math.min(minX, x);
+    check(minX >= 118, "name to the side of the medal");
+    BufferedImage gr = new BufferedImage(200, 200, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D gg = gr.createGraphics(); LeaderMark.crownOnGround(gg, crown, 100, 100, 50, 0.5); gg.dispose();
+    int top = 999, bot = -1; for (int y = 0; y < 200; y++) for (int x = 0; x < 200; x++) if ((gr.getRGB(x, y) & 0xffffff) == 0xffff00) { top = Math.min(top, y); bot = Math.max(bot, y); }
+    check(top >= 88 && bot <= 112 && bot - top < 30, "crown laid flat on the ground at the staff's foot");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
