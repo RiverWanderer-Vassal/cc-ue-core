@@ -114,6 +114,9 @@ public class PieceSizesTest {
     check(pb != null && pb.getMaxY() <= 80 - 3.9 && Math.abs(pb.getCenterX() - 100) < 0.01, "the name plate centred above the piece, clear of it");
     Color pc = new Color(pl.getRGB((int) pb.getX() + 3, (int) pb.getCenterY()), true);
     check(pc.getRed() > 230 && pc.getGreen() > 220, "the in-game plate is cream");
+    BufferedImage pr = new BufferedImage(200, 100, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D gr = pr.createGraphics(); java.awt.geom.Rectangle2D.Double rb = LeaderName.plate(gr, "Miloradovich", 100, 80, 4, null, new java.awt.geom.Rectangle2D.Double(60, 40, 80, 40)); gr.dispose();
+    check(rb.getWidth() < pb.getWidth() * 1.6 && rb.getMinX() >= 60 - 0.01 && rb.getMaxX() <= 140 + 0.01, "a long name shrinks to stay inside its room (" + Math.round(rb.getWidth()) + " px)");
     check(LeaderName.inkOn(new Color(40, 60, 150)).equals(Color.WHITE) && !LeaderName.inkOn(new Color(240, 200, 40)).equals(Color.WHITE), "white text on a dark army plate, dark on a light one");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
