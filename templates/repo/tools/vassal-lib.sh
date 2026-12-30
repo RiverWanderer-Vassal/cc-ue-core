@@ -18,6 +18,9 @@ if [ -z "$best" ] && [ "$(uname)" = Darwin ]; then   # a stock Vassal app: its j
       case "$app" in *[Bb]ig\ [Mm]ac*|*SNAPSHOT*|*[Ss]napshot*) continue;; esac
       v=$(basename "$app" | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)
       [ -n "$v" ] || v=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$app/Contents/Info.plist" 2>/dev/null || true)
+      # 3.8 or later only (the modules compile against 3.8's API; coordinator, 30 Dec 2026: the iMac's "VASSAL 3.7.30.app"
+      # was picked over "VASSAL.app", which names no version in its name)
+      case "$v" in 3.8|3.8.*|3.9*|[4-9].*|[1-9][0-9]*) ;; *) continue;; esac
       for j in "$app/Contents/Resources/Java" "$app/Contents/Resources/Java/lib"; do
         if [ -f "$j/Vengine.jar" ]; then printf '%s\t%s\n' "${v:-0}" "$j"; break; fi
       done
