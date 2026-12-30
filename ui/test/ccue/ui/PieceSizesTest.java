@@ -59,11 +59,19 @@ public class PieceSizesTest {
     g = lined.createGraphics(); g.setColor(new Color(218, 33, 41)); g.fillRect(0, 0, 42, 53); g.setColor(new Color(223, 198, 153)); g.fillRect(2, 2, 38, 49); g.dispose();
     BufferedImage nl = PieceSizes.tallFace(lined, PieceSizes.Kind.LEADER, false, null, 0);
     check(!new Color(nl.getRGB(0, nl.getHeight() / 2)).equals(new Color(218, 33, 41)), "an unframed portrait loses the line in its art");
-    // the numeral: the same distance from the picture's corner whatever the frame
+    // the strength: the small black disc, 0.6 mm inside the picture's lower right corner, 7.5 mm across
     BufferedImage im = new BufferedImage(100, 100, BufferedImage.TYPE_INT_ARGB);
-    Graphics2D g2 = im.createGraphics(); PieceSizes.numeralOn(g2, 3, 0, 0, 100, 100, 100, false); g2.dispose();
-    int lo = 100, hi = 0; for (int x = 0; x < 100; x++) for (int y = 50; y < 100; y++) if ((im.getRGB(x, y) >>> 24) > 0) { lo = Math.min(lo, x); hi = Math.max(hi, x); }
-    check(lo > 65 && hi >= 90, "the numeral near the picture's lower right corner, not on it");
+    Graphics2D g2 = im.createGraphics(); PieceSizes.strengthOn(g2, 3, 0, 0, 100, 100, 4); g2.dispose();
+    int lo = 100, hi = 0, top = 100, bot = 0;
+    for (int x = 0; x < 100; x++) for (int y = 0; y < 100; y++) if ((im.getRGB(x, y) >>> 24) > 0) { lo = Math.min(lo, x); hi = Math.max(hi, x); top = Math.min(top, y); bot = Math.max(bot, y); }
+    check(Math.abs(hi - 97) <= 1 && Math.abs(bot - 97) <= 1, "the disc 0.6 mm inside the corner (" + hi + "," + bot + ")");
+    check(Math.abs((hi - lo + 1) - 30) <= 1 && Math.abs((bot - top + 1) - 30) <= 1, "the disc 7.5 mm across (" + (hi - lo + 1) + ")");
+    Color c = new Color(im.getRGB((lo + hi) / 2 - 8, (top + bot) / 2), true);
+    check(c.getRed() < 40 && c.getAlpha() > 150, "the disc is black");
+    BufferedImage im2 = new BufferedImage(100, 100, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g3 = im2.createGraphics(); BannerTrack.badge(g3, "4", new Rectangle(0, 0, 100, 100), new Font("SansSerif", Font.BOLD, 19)); g3.dispose();
+    Color e = new Color(im2.getRGB(95, 96), true);
+    check(e.getRed() < 40 && e.getAlpha() > 150, "the edge's strength is the same black disc");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }

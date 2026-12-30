@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.196.0 (30 Dec 2026): the strength is the small black disc everywhere
+Mark, 30 Dec 2026, shown the black disc everywhere, the cream edge badge everywhere and a smaller cream one (project files `cca-ue/card-sizes/strength/`): "let's make the existing small number icon standard". Standards row "Strength: the small black disc".
+- **`PieceSizes.strengthDisc(g, text, cx, cy, d)`**: Napoleonics' board disc (black, 70% opaque, white bold number 2/3 of d). **`strengthBadge(g, n, cornerX, cornerY, upm)`**: 7.5 mm (`STRENGTH_MM`) at a multi-block front block's lower right corner, as Napoleonics' Blocks view. **`strengthOn(g, n, picX, picY, picW, picH, upm)`**: Labels and One block, 0.6 mm (`STRENGTH_GAP_MM`) inside the picture's lower right corner.
+- **`numeralOn` is deprecated**: it now draws the disc, sized from faceH as if the face were 21 mm. Games: switch each call to `strengthOn(…, unitsPerMm)` so every piece gets the same 7.5 mm disc.
+- **`BannerTrack.badge`** (edge banners, Banner track) draws the same black disc in place of the cream badge; nothing to do but check the edge.
+- Games: draw the board's multi-block strength with `strengthBadge` (or keep an identical disc); Medieval, Ancients, Samurai Battles, Neptune: replace any cream badge, bare numeral or numeral art used for a unit's strength on the battlefield (classic v4/v5 looks keep their printed numbers).
+
 ## v0.195.0 (30 Dec 2026): Labels and One block at GMT's sizes, the Leader behind his unit on the right
 Mark, 30 Dec 2026, 15:56-16:54 (sheet: project files `cca-ue/card-sizes/samples/leader-behind-spaced.png`, rows 2 and 4; Napoleonics prototype pictures `cca-ue/card-sizes/ccn/rolica-leader-behind-*.png`): "put the leader behind the unit. and scale to match GMT relative dimensions"; "right for the single block / label".
 - **`PieceSizes.Kind`** now holds GMT's block sizes: FOOT 16, MOUNTED 21, LARGE 26, WIDE 26 x 21, LEADER 21 x 26, FOOT_LEADER 16 x 21, MARKER 13. Labels: the label is that size. One block: the **block** is that size (`blockMm()` = `wMm`) and its label `stickerMm()`, 86% of it, **with no border**. `scale(kind, block, …)` gives the face at `wMm` in both views.
