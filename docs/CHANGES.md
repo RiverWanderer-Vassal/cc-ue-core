@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.166.1 (30 Dec 2026): the register's Tools check accepts core's ModuleMenus
+- `vassalTools.hidden` now also passes on `ModuleMenus.Tools` (which hides Vassal's unused Tools entries); before, a game that had moved onto core's Tools failed it. `menus.core` dates from v0.165.0.
+- **Games:** bump (from v0.165.0 on, `ModuleMenus` is in core).
+
 ## v0.166.0 (30 Dec 2026): the browser's code column fits the widest code
 - `BrowserLook.RowRenderer` measures every row's `code()` in the list (collapsed groups too, again whenever the tree's root or row count changes) and makes the code column that wide, at least the old 44 px. Medieval cut "WOTR12" to "WOTR…"; Ancients' "MMcG01" needs 46 px. Test in `BrowserPartsTest`.
 - **Games:** nothing to do; codes you shortened or hid to fit 44 px can be shown whole.
@@ -13,16 +17,16 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 - `ui.tourn.ccnetAsk` corrected (it said the name was kept with the Discord sign-in): new English in `TournamentBar.EN`.
 - **Games:** bump; take the new `ui.tourn.ccnetAsk` wording in every language (Medieval's `tools/i18n/*.json` has all 11).
 
+## v0.165.0 (also in it): Help and Tools built by core (ModuleMenus)
+- `ccue.vassal.ModuleMenus` (from CCN UE; step 2 of the 30 Dec standards review). `Help`: the game fills each `Place` (`RULES`, `SCENARIO_PAGE`, `ASK_AI`, `PLAYER_AIDS`, `OWN_AIDS`, `GUEST`, `COMMUNITY`, `SUBMIT`, `RESULTS`, `REPORT`, `PRIVACY`, `UPDATE`) with `item` (returns the `Action`, to grey it), `menu`, `links` or `submenu`, sets `about(title, show)`, and calls `install()` once its strings are loaded: core adds them to Vassal's Help in the standard order, leaves empty places out, then installs About (`ModuleAbout`). `order(...)` and `scenarioPageInCommunity(true)` are there for Mark's open ruling on where the scenario page sits (default: below Rules, as Napoleonics). `Tools`: `item(label, tip, run)` / `add(item)`, then `install(menuBar)`: after Vassal's last dividing line, once, with Vassal's unused entries hidden now and each time the menu opens (`hideVassalTools`, from CCN and CCA). Test `ModuleMenusTest`.
+- Register line `menus.core` (`code ModuleMenus\.(Help|Tools)`): a game that builds its own Help or Tools owes it.
+- **Games:** move Help and Tools onto `ModuleMenus` (CCN PR 342 shows the change: the menus in real Vassal were the same, line for line, before and after). Labels stay the game's own keys.
+
 ## v0.164.0 (30 Dec 2026): tournaments only under By tournament, the cup in Group by
 - Mark, 30 Dec 2026: "not to mix the categories. Have twisties. Put the cup icon in the drop down."
 - `TournamentBar.links()`, `TournamentBar.Link` and the text `ui.tourn.goto` are gone: no 🏆 line under the other groupings any more.
 - `TournamentBar.CUP` and `TournamentBar.groupChoice(words)`: the Group by choice reads "🏆 Tournament".
 - **Games:** drop the 🏆 lines and their selection handling (and `ui.tourn.goto` from your texts); label the 4th Group by choice with `groupChoice(...)`; under By tournament, keep each tournament a heading with a twisty like the box headings, and when nothing is selected there, open at `currentRound` of the player's tournament.
-
-## v0.164.0 (30 Dec 2026): Help and Tools built by core (ModuleMenus)
-- `ccue.vassal.ModuleMenus` (from CCN UE; step 2 of the 30 Dec standards review). `Help`: the game fills each `Place` (`RULES`, `SCENARIO_PAGE`, `ASK_AI`, `PLAYER_AIDS`, `OWN_AIDS`, `GUEST`, `COMMUNITY`, `SUBMIT`, `RESULTS`, `REPORT`, `PRIVACY`, `UPDATE`) with `item` (returns the `Action`, to grey it), `menu`, `links` or `submenu`, sets `about(title, show)`, and calls `install()` once its strings are loaded: core adds them to Vassal's Help in the standard order, leaves empty places out, then installs About (`ModuleAbout`). `order(...)` and `scenarioPageInCommunity(true)` are there for Mark's open ruling on where the scenario page sits (default: below Rules, as Napoleonics). `Tools`: `item(label, tip, run)` / `add(item)`, then `install(menuBar)`: after Vassal's last dividing line, once, with Vassal's unused entries hidden now and each time the menu opens (`hideVassalTools`, from CCN and CCA). Test `ModuleMenusTest`.
-- Register line `menus.core` (`code ModuleMenus\.(Help|Tools)`): a game that builds its own Help or Tools owes it.
-- **Games:** move Help and Tools onto `ModuleMenus` (CCN PR on this tag shows the change: the menus in real Vassal were the same, line for line, before and after). Labels stay the game's own keys.
 
 ## v0.163.0 (30 Dec 2026): the register of checkable standards, checked at every build
 - `ui/src/ccue/standards/register.tsv` (41 items from the 38 rows the 30 Dec review found missing or different: 27 checked in the build, 14 for the screen walk), `tools/standards_check.py` (in `templates/repo/tools`; `tools/align-repo.sh` copies it) and `docs/standards-register.md` (how it works). Mark: "antother core standard gotten lost ??"
