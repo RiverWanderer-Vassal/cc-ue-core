@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+
+## v0.178.0 (30 Dec 2026): the scenario browser's map as large as it can be
+Mark, 30 Dec 2026, with Ancients 0.1.359 beside Napoleonics 0.1.523: "CCA poor use of space to display the map as large a possible. CCN bang on. Get it? Make CCN's approach core."
+- **`ccue.ui.BrowserMapFit`**: Napoleonics' `fitMapSplit` in core. `install(split, mapArea, picture, cardsHeight, lineHeight, factLines)` sets the middle column's split up (resize weight 1) and refits it on every resize; `fit(split)` after a new battle; `divider(...)` is the rule itself (the same as Napoleonics' on 200,000 random columns). The map gets the height its picture needs at the column's width (less the map buttons' strip, `MapButtons.W`), the army cards and at least three lines of details keep their room, and all the first facts show when the map keeps nine tenths of its height.
+- Standards: new row "Scenario browser: the map as large as it can be". Register: `browser.mapFit` (code `BrowserMapFit`).
+- **Games:** Ancients, Medieval, Samurai Battles and Neptune split the column at a fixed 0.65 and leave the map small with empty room below: replace `setResizeWeight(0.65)` with `BrowserMapFit.install(...)` and call `fit` when a battle is shown. Put the map buttons over the map's right edge (`MapButtons.W` inside the map area, as Napoleonics), the army cards then the details' scroll pane under the map (Medieval and Neptune have the cards above the split today: pass their height as 0 or move them under), and Napoleonics' commandsandcolors.net logo on the site button. Napoleonics: switched, no change.
+
 ## v0.177.2 (30 Dec 2026): the lead-in names armies as its sentences need
 - **`GameOver.Host.armyName(side)`** (default `sideName`): the side as the lead-in's sentences name it, plural where the language needs it ("the Austrians"; Napoleonics' side names are adjectives). The heading and columns keep `sideName`.
 - The comeback line: "came back from 2–5 down" only for a Host that implements `GameOver.WorstScore` (the score at the winner's worst moment); otherwise "recovered from 3 banners behind" (v0.177.0 showed wrong numbers).
