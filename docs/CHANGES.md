@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.164.0 (30 Dec 2026): tournaments only under By tournament, the cup in Group by
+- Mark, 30 Dec 2026: "not to mix the categories. Have twisties. Put the cup icon in the drop down."
+- `TournamentBar.links()`, `TournamentBar.Link` and the text `ui.tourn.goto` are gone: no 🏆 line under the other groupings any more.
+- `TournamentBar.CUP` and `TournamentBar.groupChoice(words)`: the Group by choice reads "🏆 Tournament".
+- **Games:** drop the 🏆 lines and their selection handling (and `ui.tourn.goto` from your texts); label the 4th Group by choice with `groupChoice(...)`; under By tournament, keep each tournament a heading with a twisty like the box headings, and when nothing is selected there, open at `currentRound` of the player's tournament.
+
 ## v0.163.0 (30 Dec 2026): the register of checkable standards, checked at every build
 - `ui/src/ccue/standards/register.tsv` (41 items from the 38 rows the 30 Dec review found missing or different: 27 checked in the build, 14 for the screen walk), `tools/standards_check.py` (in `templates/repo/tools`; `tools/align-repo.sh` copies it) and `docs/standards-register.md` (how it works). Mark: "antother core standard gotten lost ??"
 - Each game keeps `standards-exceptions.txt` (`<id> | <reason> | <Mark's words, date>`; only Mark grants one) and `standards-owed.txt` (what it has not caught up with; printed, not failing; it only shrinks, so nothing level slips back).
