@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## Docs (30 Dec 2026, after v0.160.0): online dice said once in the privacy texts
+- These texts are each game's own (core has no English for them). In line with v0.159.2's `ui.privacy.sum.dice`, same facts:
+  - `ui.privacy.fair` (the notice's full details): "When a game uses online dice, the dice are rolled on our server so neither player can change them. Each game's rolls are kept for 12 months. Players can check them from the Dice record in their game. No names are shown."
+  - `ui.privacy.fairNote` (under the start button with its Privacy link, until the first online-dice game): "This game uses online dice." The details are behind the link, not repeated (Mark: no duplication).
+- **Games:** put both in every language file (CCN's 11 translations, PR 339, are in `ccnapoleonics-ue` `tools/i18n/*.json`: copy them, using your own Dice record title where it differs).
+
 ## v0.160.0 (30 Dec 2026): GMT-style maps for every scenario
 - `ccue.ui.SheetMap` (from CCN UE, unchanged but its package): draws a battlefield as GMT's printed setup sheets do: tan frame, white hexes with grey outlines, the game's terrain over them, dashed section lines, each side's name on a ribbon, unit stickers with their type codes, Leaders as stars in their army's colour with italic names, place names set where they read, and badges, closed areas and Field Works. The game fills a `SheetMap.Sheet` (hex centres, its terrain painter, units, Leaders, labels, ribbons; `layout` EPIC, BOOK or BOOK_2012) and calls `SheetMap.paint`. Test `SheetMapTest`.
 - **Games:** draw the browser's printed-sheet (GMT) view from the scenario with `SheetMap` for every scenario, Community ones included, instead of only showing scanned sheets (Medieval: drop "only for the battles GMT printed"). CCN's `SetupSheet` is the worked example of filling a `Sheet`: hex centres from the board, terrain from its tiles, each unit's sticker and code, Leaders, place names. CCN now uses the core copy; its pictures are unchanged.
