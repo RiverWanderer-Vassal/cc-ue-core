@@ -9,6 +9,7 @@ The shared core of the four UE modules (CCN, CCA, CCM, CCSB). Owner: Mark Benson
 4. Read the project doc `claude/ue-repo-layout.md` for decisions made in other threads.
 
 ## Rules
+- **Standards register:** `docs/standards-register.md`. A new checkable row in `docs/standards.md` gets its line in `ui/src/ccue/standards/register.tsv` in the same PR; games' builds run `tools/standards_check.py`.
 - **Working rule** (top of `docs/standards.md`): every design decision asks "core, possibly core, or game-only?". Core never holds game rules; game specifics come in through hooks or supplied text.
 - **Seats:** Epic and multiplayer formats are game-side; core has only `SeatControl`, `TableNotes` and `GuideWindow` (S10).
 - **Fair Play:** `docs/fair-play.md`. **Shared game rooms:** `docs/rooms.md`. **Issue reporting:** `docs/reporting.md` (and the public `vassal-module-issues` repo). **Results:** `docs/results.md` (design). **Copyright:** `docs/copyright.md` is the canonical standard; keep the project doc `claude/gmt-copyright-standard.md` as its mirror.

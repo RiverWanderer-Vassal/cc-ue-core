@@ -2,6 +2,18 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.163.0 (30 Dec 2026): the register of checkable standards, checked at every build
+- `ui/src/ccue/standards/register.tsv` (41 items from the 38 rows the 30 Dec review found missing or different: 27 checked in the build, 14 for the screen walk), `tools/standards_check.py` (in `templates/repo/tools`; `tools/align-repo.sh` copies it) and `docs/standards-register.md` (how it works). Mark: "antother core standard gotten lost ??"
+- Each game keeps `standards-exceptions.txt` (`<id> | <reason> | <Mark's words, date>`; only Mark grants one) and `standards-owed.txt` (what it has not caught up with; printed, not failing; it only shrinks, so nothing level slips back).
+- `pregame.bar` and `launch.fit` name Napoleonics' own parts until they become core parts (steps 2 and 3 of the review: Help, Tools and first run built by core); their lines change then.
+- **Games:** bump, run `tools/align-repo.sh` (or copy `tools/standards_check.py`), add `python3 tools/standards_check.py || exit 1` to `dev_build.sh` and `package.sh`, and start `standards-owed.txt` with what it reports. What each game lacked at v0.163.0:
+  - Napoleonics: `handOrder.core` (its own sort puts cards for more than one section by strength, core by name; asked of Mark).
+  - Ancients: `confirmRolls.option`, `endTurnCue.core`, `launch.fit`, `pregame.bar`, `ruleTags.core`, `tooltip.stays`, `where.realTime`.
+  - Medieval: `community.label`, `credits.core`, `diceAnim.words`, `diceEffect.core`, `endTurnCue.core`, `handLayout.words`, `handOrder.core`, `launch.fit`, `pregame.bar`, `stats.tab`, `stride.core`, `title.noRulesEnforced`, `tooltip.stays`, `tours.dontShow`, `unitStates.core`, `versions.record`.
+  - Samurai Battles: `community.label`, `confirmRolls.option`, `findCopy.noBuy`, `launch.fit`, `pregame.bar`, `scenario.new`, `scenario.save`, `stats.tab`, `stride.core`, `title.noRulesEnforced`, `tooltip.stays`, `tours.dontShow`, `where.realTime`.
+  - Neptune: `community.label`, `confirmRolls.option`, `diceAnim.words`, `endTurnCue.core`, `guest.welcome`, `handLayout.words`, `launch.fit`, `pregame.bar`, `seats.record`, `tooltip.stays`, `tours.dontShow`, `vassalTools.hidden`, `versions.record`, `where.realTime`.
+  An item that does not apply to the game (no Community scenarios, no figures) is an exception: ask Mark through the coordinator.
+
 ## v0.162.0 (30 Dec 2026): tournaments' player part in core (Players, SignupProof, TournamentBar)
 - Tournaments are a core matter (Mark, 30 Dec 2026). What Medieval's pilot built outside its own rules moves to core, unchanged in behaviour:
   - `ccue.tournament.SignupProof` (was `ccmue.ui.SignupProof`): the player's code `UE-xxxxxx`, the forum post check, Berthier's list.
