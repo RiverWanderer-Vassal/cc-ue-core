@@ -2,6 +2,15 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.174.0 (30 Dec 2026): fixed buttons hold through a run of questions, and beside the unit
+Neptune 0.0.68 found the gap: a question whose labels change between steps (a flag count going from 2 to 1) was laid out afresh, so its buttons moved, against Mark's rule that no button changes position between presses.
+- **`FixedButtons.answers(run, answersLeft, rightHandedButtons[, ids])`**: one step of a run of questions. Name the run by the kind of question (e.g. the decision's kind), **never by its labels**. Each answer's place is its role and its place among that role's answers counted from the strip's end (`GO 1`, `DECLINE 1`, `OPTIONAL 2`...), or the id the `ids` function gives. "Ignore 2 flags" becoming "Ignore 1 flag" keeps its place; an answer no longer offered stays greyed.
+- **Widths never shrink** while a run lasts. **`reserve(id, labels...)`** names more labels a place can take: give every label at the run's start (e.g. "Ignore 1 flag" to the most flags the unit can ignore, in the player's language), since a place that grows moves its far neighbours. **`place()`** may now be called part way through: a new place joins at the far side, so no other moves.
+- **The watch:** every `done()` checks the places against the step before in the same run; any move goes into **`FixedButtons.drift()`** (and is printed with `-Dccue.fixedDebug=true`). Soaks and harness games should end with it empty.
+- **Beside the unit:** **`ChoiceBubble.Held`** (`show(run, unit, answersLeft, buttons, bubble, board)`, `place(...)` after each paint, `end()` when there is no bubble) puts the bubble's answers in a `FixedButtons`, keeps the bubble's side of the unit and never lets it shrink while the run is about that unit.
+- Standards: the "Fixed buttons" row covers runs of questions and the bubble. Register: `fixedButtons.drift` and `fixedButtons.bubble` (screen items).
+- **Games:** bump; key questions by their kind and use `answers` (or name their places), reserve the counted labels, use `ChoiceBubble.Held` for the bubble's answers, and fail the harness or soak when `FixedButtons.drift()` is not empty. Napoleonics: owed with `fixedButtons.core`, waiting on Mark (12 Days players would see it).
+
 ## v0.173.0 (30 Dec 2026): fixed buttons in the prompt strip
 Mark, 30 Dec 2026: "in dialogues within the strip, a button does not alter it's position between presses ... This needs to be a core standard, it is essential to prevent errors in button presses. An example is the objectives tour."
 - **`ccue.ui.FixedButtons`**: a dialogue names its places once, each with every label it can take (`begin(name, answersLeft).place(id, labels...)`); each step puts the buttons that apply (`put(id, button)`, `done()`); a place left empty shows its button greyed, so nothing slides. Places sit at the strip's end (left-handed: the left), the way on last. `FixedButtons.moved(panel, width, steps)` steps a dialogue and lists any button that moved: use it in the game's harness over every tour and question run.
