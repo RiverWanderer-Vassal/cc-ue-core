@@ -355,7 +355,7 @@ public final class GameOver {
         String end = finishLine(go, f);
         if (end == null) end = h.endLine();
         if (end != null && end.trim().equals(heading().trim())) end = null;   // a plain banner win: never the heading twice
-        String lead = f.winner < 0 ? "" : lead(go, f);
+        String lead = f.winner < 0 || !leadWanted(h) ? "" : lead(go, f);
         String s = (end == null || end.isEmpty() ? "" : end + "\n") + (lead.isEmpty() ? "" : lead + "\n") + go.t("ui.flow.over.length", h.turns(), h.actions());
         if (match != null) s += "\n" + go.t(second ? "ui.flow.over.match2" : "ui.flow.over.match1");
         return s;
@@ -470,6 +470,10 @@ public final class GameOver {
   static final int LUCK_EVEN = 10, LUCK_LEAN = 20, LUCK_BIG = 50;
   /** Favoured side: at least this many games logged, and one army winning at least this share. */
   static final int SITE_GAMES = 10, SITE_FAVOURED = 60;
+
+  /** A game opts in to the lead-in by giving any of its figures (site pages, dice, how it finished): a bump alone changes
+   *  nothing on the window (Napoleonics keeps the 12 Days alpha as it was). */
+  static boolean leadWanted(Host h) { return h.sitePages() || h.dieChances(0) != null || h.finish() != null || h.worstDeficit(0) >= 0; }
 
   /** The lead-in under the heading: favoured side, luck, comeback, margin; fixed rules over the game's figures (no AI). */
   static String lead(GameOver go, MatchScore.Figures f) {

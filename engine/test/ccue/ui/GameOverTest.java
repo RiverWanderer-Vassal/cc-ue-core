@@ -59,6 +59,7 @@ public class GameOverTest {
     GameOver go = new GameOver(h);
     EndDialog.Model m = GameOver.overModel(go);
     check(!m.columns()[0].contains("Top Army") && m.columnTip(0) == null, "no site pages: no tags");
+    check(!m.sub().contains("clear win") && !m.sub().contains("decisive"), "nothing given: no lead-in: " + m.sub());
     for (EndDialog.Button b : m.buttons()) check(!b.text.startsWith("Log result"), "no site pages: no Log result button");
     h.pages = true; h.page = null;
     go.startSiteCheck();

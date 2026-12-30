@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.177.1 (30 Dec 2026): the lead-in only for games that give its figures
+- The game-over lead-in appears only when the game gives any of `sitePages()`, `dieChances`, `finish()` or `worstDeficit`: a bump alone changes nothing on the window (v0.177.0 added a margin line to every game).
+- **Games:** bump; nothing else.
+
 ## v0.177.0 (30 Dec 2026): Log result on the game-over window, Top/Bottom Army, luck share, the lead-in
 Mark, 30 Dec 2026 (thread "Prototype a Log result button", prototype https://claude.ai/artifact/3cWZkVPkZsHxi7PAtMHV6S): the scenario page goes in Help › Community "providing that it is also offered as a button on the game finish as \"log result\", along with a clear indication in the results list as to which is the official \"top army\" side"; "go with this".
 - **Standard:** new row "Log the result on commandsandcolors.net". Register: `logResult.core` (code `scenarioPage()`) and `logResult.luck` (code `dieChances(`), for ccnue, ccaue, ccmue, ccsbue.
