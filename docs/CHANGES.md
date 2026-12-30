@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.198.0 (30 Dec 2026): labels on blocks fill the face less 1 mm, no outline
+Mark, 30 Dec 2026, 18:30: "labels should fill the block with a standard margin - there is no required for the label outline in this case, the margin should be real-scale 1mm around". Standards row "Labels and one block at shared sizes".
+- **One block / Counters, every game**: a label on a block is the face less **`PieceSizes.BLOCK_MARGIN_MM` (1 mm) on all four sides** at real scale (`labelOnBlock(faceX, faceY, faceW, faceH, unitsPerMm)` gives its rect; `labelOnBlockMm(w, h)` its size), for units, Leaders and markers alike, whatever the block's size. **`STICKER` (86%) is deprecated**: replace every `fw * (1 - STICKER) / 2` or `× STICKER` with `labelOnBlock`.
+- **No outline on a block**: draw the label with **`PieceSizes.onBlock(sticker, wMm, hMm)`**, which takes off any frame printed in the art (`unframed`: an even band of one colour round all four sides) and fits it without stretching (a square portrait on a tall face trimmed evenly at the sides; a picture near the face's shape fitted whole, its own edge colours carried out). Draw no frame or outline round it; the block's colour is the margin. The Labels view is unchanged (its army-colour edge or frame stays).
+- The strength numeral on a block keeps `numeralOn(…, onBlock = true)` against the new picture rect.
+
 ## v0.197.1 (30 Dec 2026): the Banner track follows the view too
 - **`BannerTrack.Host.numeral()`** (default false): return true while the board shows Labels or One block, and the Banner track draws its strengths in Medieval's numeral, as the board and edge do; otherwise the small black disc.
 

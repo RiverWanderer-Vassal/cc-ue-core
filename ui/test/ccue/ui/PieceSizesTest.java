@@ -63,6 +63,22 @@ public class PieceSizesTest {
     g = lined.createGraphics(); g.setColor(new Color(218, 33, 41)); g.fillRect(0, 0, 42, 53); g.setColor(new Color(223, 198, 153)); g.fillRect(2, 2, 38, 49); g.dispose();
     BufferedImage nl = PieceSizes.tallFace(lined, PieceSizes.Kind.LEADER, false, null, 0);
     check(!new Color(nl.getRGB(0, nl.getHeight() / 2)).equals(new Color(218, 33, 41)), "an unframed portrait loses the line in its art");
+    // a label on a block: its printed frame off, the face's shape, never stretched
+    BufferedImage fr9 = new BufferedImage(102, 102, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D gf = fr9.createGraphics(); gf.setColor(new Color(1, 50, 127)); gf.fillRect(0, 0, 102, 102); gf.setColor(new Color(166, 224, 249)); gf.fillRect(3, 3, 96, 96);
+    gf.setColor(Color.BLACK); gf.fillOval(41, 41, 20, 20); gf.dispose();
+    BufferedImage ob = PieceSizes.onBlock(fr9, 21, 21);
+    check(new Color(ob.getRGB(0, ob.getHeight() / 2)).equals(new Color(166, 224, 249)), "a label on a block loses its printed frame");
+    BufferedImage tall9 = PieceSizes.onBlock(new BufferedImage(62, 80, BufferedImage.TYPE_INT_ARGB), 21, 26);
+    check(Math.abs(tall9.getWidth() / (double) tall9.getHeight() - 19.0 / 24) < 0.02, "a Leader's label takes the tall face's shape less the margin");
+    BufferedImage circ = new BufferedImage(80, 80, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D gc = circ.createGraphics(); gc.setColor(Color.WHITE); gc.fillRect(0, 0, 80, 80); gc.setColor(Color.BLACK); gc.fillOval(10, 10, 60, 60); gc.dispose();
+    BufferedImage cs = PieceSizes.onBlock(circ, 21, 26);   // square on tall: trimmed at the sides, the circle stays round
+    int cx0 = cs.getWidth(), cx1 = 0, cy0 = cs.getHeight(), cy1 = 0;
+    for (int y = 0; y < cs.getHeight(); y++) for (int x = 0; x < cs.getWidth(); x++) if (new Color(cs.getRGB(x, y)).getRed() < 60) { cx0 = Math.min(cx0, x); cx1 = Math.max(cx1, x); cy0 = Math.min(cy0, y); cy1 = Math.max(cy1, y); }
+    check(Math.abs((cx1 - cx0) - (cy1 - cy0)) <= 2, "a square picture on a tall face is not stretched (" + (cx1 - cx0) + " x " + (cy1 - cy0) + ")");
+    double[] lb = PieceSizes.labelOnBlockMm(16, 16);
+    check(lb[0] == 14 && lb[1] == 14, "a 16 mm block's label is 14 mm: 1 mm all round");
     // Labels and One block: the numeral, the same distance from the picture's corner whatever the frame
     BufferedImage im = new BufferedImage(100, 100, BufferedImage.TYPE_INT_ARGB);
     Graphics2D g2 = im.createGraphics(); PieceSizes.numeralOn(g2, 3, 0, 0, 100, 100, 100, false); g2.dispose();
