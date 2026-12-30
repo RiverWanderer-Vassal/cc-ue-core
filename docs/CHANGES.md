@@ -4,10 +4,14 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
 
 
-## v0.184.0 (30 Dec 2026): greyed prompt buttons readable
+## v0.185.0 (30 Dec 2026): greyed prompt buttons readable
 Found while drawing the fixed-buttons prototypes; released once Mark had reviewed the fixed-button changes (30 Dec 2026, "Agreed").
 - **`PromptKit`**: a greyed prompt button draws the stone face #d6d3c9 with a #4a4944 label (as `ReadableButton`), never Swing's pale embossed text. Every game's greyed answers (a greyed Next, Reset or Back, a card button waiting for a unit) become readable.
 - **Games:** bump; nothing else.
+## v0.184.0 (30 Dec 2026): the privacy notice names commandsandcolors.net
+Mark, 30 Dec 2026 (card "Add this commandsandcolors.net line to the detailed privacy notice?": "Yes, add it as written"); the Samurai Battles thread found that Log result's page check lets the site see the player's internet address, which the notice did not say.
+- **`PrivacyNotice`**: new section `ui.privacy.siteHead` ("commandsandcolors.net") / `ui.privacy.site`, after "Tournament schedules", in the full notice only (no summary point). Shown once a `GameOver` is made whose Host's `sitePages()` is true (it calls `PrivacyNotice.readsSitePages()`), so Neptune and the Napoleonics Guest show nothing. English in core until a game translates it.
+- **Games:** bump. Napoleonics, Ancients, Medieval, Samurai Battles: the two keys are already in every language file (PRs on branch `claude/privacy-site-pages`); `ui.privacy.updated` stays 30 December 2026. Neptune: nothing.
 
 ## v0.183.0 (30 Dec 2026): a unit's actions in its right-click menu; double-click ends movement whenever the side can battle
 Mark, 30 Dec 2026: "we do have unit commands in ccn. also, ergonomically - play selects unit - then plays, so a right click menu would provide a quick way to do the action in minimum clicks (right-click, choose option, release)". And on the double-click card (Ancients: a double-click on a unit that had just moved and had no target did nothing): "End movement anyway".

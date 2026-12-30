@@ -23,6 +23,10 @@ public final class PrivacyWordsTest {
     check(!PrivacyNotice.summaryHtml(k -> k).contains("Tournaments:") && !PrivacyNotice.html(k -> k).contains("Tournament schedules"), "no tournament line without a Feed");
     new ccue.tournament.Feed("CCX", null, null, n -> null);
     check(PrivacyNotice.summaryHtml(k -> k).contains("Tournaments: once a day") && PrivacyNotice.html(k -> k).contains("Tournament schedules"), "tournament line once a Feed is made");
+    // the commandsandcolors.net section only in a game whose game-over window reads the site (v0.184.0), never in the summary
+    check(!PrivacyNotice.html(k -> k).contains("commandsandcolors.net"), "no site section before a game reads the site");
+    PrivacyNotice.readsSitePages();
+    check(PrivacyNotice.html(k -> k).contains("public page on commandsandcolors.net") && !PrivacyNotice.summaryHtml(k -> k).contains("commandsandcolors.net"), "site section in the full notice only, once the game reads the site");
     check(PrivacyNotice.keys().contains("ui.privacy.keptHead") && PrivacyNotice.keys().contains("ui.privacy.sum.sold"), "keys lists heads and points");
     // the source scan the games' tools do: { "key", "value" } pairs must never have a key name as the value
     Pattern pair = Pattern.compile("\\{\\s*\"([a-z][A-Za-z0-9_.]+)\"\\s*,\\s*\"((?:\\\\.|[^\"\\\\])*)\"");
