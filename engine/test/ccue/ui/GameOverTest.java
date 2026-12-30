@@ -12,7 +12,7 @@ public class GameOverTest {
   static int fails;
   static void check(boolean ok, String what) { if (!ok) { fails++; System.out.println("FAIL " + what); } }
 
-  static final class H implements GameOver.Host {
+  static class H implements GameOver.Host {
     MatchScore.Figures f = new MatchScore.Figures();
     Collection<String> options = new ArrayList<>();
     EnumSet<Tie> ties = EnumSet.allOf(Tie.class);
@@ -86,7 +86,7 @@ public class GameOverTest {
     h.d0 = new double[] { 0.5, 0.5, 0.5, 0.5 }; h.d1 = new double[] { 0.5, 0.5, 0.5, 0.5 };
     go.siteDone(null);
     m = GameOver.overModel(go);
-    EndDialog.Row share = m.rows().get(2);
+    EndDialog.Row share = m.rows().get(3);
     check(share.label.equals("Luck better than this share of games") && share.a.equals("97%") && share.b.equals("3%"), "luck share row: " + share.label + " " + share.a + " " + share.b);
     String sub = m.sub();
     check(sub.contains("(97% against 3%)") && sub.contains("Lancastrian") == false || sub.contains("97% against 3%"), "big luck line: " + sub);
@@ -115,6 +115,40 @@ public class GameOverTest {
   }
   static EndDialog.Button logBtn(EndDialog.Model m) { for (EndDialog.Button b : m.buttons()) if (b.text.startsWith("Log result")) return b; return null; }
 
+  /** Total banners, then blocks lost, by default; the others offered; a Match begun before keeps its order and defaults. */
+  static void tieBreaks() {
+    check(MatchScore.STANDARD.equals(EnumSet.of(Tie.BLOCKS)) && Tie.BLOCKS.standard() && !Tie.LUCK.standard() && !Tie.LEADERS.standard() && !Tie.OBJECTIVES.standard(), "blocks lost is the only one on by default");
+    // level on banners; A lost fewer Leaders, B fewer blocks
+    MatchScore.Figures g1 = fig(5, 5, 0, 2), g2 = fig(5, 5, 0, 0);
+    g1.blocksLost[0] = 20; g1.blocksLost[1] = 15; g2.blocksLost[0] = 18; g2.blocksLost[1] = 18;
+    H h = new H(); h.ties = EnumSet.copyOf(MatchScore.STANDARD); h.f = g1;
+    h.options = new ArrayList<>(Collections.singleton(GameOver.nextMatchOption(Collections.emptyList(), "1a2b", g1)));
+    GameOver go = new GameOver(h);
+    EndDialog.Model m = GameOver.matchModel(go, g1, g2, "Mark", "Lars");
+    check(m.heading().equals("Lars wins the Match") && m.sub().endsWith("decided by tie-break 1. Blocks lost: fewer wins."), "standard: blocks decide: " + m.heading() + " / " + m.sub());
+    String[] want = { "Match tie-break 1. Blocks lost: fewer wins", "Match tie-break 2. Dice luck", "Match tie-break 3. Objective banners", "Match tie-break 4. Leaders lost" };
+    for (int i = 0; i < 4; i++) check(m.rows().get(3 + i).label.startsWith(want[i]) && m.rows().get(3 + i).tick == (i == 0), "row " + i + ": " + m.rows().get(3 + i).label);
+    h.ties = EnumSet.allOf(Tie.class);
+    check(GameOver.matchModel(go, g1, g2, "Mark", "Lars").heading().equals("Lars wins the Match"), "all ticked: blocks still come first");
+    // total banners always decide before any tie-break
+    MatchScore.Figures w = fig(6, 5, 0, 2); w.blocksLost[0] = 40;
+    m = GameOver.matchModel(go, w, g2, "Mark", "Lars");
+    check(m.heading().equals("Mark wins the Match") && !m.sub().contains("tie-break"), "banners in all come first");
+    // a Match begun before v0.189.0: Leaders before blocks, and what the player never chose still on
+    H o = new H() { @Override public boolean tieBefore(Tie t) { return true; } };
+    o.ties = EnumSet.copyOf(MatchScore.STANDARD); o.f = g1;
+    o.options = new ArrayList<>(Collections.singleton(MatchScore.option("1a2b", 2, g1)));
+    m = GameOver.matchModel(new GameOver(o), g1, g2, "Mark", "Lars");
+    check(m.heading().equals("Mark wins the Match") && m.sub().contains("tie-break 3. Leaders lost"), "begun before: decided as then: " + m.sub());
+    check(m.rows().get(3).label.contains("1. Dice luck") && m.rows().get(6).label.contains("4. Blocks lost") && m.rows().get(3).tick, "begun before: the order of then");
+    m.ticked(3, true); check(o.ties.contains(Tie.LUCK), "a tick reaches the right tie-break");
+    check(GameOver.nextMatchOption(Collections.singleton("MATCH:1a2b:1"), "zz", g1).startsWith("MATCH:1a2b:2:"), "game 1 of an old Match: its return game stays an old Match");
+    check(MatchScore.begunBefore("1a2b") && !MatchScore.begunBefore(MatchScore.newId("1a2b")), "ids");
+    // a game's own words, with or without a number of their own
+    GameOver.Words fr = (k, a) -> k.equals("ui.flow.tieName") ? "Départage du match " + a[0] : "4. Blocs perdus : le moins gagne";
+    check(GameOver.tieLabel(fr, Tie.BLOCKS, false).equals("Départage du match 1. Blocs perdus : le moins gagne"), "label: " + GameOver.tieLabel(fr, Tie.BLOCKS, false));
+  }
+
   public static void main(String[] a) {
     H h = new H(); h.f = fig(6, 3, 0, 1);
     GameOver go = new GameOver(h);
@@ -126,7 +160,7 @@ public class GameOverTest {
     h.end = "Yorkist reach 6 Victory Banners"; check(GameOver.overModel(go).sub().startsWith("Yorkist reach"), "another end line is shown");
     h.end = null;
     check(m.rows().size() == 5 && m.rows().get(0).label.equals("Victory Banners (6 to win)") && m.rows().get(0).a.equals("6"), "core rows");
-    check(m.rows().get(3).label.equals("Leaders lost"), "no Guard: Leaders lost");
+    check(m.rows().get(4).label.equals("Leaders lost") && m.rows().get(1).label.equals("Blocks lost"), "no Guard: Leaders lost");
     check(m.columns()[0].contains("Yorkist") && m.columns()[0].contains("Mark"), "column names side and player");
     check(m.winnerColumn() == 0, "winner column");
     List<EndDialog.Button> b = m.buttons();
@@ -140,7 +174,7 @@ public class GameOverTest {
 
     // a Match: game 1 then the return game
     String opt = GameOver.nextMatchOption(h.options, "abc", h.f);
-    check(opt.startsWith(MatchScore.OPTION + "abc:2:"), "return game carries game 1: " + opt);
+    check(opt.startsWith(MatchScore.OPTION + "abcz:2:"), "return game carries game 1: " + opt);
     h.options = new ArrayList<>(Collections.singleton(opt));
     // game 2: player A (Mark, side 0 in game 1) is side 1 now; the sides' banners 4 - 3 to side 0
     h.f = fig(4, 3, 2, 0);
@@ -165,7 +199,8 @@ public class GameOverTest {
     check(mm.heading().equals("The Match is drawn"), "nothing ticked: drawn");
     check(GameOver.matchModel(go, l1, l2, null, null).columns()[0].contains("Player 1"), "unnamed players");
     // after game 2: a new Match starts at game 1
-    check(GameOver.nextMatchOption(h.options, "def", h.f).equals(MatchScore.OPTION + "def:1"), "after the Match: game 1 of a new one");
+    check(GameOver.nextMatchOption(h.options, "def", h.f).equals(MatchScore.OPTION + "defz:1"), "after the Match: game 1 of a new one");
+    tieBreaks();
     // once per game
     check(go.gameEnded("k1") && !go.gameEnded("k1") && go.gameEnded("k2"), "gameEnded once per game");
     check(GameOver.EN.get("ui.flow.btn.close").equals("Close"), "EN table");

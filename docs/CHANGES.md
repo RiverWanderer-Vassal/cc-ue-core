@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.189.0 (30 Dec 2026): Match tie-breaks say what they are; blocks lost is the default
+Mark, 30 Dec 2026, on the settings' tie-break ticks: "these are tie break options and yet you don't say. also - keep them under review any way. there are standard "accepted" tie break options - total banners in a paired game and block counts, these should be the default."
+- **`MatchScore`**: `Tie`'s order is now BLOCKS, LUCK, OBJECTIVES, LEADERS (total banners always come first, before any tie-break). `MatchScore.STANDARD` / `Tie.standard()`: only BLOCKS is on by default.
+- **`GameOver.tieLabel(I18n::t, tie, guard)`**: "Match tie-break 1. Blocks lost: fewer wins", for the settings and menus; the Match window's rows use it too. New key `ui.flow.tieName` ("Match tie-break {0}"). The numbers are core's: `ui.flow.tie.*` no longer carry them (a number in a game's words is dropped). The score rows of the game-over window follow the same order: banners, blocks, luck, objectives, Leaders.
+- **Matches begun earlier** keep the order they began with: a new Match's id ends in "z" (`MatchScore.newId`), older ones do not (`begunBefore`). A game that must also keep the old defaults for them overrides `Host.tieBefore` and `withGuardBefore` (Napoleonics, for 12 Days).
+- Standards row "Game over and what next". Register `tieBreaks.named`.
+- **Games:** bump; default each tie-break setting to `Tie.standard()`; label them with `GameOver.tieLabel`; make the return game's option with `GameOver.nextMatchOption` only; add `ui.flow.tieName` in every language; battle reports list blocks lost straight after the banners.
 
 
 ## v0.188.0 (30 Dec 2026): "How do you want to play?" in core
