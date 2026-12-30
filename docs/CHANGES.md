@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.176.0 (30 Dec 2026): question places keyed as Ancients keys them
+Ancients 0.1.359 already held places through changing labels (9,000 questions, no button moved); core now uses its way.
+- **`FixedButtons.answers(run, left, buttons)`** keys each answer by **`FixedButtons.countless(b)`**: the label without its counts (digits become `#`) or a bracketed note, or the id the game sets on the button with `b.putClientProperty(FixedButtons.ID, "...")`. Two answers with the same key get `~2`, `~3`.
+- **`FixedButtons.byRole()`** (pass as `ids`) keeps v0.174.0's keying by role and order from the strip's end, for labels whose words change with the count ("Ignore 1 flag" / "Ignore 2 flags": Neptune).
+- Every place now has room for a two-figure count (a label with digits is also measured with each number as 88), as Ancients' `roomy`.
+- **Games:** Ancients can drop its own `placeId`/`roomy` for core's at its next bump (same keys). Others: bump; use `answers` (default keys) or `byRole()` where plurals change the words.
+
 ## v0.175.1 (30 Dec 2026): the module-name tab check reads only names
 - Register `settings.noModuleTab` now matches only a text that is the module's name alone ("CCM UE", "CCN Ultimate Edition"), so chat lines such as "CCM UE: last step undone." no longer count (Samurai Battles thread found it). No game needs to change its chat prefix; checked all five: 0 failing.
 - **Games:** bump with v0.175.0.
