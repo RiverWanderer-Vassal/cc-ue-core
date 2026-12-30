@@ -213,6 +213,10 @@ public final class FixedButtons extends JPanel {
   /** The widest of the place's labels, set in this button's style, and the button's own width. */
   static int widest(Place p, JButton b) {
     int w = b.getPreferredSize().width;
+    for (String l : p.labels) for (PromptKit.Role r : PromptKit.Role.values()) {   // a label may come in any role's type (Go is bold and larger)
+      JButton t = PromptKit.button(l.matches(".*\\d.*") ? l.replaceAll("\\d+", "88") : l, r, b.getIcon(), () -> { });
+      w = Math.max(w, Math.max(t.getPreferredSize().width, PromptKit.button(l, r, b.getIcon(), () -> { }).getPreferredSize().width));
+    }
     String keep = b.getText();
     for (String l : p.labels) {
       b.setText(l); w = Math.max(w, b.getPreferredSize().width);
