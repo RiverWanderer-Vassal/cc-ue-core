@@ -205,6 +205,7 @@ public class GameOverTest {
     check(m.title().equals("Game over"), "English fallback");
     check(m.sub().contains("Turns: 9. Actions: 368."), "length line: " + m.sub());
     h.end = "Yorkist wins"; check(!GameOver.overModel(go).sub().contains("Yorkist wins"), "an end line equal to the heading is not repeated");
+    h.end = "Yorkist wins!"; check(!GameOver.overModel(go).sub().contains("Yorkist wins"), "nor with a mark after it");
     h.end = "Yorkist reach 6 Victory Banners"; check(GameOver.overModel(go).sub().startsWith("Yorkist reach"), "another end line is shown");
     h.end = null;
     check(m.rows().size() == 5 && m.rows().get(0).label.equals("Victory Banners (6 to win)") && m.rows().get(0).a.equals("6"), "core rows");
