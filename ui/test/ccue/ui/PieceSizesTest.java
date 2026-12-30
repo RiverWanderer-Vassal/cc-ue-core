@@ -34,9 +34,13 @@ public class PieceSizesTest {
       check(ov > 0 && 1 - ov / (l.wMm * l.hMm) >= (u == PieceSizes.Kind.LARGE ? 0.55 : 0.80), w + ": the Leader touches his unit and most of him shows (" + Math.round(100 - 100 * ov / (l.wMm * l.hMm)) + "%)");
       check(p.leader.getX() >= p.unit.getX() && p.leader.getY() < p.unit.getY(), w + ": the Leader stands at the upper right");
       check(p.marker.getX() < p.leader.getX() && p.marker.getY() < p.unit.getY(), w + ": the marker at the upper left, beside the Leader");
-      double g = 2 * PieceSizes.MARKER_GAP_MM - 1e-6;
-      check(PieceSizes.overlap(p.marker.getX(), p.marker.getY(), mk + g, mk + g, p.unit.getX(), p.unit.getY(), u.wMm, u.hMm) == 0
-          && PieceSizes.overlap(p.marker.getX(), p.marker.getY(), mk + g, mk + g, p.leader.getX(), p.leader.getY(), l.wMm, l.hMm) == 0, w + ": the marker 1.5 mm clear of both");
+      double dd = block ? PieceSizes.DEPTH_MM : 0;   // gap() works turned round (x negated)
+      double gu = PieceSizes.gap(-p.marker.getX(), p.marker.getY(), mk, mk, -p.unit.getX(), p.unit.getY(), u.wMm, u.hMm, dd);
+      double gl = PieceSizes.gap(-p.marker.getX(), p.marker.getY(), mk, mk, -p.leader.getX(), p.leader.getY(), l.wMm, l.hMm, dd);
+      if (block && u == PieceSizes.Kind.LARGE && l == PieceSizes.Kind.LEADER) check(Math.min(gu, gl) >= 0, w + ": no room for the gap: the marker clear of both (" + Math.round(gu * 10) / 10.0 + ", " + Math.round(gl * 10) / 10.0 + " mm)");
+      else check(Math.abs(gu - PieceSizes.MARKER_GAP_MM) < 0.15 && Math.abs(gl - PieceSizes.MARKER_GAP_MM) < 0.15,
+          w + ": the marker the same gap from the unit and the Leader (" + Math.round(gu * 10) / 10.0 + ", " + Math.round(gl * 10) / 10.0 + " mm)");
+      System.out.println("   " + w + ": unit " + p.unit + " leader " + p.leader + " marker " + p.marker);
     }
     System.out.println("places worked out in " + (System.currentTimeMillis() - t0) + " ms");
     check(PieceSizes.alone().distance(0, 0) == 0, "a unit alone stands in the middle");
@@ -59,19 +63,25 @@ public class PieceSizesTest {
     g = lined.createGraphics(); g.setColor(new Color(218, 33, 41)); g.fillRect(0, 0, 42, 53); g.setColor(new Color(223, 198, 153)); g.fillRect(2, 2, 38, 49); g.dispose();
     BufferedImage nl = PieceSizes.tallFace(lined, PieceSizes.Kind.LEADER, false, null, 0);
     check(!new Color(nl.getRGB(0, nl.getHeight() / 2)).equals(new Color(218, 33, 41)), "an unframed portrait loses the line in its art");
-    // the strength: the small black disc, 0.6 mm inside the picture's lower right corner, 7.5 mm across
+    // Labels and One block: the numeral, the same distance from the picture's corner whatever the frame
     BufferedImage im = new BufferedImage(100, 100, BufferedImage.TYPE_INT_ARGB);
-    Graphics2D g2 = im.createGraphics(); PieceSizes.strengthOn(g2, 3, 0, 0, 100, 100, 4); g2.dispose();
-    int lo = 100, hi = 0, top = 100, bot = 0;
-    for (int x = 0; x < 100; x++) for (int y = 0; y < 100; y++) if ((im.getRGB(x, y) >>> 24) > 0) { lo = Math.min(lo, x); hi = Math.max(hi, x); top = Math.min(top, y); bot = Math.max(bot, y); }
-    check(Math.abs(hi - 97) <= 1 && Math.abs(bot - 97) <= 1, "the disc 0.6 mm inside the corner (" + hi + "," + bot + ")");
-    check(Math.abs((hi - lo + 1) - 30) <= 1 && Math.abs((bot - top + 1) - 30) <= 1, "the disc 7.5 mm across (" + (hi - lo + 1) + ")");
-    Color c = new Color(im.getRGB((lo + hi) / 2 - 8, (top + bot) / 2), true);
+    Graphics2D g2 = im.createGraphics(); PieceSizes.numeralOn(g2, 3, 0, 0, 100, 100, 100, false); g2.dispose();
+    int lo = 100, hi = 0; for (int x = 0; x < 100; x++) for (int y = 50; y < 100; y++) if ((im.getRGB(x, y) >>> 24) > 0) { lo = Math.min(lo, x); hi = Math.max(hi, x); }
+    check(lo > 65 && hi >= 90, "the numeral near the picture's lower right corner, not on it");
+    // multi-block: the small black disc, 7.5 mm across
+    BufferedImage imd = new BufferedImage(100, 100, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D gd = imd.createGraphics(); PieceSizes.strengthBadge(gd, 3, 90, 90, 4); gd.dispose();
+    int l2 = 100, h2 = 0; for (int x = 0; x < 100; x++) for (int y = 0; y < 100; y++) if ((imd.getRGB(x, y) >>> 24) > 0) { l2 = Math.min(l2, x); h2 = Math.max(h2, x); }
+    check(Math.abs((h2 - l2 + 1) - 30) <= 1, "the disc 7.5 mm across (" + (h2 - l2 + 1) + ")");
+    Color c = new Color(imd.getRGB(l2 + 4, 75), true);
     check(c.getRed() < 40 && c.getAlpha() > 150, "the disc is black");
     BufferedImage im2 = new BufferedImage(100, 100, BufferedImage.TYPE_INT_ARGB);
     Graphics2D g3 = im2.createGraphics(); BannerTrack.badge(g3, "4", new Rectangle(0, 0, 100, 100), new Font("SansSerif", Font.BOLD, 19)); g3.dispose();
     Color e = new Color(im2.getRGB(95, 96), true);
     check(e.getRed() < 40 && e.getAlpha() > 150, "the edge's strength is the same black disc");
+    BufferedImage im3 = new BufferedImage(100, 100, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g4 = im3.createGraphics(); BannerTrack.badge(g4, "4", new Rectangle(0, 0, 100, 100), new Font("SansSerif", Font.BOLD, 19), true); g4.dispose();
+    check((im3.getRGB(95, 96) >>> 24) == 0 || new Color(im3.getRGB(95, 96), true).getRed() > 40, "in Labels and One block the edge shows the numeral, not the disc");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
