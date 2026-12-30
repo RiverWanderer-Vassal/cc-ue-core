@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.168.0 (30 Dec 2026): no Leader name over another; the privacy notice says tournament schedules are fetched
+- `SheetMap`: where a Leader's name still had no clear place (two Leaders side by side, each star in the other's way; Samurai Battles G04, G34 and G38, found by a sweep after its MY11 report), it now tries every star place, a step further out and down to 0.7 the size, and else takes the place that covers least of the codes and names. Sweeps, both ways round, no art: Samurai Battles 52 sheets 3 clashes before, 0 after; Ancients 651, Medieval 115, Neptune 3: 0 before and after; Napoleonics 273 sheets with art, byte-identical, 0 clashes. `-Dccue.sheetDebug=true` prints each clash with the two names.
+- `PrivacyNotice`: a summary point `ui.privacy.sum.tourn` ("Tournaments: once a day the module downloads the tournament schedules from GitHub. Nothing about you is sent with it.") and a section headed `ui.privacy.tournHead` ("Tournament schedules") with the same words, shown only once the game has made a `ccue.tournament.Feed` (core `Players` does; `Feed.inUse`). So a game with tournaments says it without writing its own line, and a game without them (Napoleonics, Ancients for now) does not.
+- **Games:** bump; copy the two keys in all 11 languages from Napoleonics' `tools/i18n/*.json` (English falls back from core until then). Samurai Battles: drop any line of your own for this. Add `-Dccue.sheetDebug=true` to your sheet sweep and expect 0 clashes.
+
 ## v0.167.0 (30 Dec 2026): one first run; Start here ends in the battle; starters by rule; no promise of lessons
 - Step 3 of the 30 Dec standards review (four windows stacked at first launch; Start here stopped one page short; Medieval offered a tournament round needing the Crusades box; Medieval and Samurai Battles promised a lesson they do not have).
 - `ccue.ui.FirstRun`: the game lists its first-run steps (`step(name, next -> ...)`: the look question, Quick setup, the Start Screen, Start here); each opens only after the one before calls `next`. `FirstRun.closed(next)` is a window listener for a window's close.

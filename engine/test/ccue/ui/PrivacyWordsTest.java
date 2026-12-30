@@ -19,6 +19,10 @@ public final class PrivacyWordsTest {
     List<String> miss = PrivacyNotice.missing(k -> k);
     check(miss.contains("ui.privacy.intro") && !miss.contains("ui.about.close") && !miss.contains("ui.privacy.sum.dice"), "missing lists only keys with no words anywhere: " + miss);
     check(PrivacyNotice.missing(k -> "words").isEmpty(), "a full game misses nothing");
+    // the tournament line only in a game that fetches schedules (a core Feed made)
+    check(!PrivacyNotice.summaryHtml(k -> k).contains("Tournaments:") && !PrivacyNotice.html(k -> k).contains("Tournament schedules"), "no tournament line without a Feed");
+    new ccue.tournament.Feed("CCX", null, null, n -> null);
+    check(PrivacyNotice.summaryHtml(k -> k).contains("Tournaments: once a day") && PrivacyNotice.html(k -> k).contains("Tournament schedules"), "tournament line once a Feed is made");
     check(PrivacyNotice.keys().contains("ui.privacy.keptHead") && PrivacyNotice.keys().contains("ui.privacy.sum.sold"), "keys lists heads and points");
     // the source scan the games' tools do: { "key", "value" } pairs must never have a key name as the value
     Pattern pair = Pattern.compile("\\{\\s*\"([a-z][A-Za-z0-9_.]+)\"\\s*,\\s*\"((?:\\\\.|[^\"\\\\])*)\"");
