@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.190.0 (30 Dec 2026): the card chooser fits the screen
+From Samurai Battles: six Dragon cards at a third of a 1200 px screen's height made a 2401 px wide chooser, the last card off the screen.
+- **`CardChooser`**: the cards shrink so one row fits 95% of the screen's width (`fitHeight`), never under 200 px (`MIN_H`); below that they go onto more rows (`perRow`). The window is kept wholly on the screen, also where it was last left.
+- **Games:** bump; nothing else.
+
 ## v0.189.0 (30 Dec 2026): Match tie-breaks say what they are; blocks lost is the default
 Mark, 30 Dec 2026, on the settings' tie-break ticks: "these are tie break options and yet you don't say. also - keep them under review any way. there are standard "accepted" tie break options - total banners in a paired game and block counts, these should be the default."
 - **`MatchScore`**: `Tie`'s order is now BLOCKS, LUCK, OBJECTIVES, LEADERS (total banners always come first, before any tie-break). `MatchScore.STANDARD` / `Tie.standard()`: only BLOCKS is on by default.
