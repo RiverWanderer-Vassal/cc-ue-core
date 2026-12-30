@@ -4,6 +4,10 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
 
 
+## v0.180.1 (30 Dec 2026): Back and Reset say "Nothing to take back yet" where the game says so
+- `BackReset.Host.nothingYet()` (default: only the start in the record): a game whose set-up steps come before the first turn (Napoleonics) says "Nothing to take back yet." over them, not "Can't go back". Napoleonics also gives its set-up steps as `fixed`, so they are never taken back.
+- **Games:** bump; nothing else.
+
 ## v0.180.0 (30 Dec 2026): the hand window names whose hand it is; Back and Reset in the strip; double-click in core
 Mark, 30 Dec 2026, on Ancients' hand window ("Hand in a window of its own" with an army panel beside the cards): "army hand could be the window title rather than a side bar", "on hands, a border inside the window to show the main side colour ?", and on the mock-up (project file hand-window/hand-window-colour-band.png) "French hand (not French: cards). ok."
 - **`ccue.ui.HandWindow`**: `title(strings, army)` ("{0} hand", key `ui.hand.title`), `band(colour)` (4 px army-colour border), `show(win, content, strings, army, colour)` to call on every repaint of the hand (title and band follow the hand shown when one player holds both).
