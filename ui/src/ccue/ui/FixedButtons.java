@@ -241,27 +241,62 @@ public final class FixedButtons extends JPanel {
   /** The dialogue's name now. */
   public String dialogue() { return dialogue; }
 
-  /** Lays the places out from the strip's end, each at its place's width, buttons at their own height, centred. */
+  /** The room the places may take, at most: the parent's width less {@link #SENTENCE_ROOM} for the tag and the sentence
+   *  (0: no parent yet, no limit). Places that do not fit go onto further lines, each line filled from the strip's end. */
+  public static int SENTENCE_ROOM = 260;
+  int maxWidth() {
+    Container p = getParent();
+    int pw = p == null ? 0 : p.getWidth();
+    return pw <= 0 ? 0 : Math.max(PromptKit.HEIGHT * 4, pw - SENTENCE_ROOM);
+  }
+
+  /** Lays the places out from the strip's end, each at its place's width, buttons at their own height, centred; when the
+   *  row is wider than the room it has (Samurai Battles 0.0.81, 30 Dec 2026: a choice among many Command cards ran off
+   *  the window at 1440 px), the places nearest the end stay on the first line and the rest go onto lines under it, in
+   *  the same order and each line from the end, so a place keeps its spot for as long as the room is the same. */
   private final class Row implements LayoutManager {
     public void addLayoutComponent(String n, Component c) { }
     public void removeLayoutComponent(Component c) { }
     int width(Component c) { Object id = ((JButton) c).getClientProperty(PLACE); Place p = places.get(id); return p == null ? c.getPreferredSize().width : p.width; }
+    /** The line of each component (0 = the first), filled from the strip's end within {@code room} (0: one line). */
+    int[] lines(Component[] cs, int room) {
+      int[] at = new int[cs.length]; int line = 0, used = 0;
+      for (int k = 0; k < cs.length; k++) {
+        int i = left ? k : cs.length - 1 - k;   // from the end
+        int w = width(cs[i]);
+        if (room > 0 && used > 0 && used + GAP + w > room) { line++; used = 0; }
+        used += (used > 0 ? GAP : 0) + w; at[i] = line;
+      }
+      return at;
+    }
+    int lineH(Component[] cs) { int h = 0; for (Component c : cs) h = Math.max(h, c.getPreferredSize().height); return h; }
     public Dimension preferredLayoutSize(Container parent) {
-      Insets in = parent.getInsets(); int w = 0, h = 0;
-      for (Component c : parent.getComponents()) { w += width(c) + (w > 0 ? GAP : 0); h = Math.max(h, c.getPreferredSize().height); }
-      return new Dimension(w + in.left + in.right, h + in.top + in.bottom);
+      Insets in = parent.getInsets(); Component[] cs = parent.getComponents();
+      int room = maxWidth(), total = 0;
+      for (Component c : cs) total += width(c) + (total > 0 ? GAP : 0);
+      int[] at = lines(cs, room); int n = 0, w = 0;
+      int[] lw = new int[cs.length + 1];
+      for (int i = 0; i < cs.length; i++) { n = Math.max(n, at[i] + 1); lw[at[i]] += (lw[at[i]] > 0 ? GAP : 0) + width(cs[i]); }
+      for (int l = 0; l < n; l++) w = Math.max(w, lw[l]);
+      if (n <= 1) w = total;
+      int h = lineH(cs); int hh = n <= 1 ? h : n * h + (n - 1) * GAP / 2;
+      return new Dimension(w + in.left + in.right, hh + in.top + in.bottom);
     }
     public Dimension minimumLayoutSize(Container parent) { return preferredLayoutSize(parent); }
     public void layoutContainer(Container parent) {
       Insets in = parent.getInsets();
       Component[] cs = parent.getComponents();
-      int h = parent.getHeight() - in.top - in.bottom;
-      if (left) {
-        int x = in.left;
-        for (Component c : cs) { int w = width(c), ch = Math.min(h, c.getPreferredSize().height); c.setBounds(x, in.top + (h - ch) / 2, w, ch); x += w + GAP; }
-      } else {
-        int x = parent.getWidth() - in.right;
-        for (int i = cs.length - 1; i >= 0; i--) { Component c = cs[i]; int w = width(c), ch = Math.min(h, c.getPreferredSize().height); x -= w; c.setBounds(x, in.top + (h - ch) / 2, w, ch); x -= GAP; }
+      int room = Math.min(parent.getWidth() - in.left - in.right, maxWidth() > 0 ? maxWidth() : Integer.MAX_VALUE);
+      int[] at = lines(cs, Math.max(1, room));
+      int n = 1; for (int a : at) n = Math.max(n, a + 1);
+      int h = n == 1 ? parent.getHeight() - in.top - in.bottom : lineH(cs);
+      int[] x = new int[n];
+      for (int l = 0; l < n; l++) x[l] = left ? in.left : parent.getWidth() - in.right;
+      for (int k = 0; k < cs.length; k++) {
+        int i = left ? k : cs.length - 1 - k; Component c = cs[i]; int l = at[i];
+        int w = width(c), ch = Math.min(h, c.getPreferredSize().height), y = in.top + l * (h + GAP / 2) + (h - ch) / 2;
+        if (left) { c.setBounds(x[l], y, w, ch); x[l] += w + GAP; }
+        else { x[l] -= w; c.setBounds(x[l], y, w, ch); x[l] -= GAP; }
       }
     }
   }
