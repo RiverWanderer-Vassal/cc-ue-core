@@ -35,6 +35,16 @@ public class SheetMapTest {
     check(reds > 400, "unit sticker drawn");
     int blues = 0; for (int y = 40; y < 110; y++) for (int x = (int) (60 + 3.5 * w); x < img.getWidth(); x++) if (near(img.getRGB(x, y), Color.BLUE, 60)) blues++;
     check(blues > 20, "Leader's star drawn");
+    // a crowded row (Samurai Battles G38: two Leaders with long names on units side by side): no name over another
+    SheetMap.Sheet c = new SheetMap.Sheet(r);
+    for (int col = 0; col < 8; col++) for (int row = 0; row < 4; row++) c.hexes.add(new Point2D.Double(60 + col * w + (row % 2) * w / 2, 70 + row * r * 1.5));
+    c.frame = new Rectangle2D.Double(10, 10, 8 * w + 100, 4 * r * 1.5 + 100);
+    String[] names = { "Gamo Bitchu-no-kami", "Shoma Sakon Tadanobu", "Amako Kunihisa", "Ashina Kamewakamaru", "Shirokawa Yoshichika", "Masahisa" };
+    for (int col = 1; col < 7; col++) c.units.add(new SheetMap.Unit(new Point2D.Double(60 + col * w, 70 + r * 3), sticker, "ASp", SheetMap.INK, false));
+    for (int i = 0; i < 6; i++) c.leaders.add(new SheetMap.Leader(new Point2D.Double(60 + (1 + i) * w, 70 + r * 3), true, false, Color.RED, Color.BLACK, SheetMap.INK, names[i]));
+    BufferedImage ci = new BufferedImage((int) c.frame.getMaxX() + 10, (int) c.frame.getMaxY() + 10, BufferedImage.TYPE_INT_RGB);
+    Graphics2D cg = ci.createGraphics(); SheetMap.paint(cg, c); cg.dispose();
+    check(c.clashes == 0, "crowded row: no name over a code or another name (" + c.clashes + ")");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
