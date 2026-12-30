@@ -75,6 +75,8 @@ public final class BannerTrack extends JComponent {
     BufferedImage banner();
     /** Anything the game does to its windows (a client property, a key binding). */
     default void decorate(JDialog d) {}
+    /** True while the board shows Labels or One block: strengths in Medieval's numeral, else the small black disc. */
+    default boolean numeral() { return false; }
   }
 
   private static final Map<Side, Window> open = new EnumMap<>(Side.class);
@@ -178,7 +180,7 @@ public final class BannerTrack extends JComponent {
         drawFit(gr, m.bannerArt ? vb : m.art, m.scale >= 1 ? cell : shrink(cell, m.scale));
         if (m.corner) drawFit(gr, vb, new Rectangle(cell.x + cell.width / 2, cell.y + cell.height / 2, cell.width / 2, cell.height / 2));
         if (m.hourglass) hourglass(gr, cell);
-        if (m.badge != null) badge(gr, m.badge, cell, num);
+        if (m.badge != null) badge(gr, m.badge, cell, num, h.numeral());
         if (m.under != null && !m.under.isEmpty()) {
           gr.setColor(new Color(255, 255, 255, 200));
           if (isTemp) fitCentre(gr, small, m.under, x + sz / 2, y + sz, sz + 4);
