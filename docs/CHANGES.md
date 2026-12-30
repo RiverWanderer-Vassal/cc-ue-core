@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.175.0 (30 Dec 2026): every action's time in the game's files, and when a game ended
+Mark, 30 Dec 2026, on logging a replayed game's result: "for replays do we know the date the game ends ?"; "spin those checks off - it needs to be core regardless of the outcome here."
+- **Standard:** new row "Every action's time in the game's files" (the CCN 0.1.155 behaviour, core `GameTimes`/`LogTimes` since v0.154.0). Register: `gameTimes.record` (code `GameTimes.seen(`) and `gameTimes.inFiles` (code `GameTimes.all()`).
+- **`ccue.results.GameEnd`**: when a game ended. `GameEnd.of(path or bytes, tag)` for a save or log, `GameEnd.of(text, tag, dateSaved)`, `GameEnd.live(dateSaved)` for the game in play (a log stepped through brings its times in). Answer: the last timed action's time (`Source.ACTIONS`, with `upTo` = that action), else Vassal's dateSaved (`Source.SAVED`, files from older modules), else `Source.NONE`; `date()` gives the local day for a results form. A null tag reads any record in the times format.
+- Checked 30 Dec 2026: Napoleonics (`CCN6T`), Ancients (`CCAUEI`, 0.1.343) and Samurai Battles (`CCSB6T`, 0.0.67) already pass. Medieval and Neptune wrote only the side `.times` file (TimelineRecorder), not the record in the game's own files: they took it on 30 Dec 2026 with tags `CCMUEI` (Medieval PR 144) and `CCNEPUEI` (Neptune PR 92), from the pinned core, so all five games pass at their bump.
+- **Games:** bump; nothing else to do (all five already write the times). A game that wants "when did this game end" (the game-finish Log result button, reports) asks `GameEnd`.
 ## v0.174.0 (30 Dec 2026): fixed buttons hold through a run of questions, and beside the unit
 Neptune 0.0.68 found the gap: a question whose labels change between steps (a flag count going from 2 to 1) was laid out afresh, so its buttons moved, against Mark's rule that no button changes position between presses.
 - **`FixedButtons.answers(run, answersLeft, rightHandedButtons[, ids])`**: one step of a run of questions. Name the run by the kind of question (e.g. the decision's kind), **never by its labels**. Each answer's place is its role and its place among that role's answers counted from the strip's end (`GO 1`, `DECLINE 1`, `OPTIONAL 2`...), or the id the `ids` function gives. "Ignore 2 flags" becoming "Ignore 1 flag" keeps its place; an answer no longer offered stays greyed.
