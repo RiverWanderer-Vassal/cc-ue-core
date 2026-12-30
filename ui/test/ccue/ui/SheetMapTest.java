@@ -45,6 +45,16 @@ public class SheetMapTest {
     BufferedImage ci = new BufferedImage((int) c.frame.getMaxX() + 10, (int) c.frame.getMaxY() + 10, BufferedImage.TYPE_INT_RGB);
     Graphics2D cg = ci.createGraphics(); SheetMap.paint(cg, c); cg.dispose();
     check(c.clashes == 0, "crowded row: no name over a code or another name (" + c.clashes + ")");
+    // six long names in a row: one goes a little further (under a hex) rather than over a code
+    check(c.strays <= 1, "crowded row: names beside their own stars (" + c.strays + " further)");
+    String[] two = SheetMap.twoLines("Yashiro Mototsuna");
+    check(two != null && two[0].equals("Yashiro") && two[1].equals("Mototsuna"), "a long name splits over two lines");
+    check(SheetMap.twoLines("Masahisa") == null, "one word stays on one line");
+    // a name never more than half a hex from its star, nor nearer another Leader's star (Samurai Battles MY11)
+    SheetMap.Sheet m = new SheetMap.Sheet(r); m.leaders.add(new SheetMap.Leader(new Point2D.Double(100, 100), false, false, Color.RED, Color.BLACK, SheetMap.INK, "A B"));
+    Rectangle2D star = new Rectangle2D.Double(95, 95, 10, 10);
+    check(SheetMap.stray(m, m.leaders.get(0), star, new Rectangle2D.Double(80, 110, 40, 8)) == null, "a name under its star reads as his");
+    check(SheetMap.stray(m, m.leaders.get(0), star, new Rectangle2D.Double(100 - 2 * w, 110, 40, 8)) != null, "a name two hexes off does not");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }

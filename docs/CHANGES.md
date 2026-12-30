@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.169.0 (30 Dec 2026): a Leader's name stays beside his own star
+- `SheetMap`: a name is never placed more than half a hex from its star, nor nearer another Leader's star or an enemy unit (Samurai Battles MY11: Yashiro Mototsuna's name sat two hexes off, over other units). Where its usual places are taken it goes on two lines beside the star, or a little smaller, before it would go further; only in a row of Leaders with long names may one go up to a hex off, rather than cover a code. `Sheet.strays` and `SheetMap.STRAYS` count names that still read as not theirs; `-Dccue.sheetDebug=true` prints each with the reason.
+- Sweeps, both ways round: Samurai Battles 52 sheets, 11 stray names before, 0 now; Ancients 651, Medieval 115, Neptune 3: 0 before and after; Napoleonics 273 sheets with art: 13 sheets change (names now beside their stars, e.g. KP01 Bernadotte, MM14 Saint Hilaire on two lines), 0 strays, 0 clashes.
+- **Games:** bump; add `STRAYS` to your sheet sweep and expect 0 (and 0 clashes).
+
 ## v0.168.0 (30 Dec 2026): no Leader name over another; the privacy notice says tournament schedules are fetched
 - `SheetMap`: where a Leader's name still had no clear place (two Leaders side by side, each star in the other's way; Samurai Battles G04, G34 and G38, found by a sweep after its MY11 report), it now tries every star place, a step further out and down to 0.7 the size, and else takes the place that covers least of the codes and names. Sweeps, both ways round, no art: Samurai Battles 52 sheets 3 clashes before, 0 after; Ancients 651, Medieval 115, Neptune 3: 0 before and after; Napoleonics 273 sheets with art, byte-identical, 0 clashes. `-Dccue.sheetDebug=true` prints each clash with the two names.
 - `PrivacyNotice`: a summary point `ui.privacy.sum.tourn` ("Tournaments: once a day the module downloads the tournament schedules from GitHub. Nothing about you is sent with it.") and a section headed `ui.privacy.tournHead` ("Tournament schedules") with the same words, shown only once the game has made a `ccue.tournament.Feed` (core `Players` does; `Feed.inUse`). So a game with tournaments says it without writing its own line, and a game without them (Napoleonics, Ancients for now) does not.
