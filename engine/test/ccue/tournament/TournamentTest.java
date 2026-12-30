@@ -123,6 +123,34 @@ public final class TournamentTest {
     check("heading tag", "signup".equals(su.tag("2026-12-29")) && (su.placeholder ? "placeholder" : "tournament").equals(su.tag("2027-02-01")));
     check("a round page must be https", !Schedule.parse(MT.replace("{\"round\":\"Final\",", "{\"round\":\"Final\",\"page\":\"http://x\",")).problems(rules("0.0.42")).isEmpty());
 
+    // players (Players, SignupProof; from Medieval, 30 Dec 2026)
+    Schedule pub = Schedule.parse(MT.replace("\"placeholder\":true,", "").replace("\"organiser\"", "\"host\":{\"idKind\":\"ccnet\"},\"links\":{\"forum\":\"https://f.example/t\"},\"organiser\""));
+    Players pp = new Players("CCM", rules("0.0.42"), null, n -> null);
+    java.util.Map<String, Schedule> only = new java.util.HashMap<>();
+    String[][] who = { null };
+    pp.account = () -> who[0] == null ? new String[2] : who[0];
+    pp.secret = pu -> who[0] == null ? null : (who[0][0] + "/" + pu).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+    java.util.Map<String, String> web = new java.util.HashMap<>();
+    pp.fetch = web::get; pp.registry = null;
+    check("not signed in: sign in", pp.who(pub) == Players.Who.SIGN_IN && pp.me(pub) == null && pp.code(pub) == null);
+    who[0] = new String[] { "acct1", "ann#1" };
+    String code = pp.code(pub);
+    check("signed in: a code UE- and six letters, the same each time", code != null && code.matches("UE-[0-9A-HJKMNP-TV-Z]{6}") && code.equals(pp.code(pub)));
+    check("C&C.net tournament: asks for the name", pp.who(pub) == Players.Who.NEED_CCNET);
+    try { java.nio.file.Path d = java.nio.file.Files.createTempDirectory("pl"); pp.init(d); } catch (java.io.IOException e) { throw new RuntimeException(e); }
+    pp.setCcnetName("Ann");
+    check("listed, not proven: needs proof, no games offered", pp.who(pub) == Players.Who.NEED_PROOF && pp.me(pub) == null);
+    web.put("https://f.example/t", "<a href=\"#11\">#11</a><a href=\"/forum/user/5-ann.html\">Ann</a><p>in! " + code + "</p>");
+    pp.check(pub);
+    check("code in a post by that name: playing", pp.who(pub) == Players.Who.PLAYER && "Ann".equals(pp.me(pub)) && pp.mine(pub));
+    pp.setCcnetName("Bob");
+    check("another name: not proven by Ann's post", pp.who(pub) == Players.Who.NEED_PROOF);
+    web.put("https://f.example/t", "<a href=\"#12\">#12</a><a href=\"/forum/user/6-bob.html\">Bob</a><p>quote <a href=\"/forum/user/5-ann.html\">Ann</a> " + code + "</p>");
+    pp.check(pub);
+    check("Bob's post holding the code counts for Bob", pp.who(pub) == Players.Who.PLAYER);
+    check("placeholder schedule: never anyone's games", pp.me(s) == null);
+    check("bundled schedules read through the index", new Players("CCM", rules("0.0.42"), "t.txt", n -> n.equals("t.txt") ? "a.tournament.json\n" : n.equals("a.tournament.json") ? MT : null).schedules().size() == 1);
+
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
