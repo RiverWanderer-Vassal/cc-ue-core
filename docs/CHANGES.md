@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.192.1 (30 Dec 2026): Quick setup no longer promises lessons a module does not have
+- **`QuickSetupLink`**: its wrapper passed every question to the game except `hasLessons()`, so games without lessons still saw texts about lessons in Quick setup opened from the module (found by `QuickSetupLinkTest`, which failed on main).
+- **Games:** bump; nothing else.
+
 ## v0.192.0 (30 Dec 2026): Labels and one block at shared sizes, Medieval's strength numeral
 Mark, 30 Dec 2026: "we will apply the same label and single block scales across all games - per piece type"; "go with medium but the CCN will need an army colour border" (picture: project files `cca-ue/card-sizes/samples/medium-final.png`).
 - **`ccue.ui.PieceSizes`** (new): `Kind` FOOT 21, MOUNTED 24, LARGE 27, WIDE 27 x 21, LEADER 18 x 22 (tall), FOOT_LEADER 14 x 18 (Samurai Battles' foot Leader and commander), MARKER 13 mm (label sizes; `BLOCK_FACE` = 1/0.86 for the One block view's block); `scale(kind, block, facePx, unitsPerMm, fallback)`; places `unitAt(unitMm, crowded, block, upm)`, `leaderAt`, `markerAt` (unit, Leader and marker inside one hex); `tallFace(sticker, kind, framed, fill)` (the portrait fills the tall block); `border` (Napoleonics' 1.2 mm army-colour edge); `numeral(g, n, faceCx, faceCy, faceW, faceH)` (Medieval's numeral, drawn, no art needed).
