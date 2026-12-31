@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.209.1 (31 Dec 2026): standards rows for the Card manifest and the Classic Vassal look
+Rows "Card manifest" and "Classic Vassal look" (after "Known and unknown cards") for v0.209.0's parts. Register items `manifest.core` (code, every game), `manifest.walk` (screen), `classicLook.core` (code; Napoleonics, Ancients, Medieval, Samurai Battles). **Games:** until you switch, list `manifest.core` and `classicLook.core` in `standards-owed.txt`.
+
 ## v0.209.0 (31 Dec 2026): the card manifest and the Classic Vassal look in core
 Mark, 31 Dec 2026, of Samurai Battles' first classic look: "work out a core approach, based on how CCNue handles this requirement. Also - that manifest - not a spreadsheet but a twisty list in the hierachy; Deck type (number of cards); card name (number of) - the individual status as per module, so eg. Hidden (grey); In Play (green); Discarded (black); In Hand; Square (for CCN), Courier Rack (for CCN) and so on."
 - `ccue.ui.CardManifest` (Napoleonics' CardWindows.Manifest moved into core): a twisty list, deck (count) › card (count) › one line per place in its colour. The game's `Host.decks()` gives `Deck(title, rows)`, `Row(name, total, places)`, `Place(Role, label or null, n)`; roles IN_HAND (blue), IN_PLAY (green), SET_ASIDE (brown: a Square, the Courier Rack, a sideboard, named by the game), DISCARDED (black), OTHER, and HIDDEN (grey) which **core works out** as the card's count less every seen line (a game's own HIDDEN lines are ignored), so unseen cards never say where they are. Colours readable on light and dark windows. `toggle(near, title, host, prefsNode)` keeps its place, follows the game each second, keeps open twisties. Words `CardManifest.EN` (`ui.manifest.*`). Test `engine/test/ccue/ui/CardManifestTest`.
