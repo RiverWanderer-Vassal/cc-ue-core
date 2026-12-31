@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.217.0 (1 Jan 2027): a minimised window comes back from its button
+Mark (31 Dec 2026): "Card manifest button should bring back the window if it is minimised." On a Mac the manifest is a dialog with the yellow button; Java has no minimised state for a dialog and still counts it as showing, so the button closed it instead. `OwnWindow` now notes the yellow button (`minimised(w)`), and `front(w)` swaps a minimised Mac dialog for a new one in the same place with the same contents and listeners (Java can't restore it), restores a frame elsewhere, and returns the window now showing. `CardManifest.toggle` uses it; `BattlefieldWindow.toFront` now restores a minimised battlefield window too. The other separate windows (dice tray, off-board units, lessons, scenario list) can't be minimised or already come back (`OneWindow.front`); the chat has its own F4 path. Test `ccue.ui.OwnWindowTest` (xvfb-run). **Games:** version bump only.
+
 ## v0.216.3 (31 Dec 2026): hidden hands in every format (standard)
 Row "Hidden hands protect every card" now says every format counts: a format where hidden hands are off (Epic, teams, four armies, separate side decks, two boards, scenario card rules) is an open gap, not a pass. No code change. **Games:** list each format left out under "Hidden hands: formats not yet protected" in your docs until closed; `HiddenCardsCheck` covers every format that is on. Known so far: Ancients (Epic, separate side decks, four-army Philippi), Napoleonics (two-board small and four-army, Grand Battle board pairs flagged by `TwoBoards.gg`, Inspired Tacticians, battles with opening cards, redraws or Tactician exchanges).
 
