@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.203.0 (31 Dec 2026): known and unknown cards (standards only)
+New row "Known and unknown cards" (Mark, 31 Dec 2026), register item `cards.knownOnly`. Any decision about which cards are still out counts only what the deciding side knows: own hand, the discard pile since the last shuffle, own face-down set-aside cards, face-up cards, scenario-removed cards. Never the deck, another player's hand or set-aside cards, or a partner's hand unless shown. Something both players see (a pause) counts only what both know. Bots too.
+- **All five games:** check engine pauses, prompts, greyed buttons, hints, warnings and the bots, for every deck (Command, Tactician, Dragon). Fix play changes as new-game options. Don't change how partner hands show without Mark.
+
 ## v0.202.3 (31 Dec 2026): reactions skip only on what the player can see (standards only)
 "No card could answer" counts only what the asked player can already see: their own hand, the discard pile, cards shown face up. Never skip because copies are in the opponent's hand or the deck.
 - **Games:** check your skip test (Neptune found one counting the opponent's hand).
