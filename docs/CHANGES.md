@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.206.1 (31 Dec 2026): known and unknown cards, the places the five games found (standards only)
+The "Known and unknown cards" row names the further places the five games' checks found: a card shown from a hand, the card a draw-two-keep-one throws away, named or random discards (known); weather/Dragon cards in force and Epic played-card areas (face up); a solo display's face-down cards (unknown to both); published solo fog-of-war rules kept. Records each game's new-game option. Nothing for games to do.
+
 ## v0.206.0 (31 Dec 2026): seven 12 Days features made core (Mark: "all these 8 should be core")
 Mark, 31 Dec 2026, on the list of what Napoleonics gained for 12 Days that the others lacked: "all these 8 should be core and therefore rolled into the other modules". New standards rows and register items (all "screen"): `keys.f8Clocks`, `hover.inWindow`, `battle.whyNot`, `reactions.oneClick`, `lessons.backNext`, `community.notesTab`, `i18n.oneVoice`. The eighth item, the translation review, is the "Translate the other four modules" thread's work (rules in the row).
 - **Code:** `UndoRedo.keys(panel, off, ownWin, comment, holdClocks)`: F8 runs `holdClocks` (PlayerClocks pause/resume, told to the table; a game without clocks says so); the comment moves to Ctrl/Cmd+J and Shift+F8. The old 4-argument `keys` no longer comments on a bare F8. Update your `ui.undo.keys` / comment wording that names F8.
