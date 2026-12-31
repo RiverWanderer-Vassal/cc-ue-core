@@ -94,6 +94,27 @@ public class CardLandingTest {
     check(!ca.intersects(cr) && ca.getMaxY() <= cr.getY(), "caption above, clear of the card: " + ca);
     Rectangle2D low = new Rectangle2D.Double(400, 300, 200, 290);
     check(!CardLanding.captionRect(low, 300, 24, true, 600).intersects(low) && CardLanding.captionRect(low, 300, 24, true, 600).getMaxY() <= low.getY(), "no room below: above instead");
+    // the put-away hint: on hover, and for the first few cards ever seen (Mark, 31 Dec 2026)
+    {
+      L h = new L(); CardLanding.hint = CardLanding.Hint.HOVER; int[] seen = { 0 };
+      CardLanding.hintSeen = () -> seen[0]; CardLanding.hintSeenSet = v -> seen[0] = v;
+      long th = CardLanding.clock;
+      java.util.List<CardLanding.Play<String>> four = new java.util.ArrayList<>();
+      for (int i = 0; i < 4; i++) { CardLanding.Play<String> q = new CardLanding.Play<>(card, "BOTTOM", true); q.t0 = th - 10_000; four.add(q); }
+      boolean[] shown = new boolean[4]; for (int i = 0; i < 4; i++) shown[i] = h.hintNow(four.get(i));
+      check(shown[0] && shown[1] && shown[2] && !shown[3] && seen[0] == 3, "the first three cards show the hint, the fourth does not");
+      check(h.hintNow(four.get(0)) && seen[0] == 3, "a first card keeps its hint; counted once");
+      h.plays.add(four.get(3)); paint(h);
+      Rectangle2D r4 = h.rects.get(four.get(3));
+      h.pointer(new Point((int) r4.getCenterX(), (int) r4.getCenterY()));
+      check(h.hovered() == four.get(3) && h.hintNow(four.get(3)), "pointed at: the hint shows");
+      h.pointer(null); check(!h.hintNow(four.get(3)), "pointer gone: hidden again");
+      CardLanding.hint = CardLanding.Hint.ALWAYS; check(h.hintNow(four.get(3)), "Always");
+      CardLanding.hint = CardLanding.Hint.OFF; check(!h.hintNow(four.get(0)), "Off, even a first card");
+      check(CardLanding.fromOldTick(false) == CardLanding.Hint.OFF && CardLanding.fromOldTick(true) == CardLanding.Hint.HOVER && CardLanding.fromOldTick(null) == CardLanding.Hint.HOVER, "the old tick carried over");
+      check(CardLanding.parseHint("always") == CardLanding.Hint.ALWAYS && CardLanding.parseHint("?") == CardLanding.Hint.HOVER, "parse");
+      CardLanding.hint = CardLanding.Hint.HOVER;
+    }
     check(CardLanding.miniRect(new Point2D.Double(0, 0), 75).getWidth() == 27, "mini card size");
     CardLanding.clock = 0;
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
