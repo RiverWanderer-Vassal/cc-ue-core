@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.209.3 (31 Dec 2026): battle back asked at every play level (standards only)
+Mark chose "Every battle back" on a card: row "Battle back or decline" now asks at every play level, Assisted and Full auto included (v0.209.2 had them battle back by themselves).
+
 ## v0.209.2 (31 Dec 2026): battle back or decline (standards only)
 Mark, 31 Dec 2026: "make sure the battle back and decline option is standard throughout. Ability to decline battle back is an important tactical decision." Row "Battle back or decline" (after "Reactions: asked only when there is a real choice"); register item `battleBack.decline` (screen).
 - **Games:** check your rule book ("may Battle Back"; tell the coordinator if yours makes it compulsory, change nothing). Ask at every battle back with Battle Back (+1 die) where the game has a bonus / Battle Back / red Decline; bots choose, not always yes; Assisted and Full auto battle back by themselves unless a bonus could be added. A new-game option, so old games replay as played; not in a 12 Days build. Medieval pilots it (0.0.155, `BB_ASK`).
