@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.201.0 (31 Dec 2026): the game-over lead-in names what fell
+Mark, 31 Dec 2026, on Napoleonics' "It fell to a British Light Infantry unit in melee.": "what fell?". Since v0.177.0 a plain last attack (Finish.Kind.OTHER) or a storm of banners gave "It fell to ..." with nothing named before it. Now, when Finish.unit is set, those two kinds first say "The last to fall was {1}." / "The last loss was {1}." (new keys `ui.flow.lead.last.1`, `.2`); with nothing named at all, the attack reads "The last blow came from {0}." (`ui.flow.lead.attackOnly`), never "it". GameOverTest covers all three.
+- **Games:** bump, and add the three keys in every language (Napoleonics' tools/i18n has all 11 to copy). Set Finish.unit for OTHER and STORM endings when the last unit lost is known. Medieval's finish() gives only STORM (without unit) and LEADER: give it the unit, and picked off, no retreat and objective, as the other games do.
+
 ## v0.200.0 (31 Dec 2026): the hand's own window scales its cards
 Mark, 31 Dec 2026: "the CCM detached hand does not auto scale like the CCN one does". New `CardSizes.winFit(n, w, h, extraW, rowExtra, gapX, gapY, cw0, ch0[, maxCh, minCh])` = Napoleonics' HandBar.winFit (returns card height, rows, cards per row, step); limits WIN_MAX_CH 560, WIN_MIN_CH 60. Standards row and register screen item `hand.windowFit`. Test HandWindowFitTest (identical to Napoleonics' on 200,000 rooms).
 - **Games:** Napoleonics switches (no change). Ancients and Samurai Battles have their own copy (extraW 0, maxCh = zoomed card height): switch to the core call with those limits. Neptune's window keeps one row sized by height only, and Medieval's one column: lay the window's cards out with winFit.
