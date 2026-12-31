@@ -87,6 +87,13 @@ public class CardLandingTest {
     CardLanding.clock = au.autoOffAt + 1; o.tick();
     check(!o.showing(s -> s.equals("TOP")), "gone by itself: no longer showing");
     CardLanding.clock = t4;
+    // the caption never covers its card, below or above, and keeps to the board
+    Rectangle2D cr = new Rectangle2D.Double(400, 100, 200, 280);
+    Rectangle2D cb = CardLanding.captionRect(cr, 300, 24, true, 600), ca = CardLanding.captionRect(cr, 300, 24, false, 600);
+    check(!cb.intersects(cr) && cb.getY() >= cr.getMaxY(), "caption below, clear of the card: " + cb);
+    check(!ca.intersects(cr) && ca.getMaxY() <= cr.getY(), "caption above, clear of the card: " + ca);
+    Rectangle2D low = new Rectangle2D.Double(400, 300, 200, 290);
+    check(!CardLanding.captionRect(low, 300, 24, true, 600).intersects(low) && CardLanding.captionRect(low, 300, 24, true, 600).getMaxY() <= low.getY(), "no room below: above instead");
     check(CardLanding.miniRect(new Point2D.Double(0, 0), 75).getWidth() == 27, "mini card size");
     CardLanding.clock = 0;
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
