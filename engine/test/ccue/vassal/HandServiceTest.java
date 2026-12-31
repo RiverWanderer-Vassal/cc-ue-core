@@ -43,6 +43,11 @@ public class HandServiceTest {
     check(f2.size() == 1 && f2.get(0).kind == HandWatch.Kind.SEEN && f2.get(0).by.equals("S"), "news: the other player held this seat before " + f2);
     check(w.since() == 9 && f.size() == 1 && f.get(0).k == 3 && w.look(mine, k -> k == 4, 14).isEmpty(), "news: heard once, reported when the game has gone on without showing the card " + f);
   }
+  /** An older service answers with the whole record and sends nothing with a deal: asked every minute, as before. */
+  static void older() {
+    HandWatch w = new HandWatch(); w.hear("{\"proof\":true,\"claims\":[],\"events\":[]}", java.util.Collections.singletonMap("N", "PUBN"), k -> false, 1, 0);
+    check(!w.due(59_000, 2) && w.due(60_000, 2) && w.since() == 0, "news: an older service is asked every minute");
+  }
   /** A game whose cards are tied to the dice (service 0.6.72), its light news, and a seat left for someone else. */
   static void tied() throws Exception {
     String M = Fair.SERVICE_MODULE = "CCNue", P = Hands.OPENING;
@@ -121,7 +126,7 @@ public class HandServiceTest {
     HandService.finish(g, "TOP", kt); check(HandService.finish(g, "BOTTOM", kb), "End game from both: over");
   }
   public static void main(String[] a) throws Exception {
-    watch();
+    watch(); older();
     if (System.getProperty("ccue.diceUrl") == null || System.getProperty("ccue.diceKey") == null) { System.out.println("online part SKIPPED (no -Dccue.diceUrl / -Dccue.diceKey)"); System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED"); if (fails > 0) System.exit(1); return; }
     proved(); tied();
     Fair.SERVICE_MODULE = "WeimarXE";   // a game registered without proof, as the modules that have not moved over

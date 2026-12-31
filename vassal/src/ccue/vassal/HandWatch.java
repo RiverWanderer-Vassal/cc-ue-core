@@ -38,14 +38,15 @@ public final class HandWatch {
   private static final Pattern UPTO = Pattern.compile("\"upto\":(\\d+)");
   /** Reveals not explained yet: card to {seat, asker}. */
   private final Map<Integer, String[]> open = new java.util.TreeMap<>();
-  private int upto; private long heardAt; private int heardActions = -1; private boolean heard;
+  private int upto; private long heardAt; private int heardActions = -1; private boolean heard, light = true;
   /** The last event heard of, for the next deal or question; negative until the first answer. */
   public synchronized int since() { return heard ? upto : -1; }
   /** Whether to ask now ({@link HandService#news}): nothing heard yet, or the game went on and was quiet too long. */
-  public synchronized boolean due(long now, int actions) { return !heard || actions != heardActions && now - heardAt >= QUIET_MS; }
+  public synchronized boolean due(long now, int actions) { return !heard || actions != heardActions && now - heardAt >= (light ? QUIET_MS : Math.min(QUIET_MS, 60_000L)); }
   /** News (or a whole record) has come: what is new and unexplained, as {@link #check}. */
   public synchronized List<Finding> hear(String news, Map<String, String> mine, IntPredicate shown, int actions, long now) {
-    Matcher m = UPTO.matcher(news); if (m.find()) upto = Math.max(upto, Integer.parseInt(m.group(1)));
+    Matcher m = UPTO.matcher(news); light = m.find();   // (a service before 0.6.72 sends the whole record, and nothing with a deal: asked every minute, as before)
+    if (light) upto = Math.max(upto, Integer.parseInt(m.group(1)));
     heard = true; heardAt = now; heardActions = actions;
     return check(news, mine, shown, actions);
   }
