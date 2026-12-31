@@ -22,7 +22,10 @@ public class CardSizesTest {
     check(CardSizes.startHandWidth(875) == 84 && CardSizes.startHandWidth(2100) == 189 && CardSizes.startHandWidth(9000) == 322, "13\" laptop 84, 4K 189, never past the zoomed card");
     check(CardSizes.inPlayH(62, 87) == 157, "In Play 112 x 157 for Napoleonics' cards");
     check(CardSizes.inPlayH(62, 91) == 164, "In Play 112 x 164 for Ancients' cards");
-    check(CardSizes.landedH(75, 1200) == 270 && CardSizes.landedH(75, 400) == 192, "a landed card 3.6 hex radii, at most 48% of the board");
+    check(Math.abs(CardSizes.landedH(75, 1200, 1) - 567) < 1e-6 && CardSizes.landedH(75, 400, 1) == 240, "a landed card 7.56 hex radii, at most 60% of the board");
+    check(Math.abs(CardSizes.landedH(30, 2000, 0.5) - 568) < 1e-6, "never under 284 px on screen (board at half size: 568 units)");
+    check(Math.abs(CardSizes.landedH(75, 2000, 2) - 567) < 1e-6, "zoomed in, it grows with the board");
+    check(CardSizes.landedH(75, 1200) == CardSizes.landedH(75, 1200, 1), "the two-argument form is scale 1");
     double u = TrueSize.unitsPerMm(75, TrueSize.GMT_HEX_MM);
     check(Math.abs(u - 2 * 75 * Math.cos(Math.PI / 6) / 54) < 1e-12, "Napoleonics' UNITS_PER_MM (" + u + ")");
     check(Math.abs(TrueSize.scale(18, 90, u, 1) * 90 - 18 * u) < 1e-9 && TrueSize.scale(18, 0, u, 1.5) == 1.5, "a block drawn at its printed width");

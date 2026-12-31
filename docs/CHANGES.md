@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.204.0 (31 Dec 2026): played cards readable on a laptop, and cleared at a turn's end
+Mark, 31 Dec 2026: played cards "are so hard to read on a laptop. Maybe they need to be much larger?" He picked "about twice today" from pictures at the MacBook's 1283 x 720 window. Also: "played cards should clear from all player screens at a turn end, the bot should pause for 5 seconds before ending a turn if a card is still displayed on any other player screen".
+- `CardSizes.LANDED_R` 3.6 -> 7.56 hex radii, `LANDED_MAX_SHARE` 0.48 -> 0.6, new `LANDED_MIN_PX` 284 and `landedH(hexR, boardH, scale)`: the card is never drawn under 284 px tall on screen. `CardLanding.cardH()` passes `scaleAt(board middle)`. In Play and the hand are unchanged.
+- `CardLanding.sendOffAll()` sends off every command card, the other player's waiting card (`theirs`) and held auto cards too, and drops every card on a unit except one this player has set and not yet played. New `CardLanding.showing(side -> ...)`: a command card of that side still on show (auto cards count until they have gone).
+- `ComputerSeat.Host.endsTurn(g, a)` and `cardShown(g)` (both default false), `CARD_WAIT_MS` 5000, `waitingForCard()`: before applying a step that ends its turn, the computer waits while `cardShown` is true, up to 5 s; an undo meanwhile drops the step.
+- **All five games:** (1) remove any `cardH()` override that calls the two-argument `landedH` (Napoleonics' CardPlays), or pass the board's scale; check `scaleAt` returns screen pixels per board unit. (2) Call `sendOffAll()` when a turn ends (Ancients and Samurai Battles don't yet). (3) Computer seat: answer `endsTurn` (the step that passes the turn) and `cardShown` = a person at another computer holds a seat, or `landing.showing(s -> s == computer's side)` on this screen; Napoleonics' own `aiStep` does the same wait. Napoleonics' part stays out of the 12 Days alpha.
+
 ## v0.203.0 (31 Dec 2026): known and unknown cards (standards only)
 New row "Known and unknown cards" (Mark, 31 Dec 2026), register item `cards.knownOnly`. Any decision about which cards are still out counts only what the deciding side knows: own hand, the discard pile since the last shuffle, own face-down set-aside cards, face-up cards, scenario-removed cards. Never the deck, another player's hand or set-aside cards, or a partner's hand unless shown. Something both players see (a pause) counts only what both know. Bots too.
 - **All five games:** check engine pauses, prompts, greyed buttons, hints, warnings and the bots, for every deck (Command, Tactician, Dragon). Fix play changes as new-game options. Don't change how partner hands show without Mark.
