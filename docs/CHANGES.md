@@ -9,6 +9,9 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 ### Privacy notice says "game data", 12 months after the end, 90 days
 Mark, 31 Dec 2026 (service 0.6.69): a game's stored data goes 12 months after the game ends (not after it began), and a quiet by-email game after 90 days (not 60). English in `PrivacyNotice` (`ui.privacy.sum.dice`, `ui.privacy.sum.discord`), `docs/privacy.md`, `docs/rooms.md`. **Games:** nothing to do: `ui.privacy.sum.dice`, `.fair`, `.sum.discord` and `.why` were changed in all five games, in all 11 languages, the same day.
 
+## v0.211.4 (31 Dec 2026): lessons keep their Finish combat step (standards only)
+Ancients found that three of its lessons couldn't be finished, because combat ended before their last "Finish combat" step. Row "Combat ends by itself when it is over": a lesson's game starts without the option unless the lesson asks for it. **Games:** Samurai Battles already does this (LessonGame drops COMBAT_ENDS; all 25 lessons pass) and Ancients does from 0.1.401. Napoleonics has always ended combat by itself and its lessons were written that way (LessonTest ALL OK). Medieval and Neptune have no lessons.
+
 ## v0.211.3 (31 Dec 2026): standards row "A click is never held silently"
 Ancients found that a click made while a card was being dealt in a hidden-hands game waited for ever, and every later click queued behind it. The deal's retry never emptied the queue (fixed in Ancients 0.1.397, CCA PR 174). New row, register `clicks.neverHeld` (screen). **Games:** check your act() queue. Empty it after the service's retry and after a refusal, clear it when a deal fails, or refuse clicks while busy with a note, as Napoleonics does (it doesn't have this fault). Samurai Battles, Medieval and Neptune share the design.
 
