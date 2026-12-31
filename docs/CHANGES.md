@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.211.1 (31 Dec 2026): standards row "Lessons on core"
+Row "Lessons on core" for v0.211.0's parts; register `lessons.core` (code; Napoleonics, Ancients, Samurai Battles, the games with lessons). **Games:** owe it until you switch; a 12 Days build keeps its lessons as they are until Mark says.
+
 ## v0.211.0 (31 Dec 2026): lessons in core (format, step machine, window, list, translations)
 Mark, 31 Dec 2026: "lessons - just remember to apply what we've learnt from implementign lessons so far for CCN. generic stuff should be core or made core if it is not already." Napoleonics' tutorial (the furthest along) moved into core, with Ancients' and Samurai Battles' additions; no game types in any of it.
 - `ccue.lesson.Lesson`: the lesson file format and parser (the superset: `do:` with `xN` / `x+`, `auto:`, practice steps `free:` / `until:` / `solve:`, `check:`, `point:` / `wait:` / `open:` / `where: module`, `keep:`, `card:`, `todo:`, `seat:`, the try's `hint:` / `turns:` / `from: here|start|pre`). A game's own lesson-wide lines (`dragons:`, `honor:`, `rack:`, `tactician:`...) are kept in `extra` (`list(key)`, `sideLists(key)`), its own step lines in `Step.extra`. `matches` (action patterns; `extraFieldTypes` for attacks that may add pieces), `signalMatches` (Coach signals), `settingsWhere` for `{settings}`.
