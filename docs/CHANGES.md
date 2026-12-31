@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.210.0 (31 Dec 2026): the greyed mask; Pieces choices
+Mark, 31 Dec 2026: "mask at 60% make this a core standard approach for disabled buttons in the modules", and the Pieces list settled.
+- **Greyed mask:** `ReadableButton.mask(c, g, arc)` paints `FACE` at `MASK_ALPHA` 0.6 over the whole greyed button. It is drawn by `ReadableButton`/`Toggle` when disabled, `PromptKit` buttons when off, `BrowserLook.Flat` when disabled or suppressed, and `FrontDoor.suppress`/`available` (a `MaskBorder` put on and taken off). `ReadableButton.setMasked(false)` keeps the old look: **call it in your 12 Days build only.** Row "Unavailable buttons readable" updated (the 6:1 label floor is replaced; hover must say why). Register `buttons.greyMask` (screen). Buttons that draw a greyed face of their own (not through these) should call `ReadableButton.mask` too.
+- **Pieces choices:** new row (after "Pieces display"): Blocks / Figures / One block, with a number / One block, with strength icons / Labels, detail on hover; the strength-numbers tick applies only to Blocks and Figures; Labels always numbered; leave out what you have no art for; carry each player's choice over; not in a 12 Days build. Register `pieces.choices` (screen). Medieval, Samurai Battles and Neptune drop the number from Labels with the tick off: fix.
+
 ## v0.209.3 (31 Dec 2026): battle back asked at every play level (standards only)
 Mark chose "Every battle back" on a card: row "Battle back or decline" now asks at every play level, Assisted and Full auto included (v0.209.2 had them battle back by themselves).
 
