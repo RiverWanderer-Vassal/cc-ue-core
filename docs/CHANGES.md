@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.202.2 (31 Dec 2026): reactions follow Memoir '44's pattern (standards only)
+Mark, 31 Dec 2026: "just follow the memoir 44 pattern". The reactions row now reads: no question when no card could answer (all copies discarded, unit can't use it); one setting "Only ask when I hold a reaction card" (off by default; in Settings and as a tick on the reaction prompt); no skip buttons; the same at every pause, including answers to the defender's card play. Register item `reactions.skipKeepsCard` reworded.
+- **Games (Medieval, Ancients, Samurai Battles, Neptune):** take out "Stand; skip reactions this turn / until further notice" and More… › Resume reactions (Samurai Battles: the "Pause for reactions" ticks); add the setting with its prompt tick; skip the pause when no card could answer. Napoleonics has no skip; check its own pauses against (1) and (3).
+
 ## v0.202.1 (31 Dec 2026): no flank letters on the boards; no delay on skipped reactions (standards only)
 Mark, 31 Dec 2026: flank reminder letters come off every board (new row "No flank letters on the boards", register screen item `board.noFlankLetters`); and on skipped reactions, "The tell is a given. Do not have a delay." (added to the reactions row).
 - **Games:** Medieval (painting them out), Ancients (faint grey letters), Samurai Battles (blue and red), Neptune (large cream): take them out of the board art. Napoleonics' boards have none.
