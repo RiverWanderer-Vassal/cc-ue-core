@@ -14,7 +14,7 @@ public final class PrivacyWordsTest {
   public static void main(String[] a) throws Exception {
     Function<String, String> keyNames = k -> k.equals("ui.privacy.sum.sold") ? "ui.privacy.sum.dice" : k;   // a tool's slip
     String sum = PrivacyNotice.summaryHtml(keyNames);
-    check(sum.contains("Online dice:") && !sum.contains("ui.privacy.sum.dice") && sum.contains("Nothing about you is ever sold"), "summary falls back to English, never a key name");
+    check(sum.contains("Game data:") && !sum.contains("ui.privacy.sum.dice") && sum.contains("Nothing about you is ever sold"), "summary falls back to English, never a key name");
     check(!PrivacyNotice.withNew(k -> k).apply("ui.about.close").startsWith("ui."), "Close has English");
     List<String> miss = PrivacyNotice.missing(k -> k);
     check(miss.contains("ui.privacy.intro") && !miss.contains("ui.about.close") && !miss.contains("ui.privacy.sum.dice"), "missing lists only keys with no words anywhere: " + miss);
