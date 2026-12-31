@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.199.9 (30 Dec 2026): no "?" on Command cards (core rule)
+Mark, 31 Dec 2026, on Medieval's Tactic cards: "there is no requirement for "?" tips on command cards of any type and such things - where required - are to be placed on the bottom right corner" (core rule). The standards row now says it; register `cards.help` reworded, new screen item `cards.noHelpOnCommand`.
+- **Games:** no "?" on any Command card (Tactic, Leadership, Scout and the like); a special card's "?" (Tactician, Dragon) only with core `CardHelp`, at the bottom right. Napoleonics (Tactician cards only), Samurai Battles (Dragon cards only, CardHelp), Ancients and Neptune (none) already meet it. Medieval: take the top-right coin off its Tactic, Leadership and Scout cards.
+
 ## v0.199.8 (30 Dec 2026): the game-over window never repeats the heading
 - The log's closing line is left out when it says the same words as the heading, punctuation and case aside (Ancients showed "Carthaginian wins the battle!" under "Carthaginian wins the battle").
 - **Games:** bump; give `GameOver.Host.finish()` so the first line says how the last banner came.
