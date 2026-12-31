@@ -43,6 +43,34 @@ public class PieceSizesTest {
       System.out.println("   " + w + ": unit " + p.unit + " leader " + p.leader + " marker " + p.marker);
     }
     System.out.println("places worked out in " + (System.currentTimeMillis() - t0) + " ms");
+    // the Labels view's own sizes (Mark, 31 Dec 2026, 22:29): foot 24 mm, mounted 25.5 mm, the rest in proportion
+    check(Math.abs(PieceSizes.Kind.FOOT.labelW() - 24) < 1e-9 && Math.abs(PieceSizes.Kind.MOUNTED.labelW() - 25.5) < 1e-9, "Labels: foot 24 mm, mounted 25.5 mm");
+    check(Math.abs(PieceSizes.Kind.WIDE.labelW() - 26 * 25.5 / 21) < 1e-9 && Math.abs(PieceSizes.Kind.WIDE.labelH() - 25.5) < 1e-9, "Labels: artillery as tall as cavalry, wider in proportion");
+    check(Math.abs(PieceSizes.Kind.LEADER.labelH() - 26 * 25.5 / 21) < 1e-9 && Math.abs(PieceSizes.Kind.FOOT_LEADER.labelW() - 24) < 1e-9, "Labels: a Leader with the mounted, a foot Leader with the foot");
+    for (PieceSizes.Kind u : units) for (PieceSizes.Kind l : leaders) {
+      PieceSizes.Places p = PieceSizes.labelPlaces(u, l);
+      double mk = PieceSizes.Kind.MARKER.wMm;
+      double[][] boxes = { { p.unit.getX(), p.unit.getY(), u.labelW(), u.labelH() }, { p.leader.getX(), p.leader.getY(), l.labelW(), l.labelH() }, { p.marker.getX(), p.marker.getY(), mk, mk } };
+      boolean in = true;
+      for (double[] b : boxes) for (int sx = -1; sx <= 1; sx += 2) for (int sy = -1; sy <= 1; sy += 2)
+        if (PieceSizes.margin(b[0] + sx * b[2] / 2, b[1] + sy * b[3] / 2) < PieceSizes.EDGE_MM - 1e-6) in = false;
+      String w = "Labels sizes, " + u + " with " + l;
+      check(in, w + ": all inside the hex, 1 mm clear");
+      double ov = PieceSizes.overlap(p.leader.getX(), p.leader.getY(), l.labelW(), l.labelH(), p.unit.getX(), p.unit.getY(), u.labelW(), u.labelH());
+      double shows = 1 - ov / (l.labelW() * l.labelH());
+      check(ov > 0 && shows <= PieceSizes.LABEL_LEADER_SHOWS + 0.01 && shows >= (u == PieceSizes.Kind.LARGE ? 0.25 : 0.55), w + ": the Leader closer in, " + Math.round(shows * 100) + "% shows");
+      check(PieceSizes.overlap(p.marker.getX(), p.marker.getY(), mk, mk, p.unit.getX(), p.unit.getY(), u.labelW(), u.labelH()) == 0, w + ": the marker never over the unit");
+    }
+    // the unit's code: one size on every label
+    BufferedImage ci = new BufferedImage(400, 200, BufferedImage.TYPE_INT_ARGB);
+    int[] chs = new int[2]; String[] codes = { "LN", "GHC" };
+    for (int i = 0; i < 2; i++) {
+      Graphics2D gg = ci.createGraphics(); gg.setComposite(AlphaComposite.Clear); gg.fillRect(0, 0, 400, 200); gg.setComposite(AlphaComposite.SrcOver);
+      PieceSizes.codeMm(gg, codes[i], 200, 100, 10); gg.dispose();
+      int y0 = 200, y1 = 0; for (int y = 0; y < 200; y++) for (int x = 0; x < 400; x++) { Color c = new Color(ci.getRGB(x, y), true); if (c.getAlpha() > 200 && c.getRed() < 40) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+      chs[i] = y1 - y0 + 1;
+    }
+    check(Math.abs(chs[0] - 57) <= 2 && Math.abs(chs[0] - chs[1]) <= 2, "the code's capitals 5.7 mm high on every label, round letters a hair over (" + chs[0] + ", " + chs[1] + " at 10 units a mm)");
     check(PieceSizes.alone().distance(0, 0) == 0, "a unit alone stands in the middle");
     // a framed square sticker: its frame redrawn at the unit's width, the portrait filling the rest
     BufferedImage sq = new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB);

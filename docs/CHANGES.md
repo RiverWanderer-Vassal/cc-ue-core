@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.215.0 (31 Dec 2026): Labels view: bigger labels, the unit code like the strength number
+Mark, 31 Dec 2026, 22:29: "fix that label formatting approach. make it core and roll out to all modules. Cav is standard for cav (medium blocks), inf for foot (small blocks). others are in proportion to the relative block sizes." New in `PieceSizes`: `Kind.labelW()`/`labelH()` (foot 24 mm, mounted 25.5 mm, the rest in proportion: a Leader with the mounted, Samurai Battles' foot Leader with the foot; `LABEL_FOOT_MM`, `LABEL_MOUNTED_MM`), `labelPlaces(unit, leader)` (the places at those sizes, the Leader closer in, at most `LABEL_LEADER_SHOWS` 75% of him showing, all 1 mm inside the hex; worked out in the background with the rest), `codeMm(g, code, cx, cy, unitsPerMm)` (the code, LN, HC..., in the numeral's form, capitals `CODE_MM` 5.7 mm high on every label). Register `labels.sizes`, `labels.code` (code). Test `PieceSizesTest`. The mounted size (25.5 mm, which keeps a Leader and marker inside the hex) waits for Mark's pick against the proof's 29.3 mm; a change is one constant. **Games:** in the **Labels** view only, size each label by `labelW`/`labelH`, place unit, Leader and marker by `labelPlaces`, and draw the unit's code with `codeMm` centred on the label's top band (or where your label shows its type, if it has no band), in place of any boxed or printed code; strength stays `numeralMm`. One block and Blocks unchanged. No tilted 3D in Labels or One block. Owe `labels.sizes` and `labels.code` until done. A 12 Days build keeps its look.
+
 ## v0.214.1 (31 Dec 2026): standards for the card manifest button (code in v0.214.0)
 The code below shipped in v0.214.0; its row, register line and this entry follow here. Bump to v0.214.1.
 
