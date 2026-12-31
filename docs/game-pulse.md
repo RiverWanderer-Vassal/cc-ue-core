@@ -1,68 +1,68 @@
 # Game pulse
 
-Last run: 2026-12-30 05:46 UTC. Made by `tools/game-pulse.sh`; the table is the baseline for the next run.
+Last run: 2026-12-31 05:46 UTC. Made by `tools/game-pulse.sh`; the table is the baseline for the next run.
 
 | Repo | main | Previous pulse |
 |---|---|---|
-| ccnapoleonics-ue | `ff1926f` | `b6fde92` |
-| ccancients-ue | `5264b49` | `63f11fa` |
-| ccmedieval-ue | `4570789` | `3a365d8` |
-| ccsamuraibattles-ue | `ed09dba` | `e1acbad` |
+| ccnapoleonics-ue | `a7bd61c` | `ff1926f` |
+| ccancients-ue | `0cd3793` | `5264b49` |
+| ccmedieval-ue | `6b482bb` | `4570789` |
+| ccsamuraibattles-ue | `187b71f` | `ed09dba` |
 
 ## ccnapoleonics-ue
 
-**Commits:** 54
+**Commits:** 48
 
-- `ff1926f` 30 Dec 02:08 Core v0.169.0: Leader names stay beside their own star on the GMT-style setup sheets (#346)
-- `9e4807f` 30 Dec 01:49 Core v0.168.0: tournament privacy line in 11 languages (for the games with tournaments; not shown in Napoleonics) (#345)
-- `6adafe3` 30 Dec 01:20 Core v0.167.0: Quick setup's no-lessons texts in 11 languages (for the games without lessons); first-run items owed (#344)
-- `d570acb` 30 Dec 01:19 0.1.523 alpha: fixes since 0.1.522 (#343)
-- `6d8ac18` 30 Dec 01:14 Help and Tools from core ModuleMenus (core v0.166.1) (#342)
-- `fd85c4d` 30 Dec 01:00 Core v0.163.0: the build checks core's register of standards (tools/standards_check.py); one item owed (hand order) (#341)
-- `5f64bd7` 30 Dec 00:55 Core v0.162.0: Leader names never cover a unit code on the setup sheets (52 sheets); tournament parts not shown yet (#340)
-- `3286c5f` 30 Dec 00:31 Privacy full details and start-button note: online dice said once (#339)
-- `a4c2060` 30 Dec 00:29 Core v0.160.0: setup sheets drawn by core SheetMap (#338)
-- `edf75d3` 30 Dec 00:09 Core v0.159.2: no Quick setup share note; Online dice tip; privacy dice line (#337)
-- `995ac5d` 30 Dec 00:00 Core v0.159.0: tilted blocks stand through core StandingBlocks (#336)
-- `2cd322c` 29 Dec 22:36 Core v0.158.0: Chat first in the Window menu, F4 shows the chat (#335)
-- `062c671` 29 Dec 21:40 Core v0.157.0: browser map switches and pieces list from core (#334)
-- `c91d8e3` 29 Dec 21:33 Player aids on core's AidViewer (core v0.156.0) (#333)
-- `4b60376` 29 Dec 21:23 Core v0.155.0 ("Varrobot" in core's English) (#332)
-- `cd52e15` 29 Dec 21:12 Core v0.154.0: GameTimes/LogTimes, Coach, TourPhases from core (#331)
-- `618e7fa` 29 Dec 21:09 Test: lone Leader or ignoring, the player's choice (#330)
-- `1a7d25f` 29 Dec 21:06 Test: a retreat onto a lone Leader stops there with no block lost (#329)
-- `f9e848a` 29 Dec 20:56 Retreat flags: voluntary extra ignores are asked (#328)
-- `cdaa903` 29 Dec 20:33 Core v0.152.0; new games follow Mark's retreat flags rule (FEWEST_IGNORE) (#327)
-- `89f1878` 29 Dec 20:23 Core v0.151.0; "Online dice" in place of Secure dice / Fair Play / secure server (#326)
-- `2aeee08` 29 Dec 17:49 Core v0.149.0: one shadow per unit's figures, very faint figure-on-figure edge (#325)
-- `7eddeb3` 29 Dec 17:42 Core v0.148.0: Play in your language on core LanguageRow (#324)
-- `1d50e6e` 29 Dec 17:39 Core v0.147.0: flares on core Flares (#323)
-- `1c32322` 29 Dec 17:35 Core v0.146.0: First battle path on core StartHere (#322)
-- `2aad12c` 29 Dec 17:31 Core v0.145.0: Offer and Join on core OfferChannel and OfferScreen (#321)
-- `843810a` 29 Dec 17:27 Core v0.144.0: rule tags and the FAQ block from core RuleTags (#320)
-- `33f9699` 29 Dec 17:22 Core v0.143.0: random side and click-through ask core PlayFlow (#319)
-- `38a616d` 29 Dec 17:18 Core v0.142.0: dice already seen from core DiceSeen (#318)
-- `b02d762` 29 Dec 17:15 Core v0.141.0: graphics card details from core (#317)
-- `6ef60b6` 29 Dec 17:12 Core v0.140.0: choices beside the unit, left-hand answers and Window menu from core (#316)
-- `fbfad01` 29 Dec 17:07 Core v0.139.0: side-bar objective icons and hover levels from core (#315)
-- `636c3a0` 29 Dec 17:02 Core v0.138.0; a click on an edge banner opens its side's track (#314)
-- `beb0d6a` 29 Dec 16:32 Core v0.134.0: edge banners laid out by core EdgeBanners (#313)
-- `3707b9f` 29 Dec 16:28 Core v0.133.0: side bar and film counts from core CountIcons (#312)
-- `b477b8d` 29 Dec 16:23 Core v0.132.0: dice on the battlefield from core DiceLanding (#311)
-- `bff2b95` 29 Dec 16:09 Core v0.131.0: Rules OFF strip and off-the-battlefield palette from core (#310)
-- `6232fa2` 29 Dec 16:05 Core v0.130.0: Labels and v5 counters drawn with core's PieceLook (#309)
-- `b2f2134` 29 Dec 16:01 Core v0.129.0: unit-state outlines from core (ccue.ui.UnitStates) (#308)
-- `6a52cd3` 29 Dec 15:57 Core v0.128.0: What I've changed from core (#307)
+- `a7bd61c` 31 Dec 03:50 Core v0.202.0: dice on the battlefield take a press only on the dice or caption (#394)
+- `c1c043a` 31 Dec 02:01 Core v0.201.0: the game-over window says what fell (11 languages) (#393)
+- `b5cfb29` 31 Dec 01:38 Core v0.200.0; the hand window's fit is core CardSizes.winFit (no change in play) (#392)
+- `fe59336` 30 Dec 23:28 Cards that name a kind of unit need a section with some; none on the battlefield orders 1 unit, Force March in Epic too (new games) (#391)
+- `b5660bd` 30 Dec 22:35 A square's flags against cavalry can never be ignored, also when it attacks or battles back (new games) (#390)
+- `27fff99` 30 Dec 21:28 Core v0.199.7: the game-over window keeps a sensible width (#389)
+- `dc9fa4e` 30 Dec 20:51 Core v0.199.6: readable chosen play tile, Mac build tools (#388)
+- `f8e5c06` 30 Dec 20:37 Figures: Leader of Honor oval lower beside an attached Leader (#387)
+- `f3ae3fb` 30 Dec 20:11 Figures: a Leader of Honor's gilt oval portrait at his upper left (#386)
+- `4bc4155` 30 Dec 20:04 Leader name plates inside the Leader's own hex (core v0.199.3) (#385)
+- `688de8b` 30 Dec 19:53 One strength numeral size (Blocks too), Leader names off by default on plates (core v0.199.1) (#384)
+- `19f10ba` 30 Dec 18:36 Counters: labels fill the block less 1 mm all round, no outline (core v0.198.0) (#383)
+- `ab1ea4a` 30 Dec 18:08 Unit type names centred in their strip, every type and nation (TypeStrip) (#382)
+- `01afc88` 30 Dec 17:45 Numeral in Labels/Counters, disc in Blocks/Figures; edge and Banner track follow the view (core v0.197.1) (#381)
+- `49858ba` 30 Dec 17:29 Strength: the small black disc everywhere (core v0.196.0) (#380)
+- `04a7d02` 30 Dec 17:06 Labels and Counters: GMT sizes, Leader behind on the right (core v0.195.0) (#379)
+- `e350c71` 30 Dec 16:32 Army names on bands outside the board (Mark's choice) (#378)
+- `277a882` 30 Dec 15:59 One set of Match tie-breaks for both players, told before the start (#377)
+- `aba7342` 30 Dec 15:13 Repo tools from core v0.193.2 (shared file mac-build.sh): no window tests on the Mac's screen (#376)
+- `0069ec6` 30 Dec 15:10 Repo tools from core v0.193.1 (shared files: vassal-lib.sh, mac-build.sh, deliver.sh) (#375)
+- `95dc7b8` 30 Dec 14:47 standards-owed: browser.playModes now passes (core PlayModes adopted in #368) (#374)
+- `1a80918` 30 Dec 14:34 Labels and Counters at the shared sizes, Medieval's numeral (core v0.192.0 PieceSizes) (#373)
+- `266ea63` 30 Dec 14:28 Core v0.193.0: the chat's standard minimise button; Quick setup lessons fix (#372)
+- `efbecd8` 30 Dec 14:20 Battle browser: "How do you want to play?" tiles and the GMT box (#368)
+- `3a34014` 30 Dec 14:12 The chat only during a game, with a minimise button (for core v0.191.0) (#371)
+- `ff0ed50` 30 Dec 14:10 Module description in the CCN form, without "Ultimate Edition" (#370)
+- `91691a0` 30 Dec 14:09 Match tie-breaks say that they are, accepted ones the default (#369)
+- `7ab573a` 30 Dec 13:45 Core v0.187.0: browser page buttons under the tour buttons when that saves height (#367)
+- `55221a5` 30 Dec 13:31 Core v0.186.0: the browser's middle column through core BrowserColumn (no change) (#366)
+- `6f1819f` 30 Dec 13:20 Core v0.185.0: commandsandcolors.net privacy section, greyed prompt buttons readable (#365)
+- `4fbfd1a` 30 Dec 13:16 Privacy notice: name commandsandcolors.net (Log result and tournament sign-up page reads) (#364)
+- `3b30baf` 30 Dec 13:16 Core v0.183.0: double-click ends a phase whenever the side can act next (Mark, 30 Dec 2026) (#363)
+- `bcf80a5` 30 Dec 13:11 Core v0.182.0: the Tactician "?" through core CardHelp (no change) (#362)
+- `355e858` 30 Dec 12:51 Core v0.180.1: hand window title and band, Back/Reset and double-click through core (#361)
+- `dc96cba` 30 Dec 11:57 Core v0.179.0: card sizes and the true-size scale from core CardSizes / TrueSize (no change) (#360)
+- `fc0a165` 30 Dec 11:32 Core v0.178.0: the browser's map split through core BrowserMapFit (Napoleonics' own rule, moved to core; no change) (#358)
+- `8de2801` 30 Dec 11:28 Log result on the game-over window (core v0.177.2), full build only (#359)
+- `39f6bb3` 30 Dec 11:18 Privacy notice: complaints come to us first, acknowledged within 30 days (#357)
+- `28d032f` 30 Dec 11:13 Core v0.176.0 (no change in play) (#356)
+- `e4b7351` 30 Dec 11:10 Core v0.175.1 (no change in play) (#355)
 
 **Shared or candidate files changed** (port to core or note in docs/seeding.md):
 - engine/src/ccnue/engine/Game.java
+- engine/src/ccnue/engine/RandomPlayer.java
 - engine/src/ccnue/engine/Scenario.java
 - tools/dev_build.sh
 - tools/i18n/da.json
 - tools/i18n/de.json
 - tools/i18n/en.json
 - tools/i18n/es.json
-- tools/i18n/fallback_exempt.txt
 - tools/i18n/fr.json
 - tools/i18n/it.json
 - tools/i18n/ja.json
@@ -71,23 +71,20 @@ Last run: 2026-12-30 05:46 UTC. Made by `tools/game-pulse.sh`; the table is the 
 - tools/i18n/pl.json
 - tools/i18n/zh.json
 - tools/package.sh
-- vassal/src/ccnue/ui/BattleNotes.java
+- vassal/src/ccnue/ui/Art.java
 - vassal/src/ccnue/ui/BoardCanvas.java
 - vassal/src/ccnue/ui/GamePanel.java
-- vassal/src/ccnue/ui/Magnifier.java
-- vassal/src/ccnue/ui/PlayerAids.java
-- vassal/src/ccnue/ui/RuleBook.java
 - vassal/src/ccnue/ui/ScenarioBrowser.java
-- vassal/src/ccnue/ui/Tour.java
 - vassal/src/ccnue/ui/ViewOptions.java
-- vassal/src/ccnue/vassal/AutoLog.java
-- vassal/src/ccnue/vassal/BugReports.java
 
 **Commits on main not from a pull request** (docs/workflow.md):
 - none
 
 **Repo standard** (`tools/align-repo.sh --check` on the local clone):
 - CLAUDE.md: cc-ue-core core section block out of date
+- tools/vassal-lib.sh differs
+- tools/mac-build.sh differs
+- tools/deliver.sh differs
 - tools/standards_check.py differs
 - tools/release_guide.py differs
 - tools/release_guide_core.md differs
@@ -97,110 +94,110 @@ Last run: 2026-12-30 05:46 UTC. Made by `tools/game-pulse.sh`; the table is the 
 
 ```
 Next build - Offer a battle to v4 players
-* Offer and Join (Mark, 28 Dec 2026: "Build Offer and Join ... for v4 generally")
-- The battle browser's Where row has Offer beside Here, Real-time and Turn-based, when you have the classic v4 module
-  (or Epic v4, for two-player Epic battles) and the battle has a set-up in it. Start Game opens the Offer screen: the
-  battle goes up on every place ticked there (now: a room for v4 players on the Vassal server), the first opponent to
-  arrive takes it and the offer is withdrawn everywhere else. Untick a place to withdraw it there; your ticks are
-  remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
+* A unit beside the dice takes its own click (found in Neptune, 31 Dec 2026)
+- With dice on the battlefield, a click or drag on a unit near them, between the dice and their caption, moved or cleared
+  the dice instead. Now only the dice and their caption take it.
 
+* The game-over window says what fell (Mark, 31 Dec 2026: "what fell?")
+- When the last banner came from a plain attack, or from a turn of several banners, the line under the heading now names
+  the unit lost first ("The last to fall was a French Foot Artillery unit. It fell to a British Light Infantry unit in
+  melee."), in every language.
+
+* A card that names a kind of unit needs a section with some (Mark, 30 Dec 2026)
+- Force March, Bayonet Charge, Bombard, Cavalry Charge, Fire and Hold and Leadership can never be played to a section
+  with none of the units (or Leaders) they name while you have some elsewhere on the battlefield, by the bots included.
+  In Epic and Grand Battles such a card cannot be paired with one that takes its only section, nor played by a
+  commander, or on one of two boards, without them; the game says why.
+- With none of them on the battlefield at all the card orders 1 unit of your choice, Force March now in Epic and Grand
+  Battles too. New games only; games already begun play on as they were.
+
+* A square's flags against cavalry can never be ignored (Mark, 30 Dec 2026)
+- Every flag an infantry unit in square rolls against cavalry is now a bounce flag, also when the square attacks or
+  battles back; until now only when it battled first. A Leader with the cavalry cannot ignore it (4th edition rules).
+  New games only; games already begun play on as they were.
+
+* The game-over window keeps a sensible width (Mark, 30 Dec 2026: "how on earth did we end up with such a wide
+  (default??) window")
 ```
 
 ## ccancients-ue
 
-**Commits:** 64
+**Commits:** 67
 
-- `5264b49` 30 Dec 02:09 AI notebook sources for 0.1.358 (#83)
-- `9f158a4` 30 Dec 02:07 0.1.358: tournaments in the battle browser (core v0.168.0) (#82)
-- `477afc5` 30 Dec 01:56 0.1.357: Confirmed rolls option (#81)
-- `4f91cdf` 30 Dec 01:32 0.1.356: first run one window at a time; Start here starts the battle (core v0.167.0) (#80)
-- `531d4af` 30 Dec 01:23 CCA 0.1.355: Help and Tools from core, Help › Submit (#79)
-- `6052ec3` 30 Dec 01:15 CCA 0.1.354: core v0.166.0, standards register, Real-time wording (#78)
-- `828b925` 30 Dec 01:00 CCA 0.1.353: a cleaner first run (review fixes) (#77)
-- `4b37aa1` 30 Dec 00:38 0.1.352: set-up sheets printed as GMT does; privacy wording (#76)
-- `b85c700` 30 Dec 00:24 0.1.351: leader standards beside or behind; Community special rules translated (#75)
-- `e332676` 30 Dec 00:23 Module lessons: informal address in German, Spanish and Korean (#74)
-- `18e282d` 30 Dec 00:14 AI notebook sources for 0.1.350 (#73)
-- `52fdec7` 30 Dec 00:13 0.1.350: blocks standing on the tilted battlefield (#72)
-- `936067c` 30 Dec 00:06 Rule lessons in 10 languages (rules-01..13, cards-01..04) (#71)
-- `bc07eeb` 29 Dec 23:45 tools/i18n/scen.py: licence header names Ancients, not Medieval (#70)
-- `6e28e77` 29 Dec 22:41 0.1.349: Window › Chat and F4; core map buttons and pieces list (#69)
-- `3d48a3a` 29 Dec 22:26 0.1.348: Light Barbarian Chariot 1 Flag on the expansion cards (#68)
-- `71a4689` 29 Dec 22:19 0.1.347: tutorial course Using the module; expansion aids corrected (#67)
-- `21107af` 29 Dec 21:44 Lessons in the player's language, as CCN UE (#66)
-- `ae9d62e` 29 Dec 21:36 0.1.346: player aids as whole, sharp sheets (core v0.156.0 AidViewer) (#65)
-- `0867ffa` 29 Dec 21:30 Player aids: GMT's 2018 Reference card (4 pages) and Terrain chart at 300 dpi (#64)
-- `4f7c692` 29 Dec 21:26 CCA 0.1.345: review games (from CCN #464) and BotReview (#63)
-- `7ef0413` 29 Dec 21:20 Varrobot in sentence case in every player text (Mark, 29 Dec 2026) (#62)
-- `a3fe348` 29 Dec 21:19 CCA 0.1.344: river exceptions in the tours (two-phase step, core TourPhases timing) (#61)
-- `3f112ea` 29 Dec 21:14 CCA 0.1.343: game times in the game's own files (core v0.154.0 GameTimes, tag CCAUEI) (#60)
-- `1484e22` 29 Dec 21:10 Test: hold or retreat onto a lone leader is the player's choice when neither loses blocks (Mark, 29 Dec 2026) (#59)
-- `5fc4892` 29 Dec 21:08 Test: a retreat onto a lone friendly leader ends there with no block lost (Mark, 29 Dec 2026) (#58)
-- `285477b` 29 Dec 20:59 CCA 0.1.342: Quick setup v4 look drives the Classic Vassal look (EarlierModules); core v0.153.0 flags beyond the least are asked (#57)
-- `459021c` 29 Dec 20:55 CCA 0.1.341: Classic Vassal look part 2 (v4.3 Game Options only, Lost Blocks and clocks buttons); game over dice rolled and orders used (#56)
-- `e7de35c` 29 Dec 20:43 CCA 0.1.340: Classic Vassal look (v4.3 toolbar, Card Manifest, Look setting, Ultimate Edition features); core v0.152.0 (#55)
-- `ff9f0c0` 29 Dec 20:42 Merge pull request #54 from RiverWanderer-Vassal/claude/ai-notebook-0.1.339
-- `fc9f137` 29 Dec 20:33 AI notebook sources refreshed for 0.1.339 (no module change)
-- `043c939` 29 Dec 20:28 CCA 0.1.339: core v0.151.1 (Privacy window fallbacks, online dice English); package.sh builds from a path with spaces (#53)
-- `f9b26b6` 29 Dec 20:24 CCA 0.1.338: plain words for online dice (no Fair Play, secured or server in player text) (#52)
-- `bd577d2` 29 Dec 20:19 0.1.337: Watch a classic v4.3 room; Privacy in every language (#51)
-- `26b985d` 29 Dec 19:09 Merge pull request #49 from RiverWanderer-Vassal/claude/ai-notebook-sources
-- `977a50b` 29 Dec 18:57 0.1.336: Balance from commandsandcolors.net, video choices, Varrobot's badge (#50)
-- `a759598` 29 Dec 18:53 AI notebook sources (tools/ai_module_sources.py, docs/ai-notebook), no module change
-- `769cd6d` 29 Dec 18:26 0.1.335: pieces your way, tour in step (from Medieval) (#48)
-- `c6ac071` 29 Dec 18:08 0.1.334: Start here (core v0.146.0/v0.150.0 StartHere), core synced to v0.150.0 (#47)
-- `a95352b` 29 Dec 17:56 0.1.333: Play in your language (core v0.148.0), figure shadows (core v0.149.0), bot comment kind (#46)
+- `0cd3793` 31 Dec 03:55 AI notebook sources for 0.1.388 (#151)
+- `7d09adf` 31 Dec 03:54 0.1.388: dice on the battlefield take a press only on the dice (core v0.202.0) (#150)
+- `58a6c73` 31 Dec 03:17 AI notebook sources for 0.1.387 (#149)
+- `b8f6edf` 31 Dec 03:16 0.1.387: skipping reactions keeps First Strike (core v0.201.1) (#148)
+- `3b946d0` 31 Dec 02:06 AI notebook sources for 0.1.386 (#147)
+- `7075755` 31 Dec 02:05 0.1.386: game-over window says what fell (core v0.201.0) (#146)
+- `5c7c963` 31 Dec 01:40 0.1.385: core v0.200.0 (hand window fit from core) (#145)
+- `7a1e6ec` 30 Dec 23:16 AI notebook sources for 0.1.384 (#144)
+- `cc4e09d` 30 Dec 23:14 0.1.384: Leadership cards always offer 'order one unit of your choice' (#143)
+- `0a6f594` 30 Dec 23:07 0.1.383: "order 1 unit" counts the whole battlefield (Mark's ruling) (#142)
+- `92d3caf` 30 Dec 22:02 AI notebook sources for 0.1.382 (#141)
+- `e6b805e` 30 Dec 22:01 0.1.382: no shadows in the flat views (#140)
+- `88198cb` 30 Dec 21:43 AI notebook sources for 0.1.381 (#139)
+- `d3c1be2` 30 Dec 21:42 0.1.381: game-over window says how the battle was won (core v0.199.8) (#138)
+- `0ac7760` 30 Dec 21:32 AI notebook sources for 0.1.380 (#137)
+- `7d9fbef` 30 Dec 21:31 0.1.380: game-over window at a sensible width (core v0.199.7) (#136)
+- `8a360c4` 30 Dec 20:55 AI notebook sources for 0.1.379 (#135)
+- `54ca6e1` 30 Dec 20:54 0.1.379: buttons back under the battle log; chosen play tile reads on a Mac (core v0.199.6) (#134)
+- `b52210f` 30 Dec 20:15 AI notebook sources for 0.1.378 (#133)
+- `3b93ec5` 30 Dec 20:14 0.1.378: Leader name plates inside his hex, Leader blocks placed at their own width (core v0.199.3) (#132)
+- `95aef26` 30 Dec 19:55 AI notebook sources for 0.1.377 (#131)
+- `f64a726` 30 Dec 19:54 0.1.377: Leaders on their own blocks, one strength size, Leader name plates (core v0.199.0) (#130)
+- `a387589` 30 Dec 19:14 AI notebook sources for 0.1.376 (#129)
+- `5b49103` 30 Dec 19:13 0.1.376: Blocks view pictures fill each block less 1 mm, no outline (core v0.198.1) (#128)
+- `ea4ad12` 30 Dec 18:44 AI notebook sources for 0.1.375 (#127)
+- `9cea643` 30 Dec 18:43 0.1.375: One block pictures fill the face less 1 mm, no outline (core v0.198.0) (#126)
+- `06e787f` 30 Dec 17:51 AI notebook sources for 0.1.374 (#125)
+- `279b9ab` 30 Dec 17:50 0.1.374: Labels and One block keep the numeral; edge and Banner track follow the view (core v0.197.1) (#124)
+- `ab54c0d` 30 Dec 17:34 AI notebook sources for 0.1.373 (#123)
+- `6f0dd8b` 30 Dec 17:33 0.1.373: the strength is the small black disc everywhere (core v0.196.0) (#122)
+- `bd8eb54` 30 Dec 17:19 AI notebook sources for 0.1.372 (#121)
+- `c34c1ca` 30 Dec 17:18 0.1.372: GMT block sizes with the Leader behind; standard at the apex; one set of Match tie-breaks (#120)
+- `690a27b` 30 Dec 17:14 Figures: the Leader's standard in the centre at the hex's apex, behind the figures (#119)
+- `091916e` 30 Dec 17:11 Labels and One block: GMT block sizes, Leader behind his unit on the right (core v0.195.0) (#118)
+- `1d498dd` 30 Dec 15:59 One set of Match tie-breaks for both players, told before the start (#117)
+- `49ffe34` 30 Dec 15:14 Align repo tools with core v0.193.2 (mac-build.sh: no load check on the Mac's screen unless MAC_SCREEN_TESTS=1). Shared files. (#116)
+- `744a451` 30 Dec 15:11 Align repo tools with core v0.193.1 (vassal-lib skips VASSAL BigMac; deliver.sh puts the source bundle in <game>/src). Shared files. (#115)
+- `71ed28e` 30 Dec 14:38 AI notebook sources for 0.1.371 (#114)
+- `a8ba4cd` 30 Dec 14:35 0.1.371: One block and Labels at the shared sizes, tall Leader blocks, Medieval's numeral (core v0.193.0) (#113)
+- `b175919` 30 Dec 14:24 0.1.370: fix crash with the hand in the main window; chat only in a game; tie-breaks named (#112)
 
 **Shared or candidate files changed** (port to core or note in docs/seeding.md):
-- engine/src/ccaue/engine/Action.java
-- engine/src/ccaue/engine/Decision.java
 - engine/src/ccaue/engine/Game.java
-- engine/src/ccaue/engine/Overrides.java
-- engine/src/ccaue/engine/Text.java
+- engine/src/ccaue/engine/RandomPlayer.java
 - harness/CCAHarness.java
-- tools/dev_build.sh
-- tools/i18n/GLOSSARY.md
-- tools/i18n/README.md
-- tools/i18n/check.py
-- tools/i18n/check_coverage.py
+- harness/ccaue/ui/ClickPlay.java
+- module/CREDITS.txt
+- module/buildFile.xml
 - tools/i18n/da.json
 - tools/i18n/de.json
 - tools/i18n/en.json
 - tools/i18n/es.json
-- tools/i18n/fallback_exempt.txt
 - tools/i18n/fr.json
-- tools/i18n/i18nlib.py
 - tools/i18n/it.json
 - tools/i18n/ja.json
 - tools/i18n/ko.json
-- tools/i18n/lessons.py
 - tools/i18n/nl.json
 - tools/i18n/pl.json
-- tools/i18n/scen.py
-- tools/i18n/sync.py
-- tools/i18n/write_props.py
 - tools/i18n/zh.json
 - tools/package.sh
-- vassal/src/ccaue/ui/Art.java
-- vassal/src/ccaue/ui/BattleNotes.java
 - vassal/src/ccaue/ui/BoardCanvas.java
-- vassal/src/ccaue/ui/Controller.java
 - vassal/src/ccaue/ui/GamePanel.java
-- vassal/src/ccaue/ui/I18n.java
-- vassal/src/ccaue/ui/PlayerAids.java
 - vassal/src/ccaue/ui/ScenarioBrowser.java
-- vassal/src/ccaue/ui/Scenarios.java
-- vassal/src/ccaue/ui/Sounds.java
-- vassal/src/ccaue/ui/Tour.java
 - vassal/src/ccaue/ui/ViewOptions.java
-- vassal/src/ccaue/vassal/AutoLog.java
-- vassal/src/ccaue/vassal/BugReports.java
+- vassal/src/ccaue/vassal/Tours.java
 
 **Commits on main not from a pull request** (docs/workflow.md):
 - none
 
 **Repo standard** (`tools/align-repo.sh --check` on the local clone):
 - CLAUDE.md: cc-ue-core core section block out of date
+- tools/vassal-lib.sh differs
+- tools/mac-build.sh differs
+- tools/deliver.sh differs
 - tools/standards_check.py differs
 - tools/release_guide_core.md differs
 - tools/core-drift-check.sh differs
@@ -208,154 +205,80 @@ Next build - Offer a battle to v4 players
 **Latest changelog entry:**
 
 ```
-Commands & Colors: Ancients - Ultimate Edition - change log
+Commands & Colors: Ancients - Ultimate Edition for Vassal - change log
 
 ```
 
 ## ccmedieval-ue
 
-**Commits:** 131
+**Commits:** 66
 
-- `4570789` 30 Dec 02:22 AI notebook sources for 0.0.121 (#139)
-- `b52f264` 30 Dec 02:22 0.0.121 changelog (#138)
-- `2f156c2` 30 Dec 02:15 Owed standard diceEffect.core: ring only the dice that took effect (option) (#137)
-- `66d9b0a` 30 Dec 02:11 Owed standards stride.core, unitStates.core, stats.tab (#136)
-- `4a031b8` 30 Dec 02:06 Owed standard versions.record: games record made-with and oldest version that can play them (#135)
-- `6745937` 30 Dec 02:02 Owed standard handOrder.core: hands sorted by core HandOrder (not in Power of Three) (#134)
-- `1831bf6` 30 Dec 01:58 Owed standards endTurnCue.core (finish buttons count units left) and credits.core (ScrollingCredits) (#133)
-- `fb1ec52` 30 Dec 01:53 Core v0.168.0; launch.fit (window fits the page) and handLayout.words owed standards (#132)
-- `e420b8b` 30 Dec 01:48 AI notebook sources for 0.0.120 (#131)
-- `2c293f7` 30 Dec 01:47 0.0.120: Battle Bonus only when it applies, one first run, core menus, 5 owed standards (#130)
-- `25ddb1a` 30 Dec 01:41 Help and Tools from core ModuleMenus (#129)
-- `94d9c4a` 30 Dec 01:35 Core v0.167.0: one first run, Start here starts the battle, starters by rule, no lessons (#128)
-- `6563ca9` 30 Dec 01:29 Battle Bonus / Shower Shooting buttons only when a battle they fit is possible (Combat.bonusApplies); a chosen bonus that stops fitting is dropped (#127)
-- `dd69259` 30 Dec 01:23 AI notebook sources for 0.0.119 (#126)
-- `1583c08` 30 Dec 01:22 0.0.119: smoother first battle, year column, King Henry's hex and crown, core v0.166.0 (#125)
-- `28cbff2` 30 Dec 01:11 Core v0.165.0: tournament name found again on any computer, checks by itself; ccnetAsk corrected in 11 languages; menus.core owed (core register) (#124)
-- `c0a78e7` 30 Dec 01:05 Core v0.164.0: tournaments only under Group by › 🏆 Tournament (no line under other groupings), opens at the player's round; core v0.163.0 standards check in dev_build/package with standards-owed.txt (shared tools/standards_check.py) (#123)
-- `4fe889d` 30 Dec 00:54 Solo play: CDG Solo System and Power of Three (#121)
-- `7dcc218` 30 Dec 00:53 Core v0.162.0: tournament player part from core (Players, SignupProof, TournamentBar, TournamentSignIn); CCM keeps log name and forum post (touches the core candidate SignupProof, now moved) (#122)
-- `0cc12cd` 30 Dec 00:48 AI notebook sources for 0.0.118 (#120)
-- `584c8d5` 30 Dec 00:47 0.0.118: GMT view drawn for every battle; privacy wording (#119)
-- `5083c8e` 30 Dec 00:42 Scenario browser: a line for the player's tournaments under the other groupings, opening them under By tournament (#118)
-- `5723a0f` 30 Dec 00:40 By tournament in the scenario browser; round presets locked one by one; tournament and round pages (core v0.161.0) (#117)
-- `1915c19` 30 Dec 00:30 AI notebook sources for 0.0.117 (#116)
-- `e28e2ca` 30 Dec 00:29 Release 0.0.117: Varrobot turn planner, standards beside or behind blocks, crown on the ground, fuller Help (#115)
-- `a83d198` 30 Dec 00:24 Merge pull request #114 from RiverWanderer-Vassal/claude/ccm-turn-planner
-- `3383d8a` 30 Dec 00:15 Varrobot's Standard level is the turn planner; changelog
-- `f214264` 30 Dec 00:15 Planner: sample count per instance; PlannerMatch passivity counts; NoiseCheck
-- `43226c5` 29 Dec 23:45 Varrobot: turn planner (Ancients look-ahead), working game copy, quicker line of sight
-- `68d97b9` 30 Dec 00:14 AI notebook sources for 0.0.116 (#113)
-- `7840525` 30 Dec 00:14 Release 0.0.116: core v0.159.2, no share note, short Online dice tip, new privacy dice line (11 languages) (#112)
-- `9ac0454` 30 Dec 00:09 AI notebook sources for 0.0.115 (#111)
-- `bc2f939` 30 Dec 00:08 Release 0.0.115: blocks standing on the tilted battlefield, core LeaderMark, tournament sign-ups pending (#110)
-- `4062362` 30 Dec 00:03 Tournament sign-ups pending: code found in the forum post = signed up; placeholder pairings never offered as games (#109)
-- `4ab1994` 29 Dec 23:58 AI notebook sources for 0.0.114 (#108)
-- `c1ecd88` 29 Dec 23:57 Release 0.0.114: leaders as standards, bigger Royalty marker, Varrobot named on the army bar (#107)
-- `6b9cb0b` 29 Dec 22:59 Release 0.0.113: sharp Viking and Saxon IA sheets (community) (#106)
-- `62da14d` 29 Dec 22:56 Release 0.0.112: sharp Crusades unit reference sheets (#105)
-- `e6a10f4` 29 Dec 22:43 AI notebook sources for 0.0.111 (#104)
-- `1c44473` 29 Dec 22:42 Release 0.0.111: battle log like Napoleonics, Chat in the Window menu (#103)
+- `6b482bb` 31 Dec 04:00 AI notebook sources for 0.0.147 (#209)
+- `923b006` 31 Dec 03:59 0.0.147: dice on the battlefield take a press only on dice or caption (core v0.202.0); harness DICEPRESS (#208)
+- `d2007ba` 31 Dec 03:10 AI notebook sources for 0.0.146 (#207)
+- `127ae3a` 31 Dec 03:09 0.0.146: First Strike in hand always offered; skip reactions never swallows it (#216) (#206)
+- `fb2afa1` 31 Dec 02:10 AI notebook sources for 0.0.145 (#205)
+- `2f92d69` 31 Dec 02:09 0.0.145: game-over lead-in says what fell (core v0.201.0; EndOfGame.finish as Ancients) (#204)
+- `6a8bd61` 31 Dec 01:45 AI notebook sources for 0.0.144 (#203)
+- `b33f8bc` 31 Dec 01:44 0.0.144: hand window cards fitted to the window (core v0.200.0 CardSizes.winFit) (#202)
+- `a75b85d` 31 Dec 00:49 AI notebook sources for 0.0.143 (#201)
+- `ffcccc7` 31 Dec 00:48 0.0.143: Battle Bonus greyed until a unit that can melee is picked (#200)
+- `11d0e0d` 31 Dec 00:20 AI notebook sources for 0.0.142 (#199)
+- `b6e7d2f` 31 Dec 00:19 0.0.142: hand window button, hand window remembered, no ? on cards (#198)
+- `6351faf` 31 Dec 00:03 AI notebook sources for 0.0.141 (#197)
+- `c9dee9d` 31 Dec 00:02 0.0.141: no flank reminder letters on the battlefield (#196)
+- `34d6e36` 30 Dec 23:28 AI notebook sources for 0.0.140 (#195)
+- `eca5146` 30 Dec 23:27 0.0.140: each command card follows its own printed wording (CARD_OR) (#194)
+- `c81bdf5` 30 Dec 22:01 AI notebook sources for 0.0.139 (#193)
+- `d47c40b` 30 Dec 22:00 Medieval 0.0.139: flat rows step as the mounted file, no flat shadows, game-over finish line (#192)
+- `4aea870` 30 Dec 21:42 AI notebook sources for 0.0.138 (#191)
+- `4230593` 30 Dec 21:42 0.0.138: flat blocks cast their shadow from the back right corner, core v0.199.8 (#190)
+- `dbe2753` 30 Dec 21:32 AI notebook sources for 0.0.137 (#189)
+- `93ce714` 30 Dec 21:31 0.0.137: no block shadows in the flat views, core v0.199.7 (game-over window width), repo tools aligned (#188)
+- `c30e3d4` 30 Dec 20:44 AI notebook sources for 0.0.136 (#187)
+- `103aa00` 30 Dec 20:44 0.0.136: plain blocks in the flat blocks view, Leader portraits fill their block (#186)
+- `9c9bc05` 30 Dec 20:16 AI notebook sources for 0.0.135 (#185)
+- `8e0b3da` 30 Dec 20:15 0.0.135: Leader blocks in the tilted view, mounted file echelon, name plates in his hex (core v0.199.3) (#184)
+- `ad9c0a4` 30 Dec 20:00 AI notebook sources for 0.0.134 (#183)
+- `1e240d1` 30 Dec 19:59 Medieval 0.0.134: Leader blocks in multi-block, numeral at one size, name plates (core v0.199.1) (#182)
+- `be1ca41` 30 Dec 19:14 AI notebook sources for 0.0.133 (#181)
+- `1638d2b` 30 Dec 19:13 Medieval 0.0.133: multi-block labels 1 mm inside the block face, no outline (core v0.198.1) (#180)
+- `caa70a3` 30 Dec 18:44 AI notebook sources for 0.0.132 (#179)
+- `d9857b6` 30 Dec 18:43 Medieval 0.0.132: One block label fills the block less 1 mm, no outline (core v0.198.0) (#178)
+- `c4cc4ac` 30 Dec 17:52 AI notebook sources for 0.0.131 (#177)
+- `cf68449` 30 Dec 17:51 Medieval 0.0.131: numeral back in Labels and One block, disc in blocks views, marker spacing (core v0.197.1) (#176)
+- `a74837b` 30 Dec 17:36 AI notebook sources for 0.0.130 (#175)
+- `08589e3` 30 Dec 17:35 Medieval 0.0.130: strength as the small black disc in every view (core v0.196.0) (#174)
+- `5f1302b` 30 Dec 17:16 AI notebook sources for 0.0.129 (#173)
+- `202c811` 30 Dec 17:15 Medieval 0.0.129: Labels and One block at GMT block sizes, Leader behind his unit (core v0.195.0) (#172)
+- `b78fa80` 30 Dec 15:59 One set of Match tie-breaks for both players, told before the start (#171)
+- `0c18655` 30 Dec 15:39 Varrobot (Medieval): 24 more play-outs for the top two cards when a play-out ends the game (#166)
 
 **Shared or candidate files changed** (port to core or note in docs/seeding.md):
-- engine/src/ccmue/engine/Action.java
-- engine/src/ccmue/engine/Board.java
 - engine/src/ccmue/engine/Decision.java
 - engine/src/ccmue/engine/Game.java
-- engine/src/ccmue/engine/Overrides.java
 - engine/src/ccmue/engine/RandomPlayer.java
-- engine/src/ccmue/engine/Scenario.java
-- engine/src/ccmue/engine/Text.java
-- engine/test/ccmue/engine/Soak.java
 - harness/CCMHarness.java
 - harness/ccmue/ui/ClickPlay.java
 - module/CREDITS.txt
 - module/buildFile.xml
-- tools/dev_build.sh
-- tools/i18n/GLOSSARY.md
-- tools/i18n/README.md
-- tools/i18n/check.py
-- tools/i18n/check_coverage.py
 - tools/i18n/da.json
-- tools/i18n/dangling.py
 - tools/i18n/de.json
 - tools/i18n/en.json
 - tools/i18n/es.json
-- tools/i18n/fallback_exempt.txt
 - tools/i18n/fr.json
-- tools/i18n/i18nlib.py
 - tools/i18n/it.json
 - tools/i18n/ja.json
 - tools/i18n/ko.json
 - tools/i18n/nl.json
 - tools/i18n/pl.json
-- tools/i18n/scen.py
-- tools/i18n/sync.py
-- tools/i18n/write_props.py
 - tools/i18n/zh.json
 - tools/package.sh
-- tools/scen/ccm_to_ue.py
-- tools/scen/manual/Ajnadayn_634.txt
-- tools/scen/manual/BYZ01.txt
-- tools/scen/manual/BYZ04.txt
-- tools/scen/manual/BYZ05.txt
-- tools/scen/manual/BYZ06.txt
-- tools/scen/manual/BYZ07.txt
-- tools/scen/manual/BYZ09.txt
-- tools/scen/manual/Battle_of_Mu_tah_September_629AD.txt
-- tools/scen/manual/Battle_of_Tours_732AD.txt
-- tools/scen/manual/GI03.txt
-- tools/scen/manual/GI04.txt
-- tools/scen/manual/GI06.txt
-- tools/scen/manual/Kleidion_1014_AD.txt
-- tools/scen/manual/Liegnitz_1241.txt
-- tools/scen/manual/MK02.txt
-- tools/scen/manual/MM04.txt
-- tools/scen/manual/MM05.txt
-- tools/scen/manual/MS01.txt
-- tools/scen/manual/MS03.txt
-- tools/scen/manual/MS05.txt
-- tools/scen/manual/MS06.txt
-- tools/scen/manual/Pliska_811_AD.txt
-- tools/scen/manual/VIK01.txt
-- tools/scen/manual/VIK02.txt
-- tools/scen/manual/VIK03.txt
-- tools/scen/manual/VIK04.txt
-- tools/scen/manual/VIK05.txt
-- tools/scen/manual/VIK06.txt
-- tools/scen/manual/VIK07.txt
-- tools/scen/manual/VIK08.txt
-- tools/scen/manual/VIK09.txt
-- tools/scen/manual/VIK10.txt
-- tools/scen/manual/VIK11.txt
-- tools/scen/manual/VIK12.txt
-- tools/scen/manual/VIK13.txt
-- tools/scen/manual/VIK14.txt
-- tools/scen/manual/WOTR08.txt
-- tools/scen/manual/WOTR09.txt
-- tools/scen/manual/WOTR10.txt
-- tools/scen/manual/WOTR11.txt
-- tools/scen/manual/WOTR12.txt
-- tools/scen/manual/WOTR13.txt
-- tools/scen/manual/WOTR14.txt
-- tools/scen/manual/WOTR15.txt
-- tools/scen/manual/WOTR16.txt
-- vassal/src/ccmue/ui/BattleNotes.java
 - vassal/src/ccmue/ui/BoardCanvas.java
-- vassal/src/ccmue/ui/CombatAnim.java
-- vassal/src/ccmue/ui/Controller.java
 - vassal/src/ccmue/ui/GamePanel.java
-- vassal/src/ccmue/ui/LogIcons.java
-- vassal/src/ccmue/ui/Magnifier.java
-- vassal/src/ccmue/ui/MiniAid.java
-- vassal/src/ccmue/ui/PlayerAids.java
 - vassal/src/ccmue/ui/ScenarioBrowser.java
-- vassal/src/ccmue/ui/Scenarios.java
-- vassal/src/ccmue/ui/Sounds.java
 - vassal/src/ccmue/ui/ViewOptions.java
 - vassal/src/ccmue/vassal/AutoLog.java
-- vassal/src/ccmue/vassal/BugReports.java
-- vassal/src/ccmue/vassal/Tours.java
 
 **Commits on main not from a pull request** (docs/workflow.md):
 - none
@@ -363,6 +286,9 @@ Commands & Colors: Ancients - Ultimate Edition - change log
 **Repo standard** (`tools/align-repo.sh --check` on the local clone):
 - CLAUDE.md: cc-ue-core core section block out of date
 - .github/pull_request_template.md differs
+- tools/vassal-lib.sh differs
+- tools/mac-build.sh differs
+- tools/deliver.sh differs
 - tools/standards_check.py differs
 - tools/release_guide_core.md differs
 - tools/core-drift-check.sh differs
@@ -370,105 +296,80 @@ Commands & Colors: Ancients - Ultimate Edition - change log
 **Latest changelog entry:**
 
 ```
-Commands & Colors: Medieval Ultimate Edition - change log
+Commands & Colors: Medieval - Ultimate Edition for Vassal - change log
 
 ```
 
 ## ccsamuraibattles-ue
 
-**Commits:** 62
+**Commits:** 57
 
-- `ed09dba` 30 Dec 02:12 AI notebook sources for 0.0.76 (#76)
-- `570e2e6` 30 Dec 02:12 0.0.76: core v0.169.0, Leader names beside their stars (#75)
-- `365f2d8` 30 Dec 01:55 AI notebook sources for 0.0.75 (#74)
-- `3cb07d8` 30 Dec 01:53 0.0.75: solo play back, one first run, core menus, core v0.168.0 (#73)
-- `9a8697f` 30 Dec 01:25 AI notebook sources for 0.0.74 (#72)
-- `a20c126` 30 Dec 01:24 0.0.74: Statistics, Confirmed rolls, tournaments, core v0.166.1 (#71)
-- `e2e15b7` 30 Dec 01:20 Solo play: CDG Solo System and Power of Three (#70)
-- `c73fdbe` 30 Dec 00:59 0.0.73: Start Screen and browser as in the other Ultimate Editions (#69)
-- `0dbaa37` 30 Dec 00:45 AI notebook sources for 0.0.72 (#68)
-- `a2a9ebb` 30 Dec 00:44 0.0.72: GMT view of every battle in the browser (#67)
-- `8fba9f3` 30 Dec 00:17 0.0.71: blocks standing on the tilted ground, Quick setup note gone, online dice wording (#66)
-- `8b2ca67` 29 Dec 22:47 0.0.70: sharp player aids, browser tours and hover cards, Window › Chat (#65)
-- `f3a1224` 29 Dec 22:16 AI notebook sources for 0.0.69 (#64)
-- `7e0f0b6` 29 Dec 22:14 0.0.69: browser map buttons and Game pieces list (#63)
-- `29e5643` 29 Dec 21:44 0.0.68: dice count on the roll button, whole cards on hover, player aid viewer (#62)
-- `d8d33a9` 29 Dec 21:25 0.0.67: core v0.154.0 (game times, river tour step), Varrobot (#61)
-- `efb8bee` 29 Dec 21:11 AI notebook sources for 0.0.66 (#60)
-- `da8d6c7` 29 Dec 21:08 0.0.66: ask at once for more retreat flags (core v0.153.0) (#59)
-- `415582f` 29 Dec 20:52 AI notebook sources for 0.0.65 (#58)
-- `30d0928` 29 Dec 20:51 LoadCheck: LOADCHECK ART line (images/ only ue_tile/about, art/ count, About picture and box cover load) (#57)
-- `008cb24` 29 Dec 20:49 0.0.65: flags answered only when free; art outside images/ (#56)
-- `a6c79bb` 29 Dec 20:38 AI notebook sources for 0.0.64 (no module change) (#55)
-- `7b13d97` 29 Dec 20:37 0.0.64: core v0.152.0; flags answered by themselves use FlagIgnore.fewest (Mark's rule) (#54)
-- `299a115` 29 Dec 20:30 AI notebook sources for 0.0.63 (no module change) (#53)
-- `607b5fe` 29 Dec 20:29 0.0.63: core v0.151.1 (Privacy fallbacks, Online dice English); plain words and Preferences wording (PRs 50, 51) (#52)
-- `06ef153` 29 Dec 20:24 Settings wording: "Preferences", not "Vassal's Preferences" (5 texts; translations already said Preferences); host gives their address (#51)
-- `94c96d4` 29 Dec 20:22 Plain words: no Fair Play/secure/server in turn-based, Discord sign-in and intro texts (19 keys, all 11 languages, from Medieval 5b68252) (#50)
-- `4254e3f` 29 Dec 20:19 AI notebook sources for 0.0.62 (no module change) (#49)
-- `9e9fcdc` 29 Dec 20:15 0.0.62: Privacy window texts in every language (#48)
-- `5bc6e0d` 29 Dec 19:13 AI notebook sources (tools/ai_module_sources.py, docs/ai-notebook), no module change (#47)
-- `b0aec9e` 29 Dec 18:26 0.0.61: Find an opponent (core OfferScreen/OfferChannel, as CCM OnlineOffer); LobbyHarness offer/offerjoin roles (#46)
-- `61c30ff` 29 Dec 18:16 0.0.60: core v0.150.0 sweep - Start here, scenario FAQ, StepQueue, OffBoardPalette, SharpIcon, Clicks, TextFit, HexLabel, TourHighlight, Workers, ModuleUpdate; Alt+click back to the pointer (#45)
-- `1c20595` 29 Dec 17:55 0.0.59: core v0.149.0; flares, figure-on-figure edges, Play in your language, bot comment kind, battle notes translated (#44)
-- `b909d72` 29 Dec 17:47 0.0.58: touch move, Random side, hand corrections, End turn before the draw, click-through (core PlayFlow) (#43)
-- `b18ca91` 29 Dec 17:26 0.0.57: core v0.143.0; DiceSeen, GraphicsCards (#42)
-- `7bc0fb2` 29 Dec 17:23 Battle notes in the chosen language (paragraph keys scen.<code>.note.N) (#41)
-- `de1e0cf` 29 Dec 17:21 0.0.56: core v0.140.0; objective icons, choices beside the unit, answers left, Window menu (#40)
-- `cc6027d` 29 Dec 17:08 0.0.55: core v0.138.0; Pieces Blocks/Figures/Labels, hover Full/Summary/None, GroupShadow, core dice button (#39)
-- `b61cff0` 29 Dec 16:53 0.0.54: core v0.134.0; Victory Banners along the board edge (core EdgeBanners) (#38)
-- `dcce82e` 29 Dec 16:36 0.0.53: core v0.133.0; core DiceLanding, FlagIgnore, open ground left out of hovers, CountIcons (#37)
+- `187b71f` 31 Dec 03:53 Dice on the battlefield take a press only on a die or caption (core v0.202.0) (#134)
+- `8d10ac6` 31 Dec 03:21 Skip reactions never answers for a card in hand (core v0.201.1) (#133)
+- `57d0b64` 31 Dec 02:13 Core v0.201.0: game-over lead-in names what fell (#132)
+- `905951c` 31 Dec 01:39 Core v0.200.0: hand window fit on core (#131)
+- `ac8a487` 30 Dec 23:09 Tests: Leadership's plain choice and the 'if you have none' fallback (#129)
+- `4c728f4` 30 Dec 22:51 Release 0.0.92: One block view, Japanese film music (#128)
+- `7c7c5ae` 30 Dec 22:50 AI notebook sources for 0.0.91 (#127)
+- `b6cf01a` 30 Dec 22:48 One block view and Japanese film music (#126)
+- `b806e76` 30 Dec 22:04 Release 0.0.91: no flat-view shadows, narrower game-over window (#125)
+- `afc2b13` 30 Dec 21:54 Harness: fixed-button check waits for relayout (#124)
+- `9cf3c97` 30 Dec 21:45 Core v0.199.8: game-over window narrower, names the deciding attack (#123)
+- `085ddd0` 30 Dec 20:52 Release 0.0.90: commands panel under the battle log, core v0.199.6 (#122)
+- `4fedd38` 30 Dec 20:43 Blocks view: foot Leader 2 mm lower (#121)
+- `e0c1fd2` 30 Dec 20:15 Release 0.0.89: foot Leaders closer in, smaller name plates (#120)
+- `5249e4b` 30 Dec 19:58 Release 0.0.88: one strength number size, Leader name plates, Leaders as standards (#119)
+- `b02b057` 30 Dec 19:14 Release 0.0.87: blocks with a 1 mm margin, Leader blocks at GMT size (#118)
+- `a04588a` 30 Dec 18:42 Release 0.0.86: Leader labels fitted, symbols as printed, core v0.198.0 (#117)
+- `72f9aa0` 30 Dec 18:30 Release 0.0.85: Leader symbols as on GMT's Reference Card (#116)
+- `30faaac` 30 Dec 18:17 Release 0.0.84: units edged like their Leaders in Labels (#115)
+- `8a955ed` 30 Dec 17:56 Release 0.0.83 (#114)
+- `5902b97` 30 Dec 17:49 Core v0.197.1: Labels keep their numeral, the disc only in Blocks and Figures (#113)
+- `d565a47` 30 Dec 17:32 Core v0.196.0: the strength is the small black disc everywhere (#112)
+- `1d01960` 30 Dec 17:11 Core v0.195.0: Labels at GMT's block sizes, Leader behind his unit (#111)
+- `ce25728` 30 Dec 15:59 One set of Match tie-breaks for both players, told before the start (#110)
+- `b416fc1` 30 Dec 15:14 Core v0.193.2: mac-build.sh back in line with core (#109)
+- `ce8152f` 30 Dec 15:12 Core v0.193.1: aligned build tools (#108)
+- `447e694` 30 Dec 15:10 AI notebook sources for 0.0.82 (#107)
+- `1fe6f89` 30 Dec 15:09 Help links: Samurai Battles pages, not Ancients (#106)
+- `fe1c9a4` 30 Dec 14:39 Release 0.0.82 (#105)
+- `71b5899` 30 Dec 14:33 Core v0.192.1: Labels at the shared sizes per piece type (#104)
+- `adff7c5` 30 Dec 14:16 Core v0.191.0: play-mode tiles, card window fits the screen, chat only in a game (#102)
+- `c180001` 30 Dec 14:12 Match tie-breaks say that they are, accepted ones the default (#103)
+- `7e10588` 30 Dec 14:10 Module description in the CCN form, without "Ultimate Edition" (#101)
+- `78ae058` 30 Dec 14:04 Settings carry-over: an empty value under the new name no longer hides the old one (#100)
+- `82f384c` 30 Dec 14:01 More than three cards to choose from: one button that opens the pictures (#99)
+- `bdf357a` 30 Dec 13:48 Module name: "Commands & Colors: <game> - Ultimate Edition for Vassal", settings carried over (#97)
+- `3f92ecf` 30 Dec 13:45 Source version 0.0.81; mac-build.sh never runs the load check on the Mac's screen (#98)
+- `bd414b4` 30 Dec 13:40 0.0.81: change log (#96)
+- `eff70e5` 30 Dec 13:39 Dragon card button and "?" help, unit right-click menu, core v0.186.0, browser at narrow widths (#95)
+- `c7ab1a8` 30 Dec 13:16 Privacy notice: name commandsandcolors.net (Log result and tournament sign-up page reads) (#94)
 
 **Shared or candidate files changed** (port to core or note in docs/seeding.md):
-- engine/src/ccsbue/engine/Action.java
-- engine/src/ccsbue/engine/Decision.java
 - engine/src/ccsbue/engine/Game.java
-- engine/src/ccsbue/engine/Overrides.java
-- engine/src/ccsbue/engine/RandomPlayer.java
-- engine/src/ccsbue/engine/Scenario.java
-- engine/src/ccsbue/engine/Text.java
-- engine/test/ccsbue/engine/Soak.java
 - harness/CCSBHarness.java
+- harness/ccsbue/ui/ClickPlay.java
 - module/CREDITS.txt
-- tools/dev_build.sh
-- tools/i18n/GLOSSARY.md
-- tools/i18n/README.md
-- tools/i18n/check.py
-- tools/i18n/check_coverage.py
+- module/buildFile.xml
 - tools/i18n/da.json
 - tools/i18n/de.json
 - tools/i18n/en.json
 - tools/i18n/es.json
-- tools/i18n/fallback_exempt.txt
 - tools/i18n/fr.json
-- tools/i18n/i18nlib.py
 - tools/i18n/it.json
 - tools/i18n/ja.json
 - tools/i18n/ko.json
 - tools/i18n/nl.json
 - tools/i18n/pl.json
-- tools/i18n/scen.py
-- tools/i18n/sync.py
-- tools/i18n/write_props.py
 - tools/i18n/zh.json
 - tools/package.sh
-- vassal/src/ccsbue/ui/Art.java
 - vassal/src/ccsbue/ui/BattleNotes.java
 - vassal/src/ccsbue/ui/BoardCanvas.java
-- vassal/src/ccsbue/ui/CombatAnim.java
 - vassal/src/ccsbue/ui/Controller.java
 - vassal/src/ccsbue/ui/GamePanel.java
-- vassal/src/ccsbue/ui/I18n.java
-- vassal/src/ccsbue/ui/Magnifier.java
-- vassal/src/ccsbue/ui/PlayerAids.java
 - vassal/src/ccsbue/ui/ScenarioBrowser.java
 - vassal/src/ccsbue/ui/Scenarios.java
-- vassal/src/ccsbue/ui/Sounds.java
-- vassal/src/ccsbue/ui/Tour.java
 - vassal/src/ccsbue/ui/ViewOptions.java
-- vassal/src/ccsbue/vassal/AutoLog.java
-- vassal/src/ccsbue/vassal/BugReports.java
-- vassal/src/ccsbue/vassal/Tours.java
 
 **Commits on main not from a pull request** (docs/workflow.md):
 - none
@@ -476,6 +377,9 @@ Commands & Colors: Medieval Ultimate Edition - change log
 **Repo standard** (`tools/align-repo.sh --check` on the local clone):
 - CLAUDE.md: cc-ue-core core section block out of date
 - .github/pull_request_template.md differs
+- tools/vassal-lib.sh differs
+- tools/mac-build.sh differs
+- tools/deliver.sh differs
 - tools/standards_check.py differs
 - tools/release_guide_core.md differs
 - tools/core-drift-check.sh differs
@@ -483,7 +387,13 @@ Commands & Colors: Medieval Ultimate Edition - change log
 **Latest changelog entry:**
 
 ```
-Commands & Colors: Samurai Battles Ultimate Edition - change log
+Commands & Colors: Samurai Battles - Ultimate Edition for Vassal - change log
+
+Next build
+- The hand's own window fits its cards the same way as in the other games (core); nothing looks different.
+- At the end of a game, the closing words now say which unit fell last before saying who took it (core).
+- "Skip reactions" no longer passes on a pause while you hold a card that could answer it (First Strike or a Dragon card): you are asked, and the skip buttons are hidden.
+- Dice on the battlefield take a click only on the dice or their caption: a unit beside or between them gets its own click (core).
 
 ```
 
