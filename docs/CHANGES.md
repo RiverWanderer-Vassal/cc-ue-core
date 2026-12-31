@@ -2,9 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
-## v0.213.0: hidden hands: cards tied to the dice, leaving a seat, lighter watching
+## v0.213.0 (1 Jan 2027): hidden hands: cards tied to the dice, leaving a seat, lighter watching
 Mark, 31 Dec 2026: "Warn and limit now, full fix next" (an early look at one's own next card), "that's ok" (a seat is its account's; Retire hands it on; no take-over of an absent player), "I do want it" (no more reading the whole record every minute). Service 0.6.72; with an older service everything works as before. `docs/fair-play.md` rule 13.
-- `HandService.registerByRoll`, `deal(..., rolls, since, by)`, `Hands.dealSigned(..., rolls, sig)`. **Games:** register new games with it; when it returns true add a start option (`HIDDEN_ROLLS`, with your next version as the oldest that can open it), keep the highest `serviceN()` of the actions as the game goes (where you keep the place), and ask for and check deals with it. A game without the option: rolls -1.
+- `HandService.registerByRoll`, `deal(..., rolls, since, by)`, `Hands.dealSigned(..., rolls, sig)`. **Games:** register new games with it; when it returns true add a start option (`HANDS_ROLLS`, with your next version as the oldest that can open it), keep the highest `serviceN()` of the actions as the game goes (where you keep the place), and ask for and check deals with it. A game without the option: rolls -1.
 - `HandService.release`. **Games:** when a player leaves a seat they hold by their own choice (another side, watching), release it with its key before the new seat is claimed.
 - `HandService.news`, `HandWatch.due`, `.hear`, `.look`, `.since`, `HandService.Deal.news`. **Games:** replace the one-a-minute `HandService.record` with these: ask when `due`, give `hear` each answer and each deal's news, `look` when the game goes on. The deck is in the first news. New finding `SEEN` (the other side's player held this seat before): a window and a log line, as the others.
 
