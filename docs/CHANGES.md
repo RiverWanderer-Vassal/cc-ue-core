@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.210.2 (31 Dec 2026): combat ends by itself (standards only)
+Mark, 31 Dec 2026: "if the combat phase is completely over, don't ask to end it, just move to the Draw & End Turn phase. Back remains possible if some decision is possible to revserve thart does not involve hidden information." Row "Combat ends by itself when it is over" (after "End turn says what is left"); register `combat.endsItself` (screen).
+- **Games:** when no ordered unit can battle and nothing optional is left (cards, tokens, bonuses, questions), skip the Finish combat press and go to the draw; keep Back for decisions that revealed nothing; an "ask before ending the turn" setting still waits; old saves and logs unchanged; not in a 12 Days build.
+
 ## v0.210.1 (31 Dec 2026): terrain a special rule changes (hold lifted)
 Mark approved the terrain-name rule (13:28) and narrowed it (13:30): "rivers made fordable, can just be called fordable river ... unless the special rule goes beyond that simple substition". Row "Terrain a special rule changes is described by that rule" rewritten (three cases: plain swap = the tile's own name; named by the rule = the rule's name + "Plays as <tile>"; effect changed = usual name + "In this battle"). New `ccue.ui.TerrainByRule.of(tile, ruleName, effectChanged, text)` gives the words; `TerrainByRule.EN` (`ui.terrainRule.*`) into every language. Register `terrain.byRule` (screen, reworded), `terrain.byRuleCore` (code). Test `ui/test/ccue/ui/TerrainByRuleTest`.
 - **Games:** each game's list is in project files `terrain-names/summary.md`. Mark the hexes each rule covers with the rule's name (and whether the effect changes), pass them through `TerrainByRule` in hover, prompts, log, tours, reports, films; leave the pieces list alone. Correct any scenario that plays differently from its rule's clear text, as a new-game option. Owe `terrain.byRuleCore` until done. Medieval first.
