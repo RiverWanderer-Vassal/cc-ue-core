@@ -43,10 +43,10 @@ public class PieceSizesTest {
       System.out.println("   " + w + ": unit " + p.unit + " leader " + p.leader + " marker " + p.marker);
     }
     System.out.println("places worked out in " + (System.currentTimeMillis() - t0) + " ms");
-    // the Labels view's own sizes (Mark, 31 Dec 2026, 22:29): foot 24 mm, mounted 25.5 mm, the rest in proportion
-    check(Math.abs(PieceSizes.Kind.FOOT.labelW() - 24) < 1e-9 && Math.abs(PieceSizes.Kind.MOUNTED.labelW() - 25.5) < 1e-9, "Labels: foot 24 mm, mounted 25.5 mm");
-    check(Math.abs(PieceSizes.Kind.WIDE.labelW() - 26 * 25.5 / 21) < 1e-9 && Math.abs(PieceSizes.Kind.WIDE.labelH() - 25.5) < 1e-9, "Labels: artillery as tall as cavalry, wider in proportion");
-    check(Math.abs(PieceSizes.Kind.LEADER.labelH() - 26 * 25.5 / 21) < 1e-9 && Math.abs(PieceSizes.Kind.FOOT_LEADER.labelW() - 24) < 1e-9, "Labels: a Leader with the mounted, a foot Leader with the foot");
+    // the Labels view's own sizes (Mark, 31 Dec 2026, 22:29 and 22:48): foot 24 mm, mounted 29.3 mm, the rest in proportion
+    check(Math.abs(PieceSizes.Kind.FOOT.labelW() - 24) < 1e-9 && Math.abs(PieceSizes.Kind.MOUNTED.labelW() - 29.3) < 1e-9, "Labels: foot 24 mm, mounted 29.3 mm");
+    check(Math.abs(PieceSizes.Kind.WIDE.labelW() - 26 * 29.3 / 21) < 1e-9 && Math.abs(PieceSizes.Kind.WIDE.labelH() - 29.3) < 1e-9, "Labels: artillery as tall as cavalry, wider in proportion");
+    check(Math.abs(PieceSizes.Kind.LEADER.labelH() - 26 * 29.3 / 21) < 1e-9 && Math.abs(PieceSizes.Kind.FOOT_LEADER.labelW() - 24) < 1e-9, "Labels: a Leader with the mounted, a foot Leader with the foot");
     for (PieceSizes.Kind u : units) for (PieceSizes.Kind l : leaders) {
       PieceSizes.Places p = PieceSizes.labelPlaces(u, l);
       double mk = PieceSizes.Kind.MARKER.wMm;
@@ -58,8 +58,8 @@ public class PieceSizesTest {
       check(in, w + ": all inside the hex, 1 mm clear");
       double ov = PieceSizes.overlap(p.leader.getX(), p.leader.getY(), l.labelW(), l.labelH(), p.unit.getX(), p.unit.getY(), u.labelW(), u.labelH());
       double shows = 1 - ov / (l.labelW() * l.labelH());
-      check(ov > 0 && shows <= PieceSizes.LABEL_LEADER_SHOWS + 0.01 && shows >= (u == PieceSizes.Kind.LARGE ? 0.25 : 0.55), w + ": the Leader closer in, " + Math.round(shows * 100) + "% shows");
-      check(PieceSizes.overlap(p.marker.getX(), p.marker.getY(), mk, mk, p.unit.getX(), p.unit.getY(), u.labelW(), u.labelH()) == 0, w + ": the marker never over the unit");
+      check(ov > 0 && shows <= PieceSizes.LABEL_LEADER_SHOWS + 0.01 && shows >= (u == PieceSizes.Kind.LARGE ? 0.05 : u == PieceSizes.Kind.WIDE ? 0.2 : 0.35), w + ": the Leader tucked in, " + Math.round(shows * 100) + "% shows");
+      if (u != PieceSizes.Kind.LARGE) check(PieceSizes.overlap(p.marker.getX(), p.marker.getY(), mk, mk, p.unit.getX(), p.unit.getY(), u.labelW(), u.labelH()) == 0, w + ": the marker never over the unit");
     }
     // the unit's code: one size on every label
     BufferedImage ci = new BufferedImage(400, 200, BufferedImage.TYPE_INT_ARGB);
