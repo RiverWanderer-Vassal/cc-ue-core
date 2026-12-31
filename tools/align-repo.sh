@@ -60,6 +60,10 @@ fi
 for f in mac-build.sh deliver.sh; do   # Mac builds outside iCloud, scratch removed; only finished files into CCUE (docs/workflow.md)
   if ! cmp -s "$T/tools/$f" "tools/$f"; then note "tools/$f differs"; [ -z "$CHECK" ] && { cp "$T/tools/$f" "tools/$f"; chmod +x "tools/$f"; }; fi
 done
+if [ -z "$CHECK" ]; then mkdir -p tools/i18n; fi
+for f in i18n/lessons.py; do   # lesson translations (core ccue.lesson.LessonText; docs/CHANGES.md v0.211.0)
+  if ! cmp -s "$T/tools/$f" "tools/$f"; then note "tools/$f differs"; [ -z "$CHECK" ] && cp "$T/tools/$f" "tools/$f"; fi
+done
 for f in standards_check.py; do   # the build check against core's register of standards (docs/standards-register.md)
   if ! cmp -s "$T/tools/$f" "tools/$f"; then note "tools/$f differs"; [ -z "$CHECK" ] && cp "$T/tools/$f" "tools/$f"; fi
 done
