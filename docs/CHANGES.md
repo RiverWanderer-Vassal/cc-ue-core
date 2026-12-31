@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.208.0 (31 Dec 2026): Unit details with the Shift key
+Mark, 31 Dec 2026, "Build as shown" on the mock-up (small label at rest, full details with Shift, clear of the unit). Register item `pieces.unitDetails`.
+- `ccue.ui.UnitDetails`: `Mode` SHIFT (default) / HOVER / OFF, `full()` (the full details now?), `any()`, `install()` (watches Shift on its own for the whole app, never consumes a key), `listen(Runnable)` (re-show the hover when Shift goes down or up), `used()` (call from the board's press and wheel handlers: Shift-click and Shift+wheel keep their jobs), `place(size, unitCentre, hexR, windowBounds)` (beside the unit's hex and neighbours), `migrateOnce(get, put, oldFullSummaryNone)` (None stays Off, the rest move to With Shift key once), words `EN` (`ui.unitDetails.*`).
+- **All five games:** replace the hover-over-pieces choice (Full / Summary / None, `HoverLevel`) with Unit details (pref `UNIT_DETAILS_MODE`): the small label is the old Summary, the full details the old Full card, placed with `place` when shown for Shift. Same in the bot's turn. Copy `ui.unitDetails.*` into every language. Objective hovers keep their own option.
+
 ## v0.206.3 (31 Dec 2026): an eliminated unit's banner number (standards only)
 Mark, 31 Dec 2026 (Medieval's edge banners showed full strength): the number on an eliminated unit's banner, along the board's edge and on the Banner track, is its strength at the start of the combat that eliminated it, before that combat's hits and any retreat losses. Core draws whatever the game passes (`BannerTrack.Slot.badge`, the edge badge); the rows and docs now say which value. Register item `banners.strengthAtStart`.
 - **Games:** pass that value. Medieval fixed (0.0.154); Napoleonics fixed (it took the blocks before the last loss, too low after retreat losses in the same combat). Ancients, Samurai Battles, Neptune: check.
