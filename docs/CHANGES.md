@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.202.3 (31 Dec 2026): reactions skip only on what the player can see (standards only)
+"No card could answer" counts only what the asked player can already see: their own hand, the discard pile, cards shown face up. Never skip because copies are in the opponent's hand or the deck.
+- **Games:** check your skip test (Neptune found one counting the opponent's hand).
+
 ## v0.202.2 (31 Dec 2026): reactions follow Memoir '44's pattern (standards only)
 Mark, 31 Dec 2026: "just follow the memoir 44 pattern". The reactions row now reads: no question when no card could answer (all copies discarded, unit can't use it); one setting "Only ask when I hold a reaction card" (off by default; in Settings and as a tick on the reaction prompt); no skip buttons; the same at every pause, including answers to the defender's card play. Register item `reactions.skipKeepsCard` reworded.
 - **Games (Medieval, Ancients, Samurai Battles, Neptune):** take out "Stand; skip reactions this turn / until further notice" and More… › Resume reactions (Samurai Battles: the "Pause for reactions" ticks); add the setting with its prompt tick; skip the pause when no card could answer. Napoleonics has no skip; check its own pauses against (1) and (3).
