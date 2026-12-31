@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.205.0 (31 Dec 2026): seven 12 Days features made core (Mark: "all these 8 should be core")
+Mark, 31 Dec 2026, on the list of what Napoleonics gained for 12 Days that the others lacked: "all these 8 should be core and therefore rolled into the other modules". New standards rows and register items (all "screen"): `keys.f8Clocks`, `hover.inWindow`, `battle.whyNot`, `reactions.oneClick`, `lessons.backNext`, `community.notesTab`, `i18n.oneVoice`. The eighth item, the translation review, is the "Translate the other four modules" thread's work (rules in the row).
+- **Code:** `UndoRedo.keys(panel, off, ownWin, comment, holdClocks)`: F8 runs `holdClocks` (PlayerClocks pause/resume, told to the table; a game without clocks says so); the comment moves to Ctrl/Cmd+J and Shift+F8. The old 4-argument `keys` no longer comments on a bare F8. Update your `ui.undo.keys` / comment wording that names F8.
+- **Code:** `Magnifier` draws a card that fits in its window's popup layer (no more blank white boxes on Windows), counts what it shows and paints, and gives `Magnifier.debugLine()` for a report's debug details. Games with their own Magnifier copy (Medieval, Samurai Battles) switch to core's or copy `popupAt`/`InLayer`/`Guarded`.
+- **Games (Ancients, Medieval, Samurai Battles, Neptune):** wire F8/Ctrl+J and the debug line; say why a unit can't battle; one click plays a reaction card; lesson Back/Next and window close; Battle notes tab beside Community rules where you have them. Napoleonics has all seven already (its own copies).
+
 ## v0.204.0 (31 Dec 2026): played cards readable on a laptop, and cleared at a turn's end
 Mark, 31 Dec 2026: played cards "are so hard to read on a laptop. Maybe they need to be much larger?" He picked "about twice today" from pictures at the MacBook's 1283 x 720 window. Also: "played cards should clear from all player screens at a turn end, the bot should pause for 5 seconds before ending a turn if a card is still displayed on any other player screen".
 - `CardSizes.LANDED_R` 3.6 -> 7.56 hex radii, `LANDED_MAX_SHARE` 0.48 -> 0.6, new `LANDED_MIN_PX` 284 and `landedH(hexR, boardH, scale)`: the card is never drawn under 284 px tall on screen. `CardLanding.cardH()` passes `scaleAt(board middle)`. In Play and the hand are unchanged.
