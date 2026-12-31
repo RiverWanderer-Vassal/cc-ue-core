@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.206.2 (31 Dec 2026): terrain a special rule changes is described by that rule (standards only)
+Mark, 31 Dec 2026 (Medieval's town ditch shown as "Fordable River"): new row and register item `terrain.byRule`. Where a scenario's special rule gives hexes a terrain of its own, the hover, terrain tour and any list name them and give the effect as the rule does; other hexes keep their ordinary terrain.
+- **All five games:** check every battle whose special rules change or rename terrain.
+
 ## v0.206.1 (31 Dec 2026): known and unknown cards, the places the five games found (standards only)
 The "Known and unknown cards" row names the further places the five games' checks found: a card shown from a hand, the card a draw-two-keep-one throws away, named or random discards (known); weather/Dragon cards in force and Epic played-card areas (face up); a solo display's face-down cards (unknown to both); published solo fog-of-war rules kept. Records each game's new-game option. Nothing for games to do.
 
