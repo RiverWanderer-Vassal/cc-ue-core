@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.206.3 (31 Dec 2026): an eliminated unit's banner number (standards only)
+Mark, 31 Dec 2026 (Medieval's edge banners showed full strength): the number on an eliminated unit's banner, along the board's edge and on the Banner track, is its strength at the start of the combat that eliminated it, before that combat's hits and any retreat losses. Core draws whatever the game passes (`BannerTrack.Slot.badge`, the edge badge); the rows and docs now say which value. Register item `banners.strengthAtStart`.
+- **Games:** pass that value. Medieval fixed (0.0.154); Napoleonics fixed (it took the blocks before the last loss, too low after retreat losses in the same combat). Ancients, Samurai Battles, Neptune: check.
+
 ## v0.207.0 (31 Dec 2026): the put-away hint on hover; a landed card enlarges when too small to read
 Mark, 31 Dec 2026, yes to the coordinator's proposal: the hint shows below the card when the pointer rests on it, one setting in all five games (On hover, the default / Always / Off), shown for a player's first few cards too; "not forgetting card zoom - in that case the hint goes below the ZOOMed card". Register item `cards.hintOnHover`.
 - `CardLanding.Hint` HOVER / ALWAYS / OFF, static `hint`, `HINT_MODES`, `parseHint`, `HINT_PREF` / `HINT_SEEN_PREF`, `FIRST_CARDS` 3, `hintSeen` / `hintSeenSet` (the game keeps the count across sessions), `fromOldTick(Boolean)`, words `HINT_EN` (`ui.cardHint.*`). The game's `hints()` still turns the hint off.
