@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.216.3 (31 Dec 2026): hidden hands in every format (standard)
+Row "Hidden hands protect every card" now says every format counts: a format where hidden hands are off (Epic, teams, four armies, separate side decks, two boards, scenario card rules) is an open gap, not a pass. No code change. **Games:** list each format left out under "Hidden hands: formats not yet protected" in your docs until closed; `HiddenCardsCheck` covers every format that is on. Known so far: Ancients (Epic, separate side decks, four-army Philippi), Napoleonics (two-board small and four-army, Grand Battle board pairs flagged by `TwoBoards.gg`, Inspired Tacticians, battles with opening cards, redraws or Tactician exchanges).
+
 ## v0.216.2 (31 Dec 2026): hidden hands protect every card (standard)
 Mark, 31 Dec 2026, 23:00 (Samurai Battles): "Yes, protect dragon cards. Core standard should be to protect all cards." New row "Hidden hands protect every card" and register `hands.allCards` (code: your repository has a `HiddenCardsCheck`). No code change. **Games:** with hidden hands on, register every deck whose cards a player may not see (Tactician, Dragon, any other) with the service as well as the Command deck, each extra deck as a second service game tied to the first, as Napoleonics does with its Tactician deck (`HiddenPlay.register`, `HIDDEN_TAC`), behind a new start option so games under way carry on as they are. Write `HiddenCardsCheck`: games with hidden hands through every deck, checked at many points for each player and an observer, live and by email, that no other seat's unseen card is in the save, the log, the commands sent or the screen texts. Owe `hands.allCards` until it passes. A game with no deck beyond the Command cards still writes the check for those.
 
