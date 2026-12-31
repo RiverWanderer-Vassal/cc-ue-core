@@ -39,6 +39,8 @@ public class HandServiceTest {
     check(!w.due(1000 + HandWatch.QUIET_MS, 10) && w.due(1000 + HandWatch.QUIET_MS, 11), "news: asked for again when the game went on for long without any");
     w.hear("{\"news\":{\"upto\":9,\"events\":[{\"kind\":\"revealed\",\"seat\":\"N\",\"detail\":\"card 3\",\"asker\":\"S\",\"k\":3},{\"kind\":\"revealed\",\"seat\":\"N\",\"detail\":\"card 4\",\"asker\":\"S\",\"k\":4}]," + claims, mine, k -> false, 12, 2000);
     f = w.look(mine, k -> k == 4, 13);
+    List<HandWatch.Finding> f2 = w.hear("{\"news\":{\"upto\":9,\"events\":[],\"claims\":[{\"seat\":\"N\",\"pub\":\"PUBN\"},{\"seat\":\"S\",\"pub\":\"PUBS\",\"was\":\"N\"}]}}", mine, k -> true, 13, 2000);
+    check(f2.size() == 1 && f2.get(0).kind == HandWatch.Kind.SEEN && f2.get(0).by.equals("S"), "news: the other player held this seat before " + f2);
     check(w.since() == 9 && f.size() == 1 && f.get(0).k == 3 && w.look(mine, k -> k == 4, 14).isEmpty(), "news: heard once, reported when the game has gone on without showing the card " + f);
   }
   /** A game whose cards are tied to the dice (service 0.6.72), its light news, and a seat left for someone else. */
@@ -72,6 +74,9 @@ public class HandServiceTest {
     HandService.release(g, "TOP", kt);
     HandService.Claim c = HandService.claim(g, "TOP", kn);
     check(c.held.size() >= 4 && deck.contains(Hands.unlock(kn, c.held.get(0), Hands.context(M, g, c.held.get(0).k, "TOP")).card), "left by its player, it is the next player's, cards and all");
+    HandService.release(g, "BOTTOM", kb); HandService.claim(g, "BOTTOM", kt);   // the player who left TOP takes the other side
+    f = new HandWatch().hear(HandService.news(g, 0), java.util.Collections.singletonMap("TOP", kn.pub), k -> true, 8, 0);
+    check(f.size() == 1 && f.get(0).kind == HandWatch.Kind.SEEN && f.get(0).by.equals("BOTTOM"), "whoever holds it now learns that the other side's player has seen its cards " + f);
   }
   /** A game registered with proof: the module's calls, and what the service refuses. */
   static void proved() throws Exception {

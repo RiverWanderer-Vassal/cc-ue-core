@@ -25,13 +25,14 @@ import java.util.regex.Pattern;
  * when the game has gone on by another action since it was first seen here and still does not show the card.
  */
 public final class HandWatch {
-  public enum Kind { /** Card k of this player's was revealed to seat by, and no action shows it. */ REVEALED, /** Another key holds seat. */ SEAT_TAKEN }
+  public enum Kind { /** Card k of this player's was revealed to seat by, and no action shows it. */ REVEALED, /** Another key holds seat. */ SEAT_TAKEN,
+    /** The player of seat by held this player's seat before leaving it, so has seen its cards (service 0.6.72). */ SEEN }
   public static final class Finding { public final Kind kind; public final String seat, by; public final int k;
     Finding(Kind kind, String seat, String by, int k) { this.kind = kind; this.seat = seat; this.by = by; this.k = k; }
     @Override public String toString() { return kind + " " + seat + " " + by + " " + k; } }
 
   private static final Pattern EVENT = Pattern.compile("\\{\"kind\":\"revealed\",\"seat\":\"([^\"]*)\",\"detail\":\"(?:[^\"\\\\]|\\\\.)*\",\"asker\":\"([^\"]*)\",\"k\":(\\d+)");
-  private static final Pattern CLAIM = Pattern.compile("\\{\"seat\":\"([^\"]*)\",\"pub\":\"([^\"]*)\"");
+  private static final Pattern CLAIM = Pattern.compile("\\{\"seat\":\"([^\"]*)\",\"pub\":\"([^\"]*)\"(?:,\"was\":\"([^\"]*)\")?");
   /** How long a game goes on without news before it is asked for. */
   public static long QUIET_MS = 10 * 60_000L;
   private static final Pattern UPTO = Pattern.compile("\"upto\":(\\d+)");
@@ -84,7 +85,10 @@ public final class HandWatch {
     int c = record.indexOf("\"claims\":["), e = c < 0 ? -1 : record.indexOf(']', c);
     if (e > 0) {
       m = CLAIM.matcher(record.substring(c, e));
-      while (m.find()) if (mine.containsKey(m.group(1)) && !mine.get(m.group(1)).equals(m.group(2)) && told.add("S" + m.group(1) + m.group(2))) out.add(new Finding(Kind.SEAT_TAKEN, m.group(1), "", 0));
+      while (m.find()) {
+        if (mine.containsKey(m.group(1))) { if (!mine.get(m.group(1)).equals(m.group(2)) && told.add("S" + m.group(1) + m.group(2))) out.add(new Finding(Kind.SEAT_TAKEN, m.group(1), "", 0)); }
+        else if (m.group(3) != null) for (String s : m.group(3).split(",")) if (mine.containsKey(s) && told.add("W" + s + m.group(1))) out.add(new Finding(Kind.SEEN, s, m.group(1), 0));
+      }
     }
     return out;
   }
