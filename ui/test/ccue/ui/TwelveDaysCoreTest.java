@@ -6,7 +6,7 @@ import java.awt.image.BufferedImage;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.swing.*;
 
-/** Core v0.205.0, from CCN's 12 Days work (Mark, 31 Dec 2026: "all these 8 should be core"): F8 holds the clocks and
+/** Core v0.206.0, from CCN's 12 Days work (Mark, 31 Dec 2026: "all these 8 should be core"): F8 holds the clocks and
  *  Ctrl/Cmd+J (or Shift+F8) comments (UndoRedo.keys); a hover card that fits its window is drawn in the window's popup
  *  layer, and the report's hover line counts it (Magnifier). Needs a display: xvfb-run -a java ... ccue.ui.TwelveDaysCoreTest */
 public final class TwelveDaysCoreTest {
