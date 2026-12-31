@@ -2,7 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
-## Next release: privacy notice says "game data", 12 months after the end, 90 days
+## v0.212.0 (31 Dec 2026): Discord sign-in for both players, hidden-hands warnings, privacy wording
+**Sign-in (Mark: "make it mandatory", solo aside; service 0.6.71).** `DiceService.newGame(label, solo)`, `FairPlaySignIn.gate`, `.offer`, `.OPTION`. **Games:** pass solo for a solo or computer game; gate Start game and the first action of a two-player game begun with `OPTION`; on a 401 for a seat, `offer` and claim again; a seat refused for want of a sign-in is claimed again when the player signs in later from the menu. New words `ui.signin.twoPlayers`, `ui.signin.notNow` in 11 languages. `docs/fair-play.md` rule 14.
+**Warnings (Mark: "a popup as well as to the log").** `HandWarning.window` and `.line`, `HandWatch.deckMatches`. **Games:** warn with both; a window for both players when a deal leaves a gap, and when the registered deck is not the battle's. Rule 13.
+
+### Privacy notice says "game data", 12 months after the end, 90 days
 Mark, 31 Dec 2026 (service 0.6.69): a game's stored data goes 12 months after the game ends (not after it began), and a quiet by-email game after 90 days (not 60). English in `PrivacyNotice` (`ui.privacy.sum.dice`, `ui.privacy.sum.discord`), `docs/privacy.md`, `docs/rooms.md`. **Games:** nothing to do: `ui.privacy.sum.dice`, `.fair`, `.sum.discord` and `.why` were changed in all five games, in all 11 languages, the same day.
 
 ## v0.211.3 (31 Dec 2026): standards row "A click is never held silently"

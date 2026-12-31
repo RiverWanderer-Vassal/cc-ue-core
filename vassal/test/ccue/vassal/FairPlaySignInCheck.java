@@ -57,6 +57,8 @@ public class FairPlaySignInCheck {
     AccountIdentityTest.link(url, AccountIdentity.serviceSecret(ai.local()), "d");
     ai.refresh(url);
     check(ai.signedIn(), "signed in with Discord");
+    String solo = DiceService.newGame("FairPlaySignInCheck", true);
+    check(solo != null && DiceService.roll(solo, 1, "ab").seed != null, "a solo game needs no sign-in, and rolls");
     String g = DiceService.newGame("FairPlaySignInCheck");
     check(g != null && g.matches("[0-9a-f]{32}"), "signed in, the game starts");
     check(DiceService.roll(g, 1, "a1".repeat(32)).n == 1, "and rolls");
