@@ -36,6 +36,13 @@ public final class DiceLandingTest {
     Rectangle2D c = DiceLanding.caption(gr, "French Line Infantry rolls 3 dice", 250, box, hexes, 600, Color.BLUE, R, 1);
     check(!c.intersects(hexes.get(0).getBounds2D()), "caption above the fight: " + c);
     check(DiceLanding.baseRing(100, 100, 30).getCenterY() > 100, "ring at the base");
+    // a unit between two rolls takes its own press (Neptune, 31 Dec 2026)
+    java.util.List<Rectangle2D> parts = java.util.Arrays.asList(new Rectangle2D.Double(100, 100, 60, 30), new Rectangle2D.Double(100, 135, 140, 14), new Rectangle2D.Double(300, 100, 60, 30));
+    java.awt.geom.Point2D unit = new java.awt.geom.Point2D.Double(230, 115);
+    check(!DiceLanding.pressed(parts, r -> r.contains(unit)), "a unit between two rolls is not the dice");
+    check(DiceLanding.pressed(parts, r -> r.contains(310, 110)), "a die takes the press");
+    check(DiceLanding.pressed(parts, r -> r.contains(200, 140)), "a caption takes the press");
+    check(!DiceLanding.pressed(null, r -> true), "no dice, no press");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
   }
 }

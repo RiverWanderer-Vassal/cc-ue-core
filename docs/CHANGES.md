@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.202.0 (31 Dec 2026): dice on the battlefield take a press only on the dice
+Found by Neptune (0.0.86): one box round every roll on the battlefield caught presses on units beside and between the rolls, so the unit's click or drag was lost and the dice moved or cleared instead. New `DiceLanding.pressed(parts, hitsOne)`: keep each roll's dice (or each die) and each caption as separate parts and test those. "Dice on the battlefield" row says so. DiceLandingTest adds a unit between two rolls.
+- **Games:** Napoleonics fixed (PR to follow). Ancients, Medieval and Samurai Battles (BoardCanvas `cwBounds = all` / `cwHit`): keep the parts and use `pressed`. Neptune fixed its own way in 0.0.86 (`cwParts`): switch to `pressed` at a bump if you like.
+
 ## v0.201.1 (31 Dec 2026): skipping reactions never answers for a card in hand (standards only)
 Mark, 31 Dec 2026, Medieval report 216: "It should be granted automatically whilst First Strike is in hand". New standards row and register screen item `reactions.skipKeepsCard`: a standing skip ("this turn" / "until further notice") auto-answers only when the hand holds no card that could answer the pause; while one is held, the pause is asked and the skip buttons are hidden. No core code.
 - **Games:** Medieval fixed in 0.0.146. Ancients (GamePanel `onlyHidden`/`skip`, First Strike), Neptune (same code, Archers and Reinforced Rams) and Samurai Battles (`skipping()` over Dragon windows and close-combat answers) skip even with the card in hand: add the hand check. Napoleonics has no skip choice.
