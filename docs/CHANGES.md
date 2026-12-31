@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.216.1 (31 Dec 2026): one tag with both v0.216.0 and v0.215.1
+v0.215.1 (Labels mounted 29.3 mm) was merged after v0.216.0 (PlayModes) and holds both, but its number is lower, so a game taking the highest tag got v0.216.0 with the old 25.5 mm. v0.216.1 is the same code as v0.215.1. **Games:** bump to v0.216.1 (or later), not v0.216.0; do what both entries below ask.
+
 ## v0.216.0 (31 Dec 2026): "How do you want to play?" tiles grow to fit their words
 Mark, 31 Dec 2026 (Napoleonics, MacBook): "Against the computer" took two lines and the line under it ("Bernabotte plays the…") was cut off. `PlayModes` now lays its tiles out two to a row with each row as tall as its longer tile needs at the column's real width, so a title or line that wraps (a long word in another language, a larger text size, a narrow column) grows its row instead of being cut. Row "Scenario browser: one question first" says so. `PlayModesTest` checks every tile fits at four widths.
 **Games:** bump; nothing else is needed. A game whose own title is long may still shorten it (Napoleonics: "Against computer", Mark's wording).
