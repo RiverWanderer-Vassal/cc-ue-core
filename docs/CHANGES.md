@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.211.2 (31 Dec 2026): Back never lands on an empty combat step (standards only)
+Mark (Medieval, Fire & Close): Back took back a move and the Finish combat press, leaving him at a ranged combat step with nothing left. Row "Combat ends by itself when it is over": Back and Reset never stop at a combat step with nothing left to do, ranged combat before movement included. **Games:** make the skip part of the last attack's own step (no Finish combat recorded), as a new-game option (Medieval `COMBAT_ENDS`).
+
 ## v0.211.1 (31 Dec 2026): standards row "Lessons on core"
 Row "Lessons on core" for v0.211.0's parts; register `lessons.core` (code; Napoleonics, Ancients, Samurai Battles, the games with lessons). **Games:** owe it until you switch; a 12 Days build keeps its lessons as they are until Mark says.
 
