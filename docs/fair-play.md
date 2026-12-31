@@ -45,7 +45,7 @@ Standard S8. Sources: project docs `claude/ccn-v6-dice-service-handover.md`, `cl
     - **A reshuffle** sends only played or revealed cards back (`HandService.giveBack`); the service checks each against its record.
     - **Teams:** cards are locked to the seat that holds them. In CCA the command cards are the CiC's alone, and teammates do not see them (Mark). A CiC handover re-locks the hand to the new CiC (`relock`, approved by the opposing CiC's seat).
     - **Varrobot** on a playing host's computer is allowed: the Table window says that computer can see Varrobot's cards, and the audit page marks the game.
-    - **Replays during a game** show each viewer only their own cards. **When the game is over** (both armies press End game, `HandService.finish`; or 30 days without activity) the service publishes every card, `HandService.published` fills in the slots, and films, videos, results and test reports work as before.
+    - **Replays during a game** show each viewer only their own cards. **When the game is over** (both armies press End game, `HandService.finish`; nothing else shows them, however long a game is quiet: Mark, 31 Dec 2026) the service publishes every card, `HandService.published` fills in the slots, and films, videos, results and test reports work as before.
     - **If the service cannot be reached** for a draw, the draw is made here as today, the card is left open in the action, and both players are told which cards are open, as with the dice fallback.
     - **The engine** must hold unknown cards in hands and decide everything else on public information, which the standard "no pause that tells the opponent something" already asks.
 
