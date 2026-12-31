@@ -107,3 +107,4 @@ battleBack.decline	Battle back or decline: asked at every battle back (Battle Ba
 buttons.greyMask	Greyed buttons: stone mask at 60% over the whole button, hover says why (core ReadableButton.mask)	screen	A greyed prompt button and a greyed side-panel button: both faded under the same mask, hover gives the reason	v0.210.0
 pieces.choices	Pieces choices: Blocks, Figures, One block with a number, One block with strength icons, Labels; number tick only for Blocks and Figures	screen	Display › Pieces: the five words in order (those with art); strength numbers off: Labels still numbered	v0.210.0
 terrain.byRuleCore	Terrain a special rule changes: words from core TerrainByRule	code	TerrainByRule\.	v0.210.1
+combat.endsItself	Combat ends by itself when it is over (no Finish combat press); Back still takes back what revealed nothing	screen	Attack with the last unit that can battle: once its fight ends the turn moves to the draw with no Finish combat press	v0.210.2
