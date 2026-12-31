@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.210.3 (31 Dec 2026): combat ends by itself: only the Finish combat press is skipped
+Mark: "it doesn't execute anything there however, it just skips the end combat phase button." Row "Combat ends by itself when it is over": arriving at Draw & End Turn never draws or ends the turn by itself; the player still presses it. A game that draws or ends the turn automatically there today: tell the coordinator before changing it.
+
 ## v0.210.2 (31 Dec 2026): combat ends by itself (standards only)
 Mark, 31 Dec 2026: "if the combat phase is completely over, don't ask to end it, just move to the Draw & End Turn phase. Back remains possible if some decision is possible to revserve thart does not involve hidden information." Row "Combat ends by itself when it is over" (after "End turn says what is left"); register `combat.endsItself` (screen).
 - **Games:** when no ordered unit can battle and nothing optional is left (cards, tokens, bonuses, questions), skip the Finish combat press and go to the draw; keep Back for decisions that revealed nothing; an "ask before ending the turn" setting still waits; old saves and logs unchanged; not in a 12 Days build.
