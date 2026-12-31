@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.201.1 (31 Dec 2026): skipping reactions never answers for a card in hand (standards only)
+Mark, 31 Dec 2026, Medieval report 216: "It should be granted automatically whilst First Strike is in hand". New standards row and register screen item `reactions.skipKeepsCard`: a standing skip ("this turn" / "until further notice") auto-answers only when the hand holds no card that could answer the pause; while one is held, the pause is asked and the skip buttons are hidden. No core code.
+- **Games:** Medieval fixed in 0.0.146. Ancients (GamePanel `onlyHidden`/`skip`, First Strike), Neptune (same code, Archers and Reinforced Rams) and Samurai Battles (`skipping()` over Dragon windows and close-combat answers) skip even with the card in hand: add the hand check. Napoleonics has no skip choice.
+
 ## v0.201.0 (31 Dec 2026): the game-over lead-in names what fell
 Mark, 31 Dec 2026, on Napoleonics' "It fell to a British Light Infantry unit in melee.": "what fell?". Since v0.177.0 a plain last attack (Finish.Kind.OTHER) or a storm of banners gave "It fell to ..." with nothing named before it. Now, when Finish.unit is set, those two kinds first say "The last to fall was {1}." / "The last loss was {1}." (new keys `ui.flow.lead.last.1`, `.2`); with nothing named at all, the attack reads "The last blow came from {0}." (`ui.flow.lead.attackOnly`), never "it". GameOverTest covers all three.
 - **Games:** bump, and add the three keys in every language (Napoleonics' tools/i18n has all 11 to copy). Set Finish.unit for OTHER and STORM endings when the last unit lost is known. Medieval's finish() gives only STORM (without unit) and LEADER: give it the unit, and picked off, no retreat and objective, as the other games do.
