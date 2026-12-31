@@ -10,7 +10,7 @@ public class CardLandingTest {
   static int fails;
   static void check(boolean ok, String what) { if (!ok) { fails++; System.out.println("FAIL " + what); } }
 
-  static final class L extends CardLanding<String, CardLanding.Play<String>> {
+  static class L extends CardLanding<String, CardLanding.Play<String>> {
     int rolls = 0; boolean anim = true;
     @Override protected double boardW() { return 1000; }
     @Override protected double boardH() { return 600; }
@@ -70,6 +70,23 @@ public class CardLandingTest {
     // a new turn sends waiting cards off; animation off: nothing moves
     l.anim = false; CardLanding.Play<String> w = new CardLanding.Play<>(card, "TOP", true); w.t0 = CardLanding.clock; l.plays.add(w);
     l.sendOffAll(); check(!l.plays.contains(w), "animation off: a new turn puts it away at once");
+    // the turn's end clears every card, the other player's waiting one and a seen marker card too (Mark, 31 Dec 2026)
+    L o = new L() { @Override protected boolean theirs(String s) { return s.equals("TOP"); } };
+    o.anim = false; long t4 = CardLanding.clock;
+    CardLanding.Play<String> mine = new CardLanding.Play<>(card, "BOTTOM", true), their = new CardLanding.Play<>(card, "TOP", true), mk = new CardLanding.Play<>(card, "TOP", false), set = new CardLanding.Play<>(card, "BOTTOM", false);
+    mine.t0 = their.t0 = mk.t0 = set.t0 = t4; mk.ack = true; mk.pieceId = 2; mk.shrink = true; set.localOpt = "TAC:X"; set.pieceId = 3;
+    o.plays.add(mine); o.plays.add(their); o.plays.add(mk); o.plays.add(set);
+    check(o.showing(s -> s.equals("TOP")) && o.showing(s -> true), "the other player's card is showing");
+    o.sendOffAll();
+    check(!o.plays.contains(mine) && !o.plays.contains(their) && !o.plays.contains(mk), "a turn's end clears every card played: " + o.plays.size());
+    check(o.plays.contains(set), "a card set on a unit and not yet played stays");
+    check(!o.showing(s -> true), "nothing showing after the turn's end");
+    // auto cards count as showing until they have gone
+    o.anim = true; CardLanding.Play<String> au = new CardLanding.Play<>(card, "TOP", true); au.auto = true; au.t0 = t4; o.plays.add(au); o.release(t4);
+    check(au.autoOffAt > 0 && o.showing(s -> s.equals("TOP")), "an auto card held is still showing");
+    CardLanding.clock = au.autoOffAt + 1; o.tick();
+    check(!o.showing(s -> s.equals("TOP")), "gone by itself: no longer showing");
+    CardLanding.clock = t4;
     check(CardLanding.miniRect(new Point2D.Double(0, 0), 75).getWidth() == 27, "mini card size");
     CardLanding.clock = 0;
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");

@@ -33,6 +33,7 @@ public class SeatTest {
   public static void main(String[] args) {
     registry();
     loop();
+    cardWait();
     if (bad == 0) System.out.println("ALL OK"); else { System.out.println(bad + " FAILED"); System.exit(1); }
   }
 
@@ -241,5 +242,38 @@ public class SeatTest {
     cs.tick(); t[0] += 1000; cs.tick(); t[0] += 1000; cs.tick(); w.poll().run(); u.poll().run();
     cs.cancel(); pending.get(2).accept(null);
     check(h.game.h.size() == 5 && !cs.proposing(), "teach: a cancelled step is not played");
+  }
+
+  /** Before the step that ends its turn, the computer waits while its card is still shown, up to CARD_WAIT_MS (Mark, 31 Dec 2026). */
+  static void cardWait() {
+    SeatPlayers.clearForTests(); SeatPlayers.paceMs = 1000; SeatPlayers.sayWhy = () -> false;
+    boolean[] shown = { true };
+    TestHost h = new TestHost() {
+      @Override public boolean endsTurn(Toy g, String a) { return true; }
+      @Override public boolean cardShown(Toy g) { return shown[0]; }
+    };
+    h.seat = toyPlayer("toy-bots").seat("STANDARD");
+    Deque<Runnable> w = new ArrayDeque<>(), u = new ArrayDeque<>(); long[] t = { 0 };
+    ComputerSeat<Toy, String> cs = new ComputerSeat<>(h, w::add, u::add, () -> t[0]);
+    h.game.h.add("START");
+    cs.tick(); t[0] += 1000; cs.tick(); w.poll().run(); u.poll().run();
+    check(h.applied == 0 && cs.waitingForCard(), "waits to end its turn while its card shows");
+    t[0] += 3000; cs.tick(); check(h.applied == 0, "still waiting at 3 s");
+    shown[0] = false; cs.tick(); check(h.applied == 1 && !cs.waitingForCard(), "goes once the card is put away");
+    // never put away: it goes after CARD_WAIT_MS
+    shown[0] = true; h.game.h.add("P2");
+    cs.tick(); t[0] += 1000; cs.tick(); w.poll().run(); u.poll().run();
+    check(h.applied == 1 && cs.waitingForCard(), "waiting again");
+    t[0] += ComputerSeat.CARD_WAIT_MS - 1; cs.tick(); check(h.applied == 1, "not before 5 s");
+    t[0] += 1; cs.tick(); check(h.applied == 2, "ends its turn after 5 s");
+    // put away already: no wait
+    shown[0] = false; h.game.h.add("P4");
+    cs.tick(); t[0] += 1000; cs.tick(); w.poll().run(); u.poll().run();
+    check(h.applied == 3 && !cs.waitingForCard(), "no wait when the card was put away");
+    // an undo while waiting drops the step
+    shown[0] = true; h.game.h.add("P6");
+    t[0] += 1000; cs.tick(); t[0] += 1000; cs.tick(); w.poll().run(); u.poll().run();
+    h.game.h.remove(h.game.h.size() - 1); t[0] += 6000; cs.tick();
+    check(h.applied == 3 && !cs.waitingForCard(), "an undo meanwhile drops it");
   }
 }
