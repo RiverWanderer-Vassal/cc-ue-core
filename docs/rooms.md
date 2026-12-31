@@ -67,7 +67,7 @@ notes the same decision twice.
   games…, the Start Screen's "Your move: N turn-based games", and the count on the module's icon.
 
 ## Timers (service 0.5.1; Mark, 7 Dec 2026)
-- Rooms clear themselves: a room nobody joined goes 7 days after its last activity; any other, playing or finished, 60 days after ("60 days", Mark). Players of an unfinished game linked to Discord get one warning 7 days before. Any change to the room restarts the clock; looking at it does not. Times are service settings (`ROOM_UNJOINED_DAYS`, `ROOM_IDLE_DAYS`, `ROOM_WARN_DAYS`).
+- Rooms clear themselves: a room nobody joined goes 7 days after its last activity; any other, playing or finished, 90 days after (Mark, 31 Dec 2026; 60 before service 0.6.69). Players of an unfinished game linked to Discord are warned 7 days before and again 24 hours before. Any change to the room restarts the clock; looking at it does not. Times are service settings (`ROOM_UNJOINED_DAYS`, `ROOM_IDLE_DAYS`, `ROOM_WARN_DAYS`, `ROOM_LAST_WARN_DAYS`).
 - A removed room answers 410 Gone and can never be reopened; the game's signed dice and deals stay, so the audit page still proves it fair.
 - Move timer, chosen when a Turn-based game starts (1, 3 or 7 days, or none; as Board Game Arena): half way, the player to move gets a Discord reminder; when it runs out the room marks the decision timed out and tells the other players, any of whom may claim the game (`RoomLink.end`), which ends it with that player as winner. Playing on before a claim clears the mark and the clock starts for the next decision.
 - One alarm per room serves Discord notes, the move timer and removal.
