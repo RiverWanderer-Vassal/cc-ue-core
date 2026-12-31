@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.210.1 (31 Dec 2026): terrain a special rule changes (hold lifted)
+Mark approved the terrain-name rule (13:28) and narrowed it (13:30): "rivers made fordable, can just be called fordable river ... unless the special rule goes beyond that simple substition". Row "Terrain a special rule changes is described by that rule" rewritten (three cases: plain swap = the tile's own name; named by the rule = the rule's name + "Plays as <tile>"; effect changed = usual name + "In this battle"). New `ccue.ui.TerrainByRule.of(tile, ruleName, effectChanged, text)` gives the words; `TerrainByRule.EN` (`ui.terrainRule.*`) into every language. Register `terrain.byRule` (screen, reworded), `terrain.byRuleCore` (code). Test `ui/test/ccue/ui/TerrainByRuleTest`.
+- **Games:** each game's list is in project files `terrain-names/summary.md`. Mark the hexes each rule covers with the rule's name (and whether the effect changes), pass them through `TerrainByRule` in hover, prompts, log, tours, reports, films; leave the pieces list alone. Correct any scenario that plays differently from its rule's clear text, as a new-game option. Owe `terrain.byRuleCore` until done. Medieval first.
+
 ## v0.210.0 (31 Dec 2026): the greyed mask; Pieces choices
 Mark, 31 Dec 2026: "mask at 60% make this a core standard approach for disabled buttons in the modules", and the Pieces list settled.
 - **Greyed mask:** `ReadableButton.mask(c, g, arc)` paints `FACE` at `MASK_ALPHA` 0.6 over the whole greyed button. It is drawn by `ReadableButton`/`Toggle` when disabled, `PromptKit` buttons when off, `BrowserLook.Flat` when disabled or suppressed, and `FrontDoor.suppress`/`available` (a `MaskBorder` put on and taken off). `ReadableButton.setMasked(false)` keeps the old look: **call it in your 12 Days build only.** Row "Unavailable buttons readable" updated (the 6:1 label floor is replaced; hover must say why). Register `buttons.greyMask` (screen). Buttons that draw a greyed face of their own (not through these) should call `ReadableButton.mask` too.
