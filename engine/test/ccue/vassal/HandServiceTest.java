@@ -38,6 +38,9 @@ public class HandServiceTest {
     String M = Fair.SERVICE_MODULE = "CCNue", P = Hands.OPENING;
     List<String> deck = new ArrayList<>(); for (int i = 1; i <= 20; i++) deck.add("CARD_" + i);
     List<HandService.Seat> seats = Arrays.asList(new HandService.Seat("TOP", "TOP", false), new HandService.Seat("BOTTOM", "BOTTOM", false), new HandService.Seat("TOP_L", "TOP", false));
+    check(HandWatch.deckMatches("{\"cards\":3,\"deck\":[\"A\",\"A\",\"B\"],\"claims\":[]}", java.util.List.of("A", "B", "A")), "the registered deck is the battle's, in any order");
+    check(!HandWatch.deckMatches("{\"deck\":[\"A\",\"B\",\"B\"]}", java.util.List.of("A", "B", "A")) && !HandWatch.deckMatches("{\"deck\":[\"A\",\"B\"]}", java.util.List.of("A", "B", "A")), "a copy too many or too few is found");
+    check(HandWatch.deckMatches("{\"cards\":3}", java.util.List.of("A")), "an older service's record says nothing about the deck");
     final String g0 = DiceService.newGame("hand service test");
     check(refused(426, () -> { HandService.register(g0, deck, seats); return null; }), "a C&C UE game without proof is refused");
     String g = DiceService.newGame("hand service test"), st = HandService.newStarter();
