@@ -86,3 +86,4 @@ tools.underLog	The commands panel at the foot of the side column, under the batt
 cards.noHelpOnCommand	No "?" help mark on any Command card (Tactic, Leadership, Scout included)	screen	Hand: Command cards show no "?"; a special card's "?" sits at its bottom right	v0.199.9
 hand.windowFit	The hand's own window scales its cards as it is resized (core CardSizes.winFit)	screen	Hand in its own window: drag the window larger and smaller; the cards grow and shrink with it, in rows when that makes them larger	v0.200.0
 reactions.skipKeepsCard	A standing "skip reactions" never answers for a reaction card in hand	screen	Reaction pause after "skip reactions": with First Strike (or the game's reaction card) in hand the pause is still asked	v0.201.1
+board.noFlankLetters	No flank reminder letters on the boards	screen	Battlefield: no large L/R flank letters at the board edges, in every scenario	v0.202.1

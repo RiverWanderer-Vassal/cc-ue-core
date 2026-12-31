@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.202.1 (31 Dec 2026): no flank letters on the boards; no delay on skipped reactions (standards only)
+Mark, 31 Dec 2026: flank reminder letters come off every board (new row "No flank letters on the boards", register screen item `board.noFlankLetters`); and on skipped reactions, "The tell is a given. Do not have a delay." (added to the reactions row).
+- **Games:** Medieval (painting them out), Ancients (faint grey letters), Samurai Battles (blue and red), Neptune (large cream): take them out of the board art. Napoleonics' boards have none.
+
 ## v0.202.0 (31 Dec 2026): dice on the battlefield take a press only on the dice
 Found by Neptune (0.0.86): one box round every roll on the battlefield caught presses on units beside and between the rolls, so the unit's click or drag was lost and the dice moved or cleared instead. New `DiceLanding.pressed(parts, hitsOne)`: keep each roll's dice (or each die) and each caption as separate parts and test those. "Dice on the battlefield" row says so. DiceLandingTest adds a unit between two rolls.
 - **Games:** Napoleonics fixed (PR to follow). Ancients, Medieval and Samurai Battles (BoardCanvas `cwBounds = all` / `cwHit`): keep the parts and use `pressed`. Neptune fixed its own way in 0.0.86 (`cwParts`): switch to `pressed` at a bump if you like.
