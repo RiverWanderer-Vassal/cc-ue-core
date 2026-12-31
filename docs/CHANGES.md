@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.207.0 (31 Dec 2026): the put-away hint on hover; a landed card enlarges when too small to read
+Mark, 31 Dec 2026, yes to the coordinator's proposal: the hint shows below the card when the pointer rests on it, one setting in all five games (On hover, the default / Always / Off), shown for a player's first few cards too; "not forgetting card zoom - in that case the hint goes below the ZOOMed card". Register item `cards.hintOnHover`.
+- `CardLanding.Hint` HOVER / ALWAYS / OFF, static `hint`, `HINT_MODES`, `parseHint`, `HINT_PREF` / `HINT_SEEN_PREF`, `FIRST_CARDS` 3, `hintSeen` / `hintSeenSet` (the game keeps the count across sessions), `fromOldTick(Boolean)`, words `HINT_EN` (`ui.cardHint.*`). The game's `hints()` still turns the hint off.
+- `CardLanding.pointer(Point)`: the game passes every pointer move over the battlefield (null on exit). `hovered()` is the card under it. With Enlarge cards on hover (`CardZoom.enlarge`), a hovered landed card drawn too small to read is painted enlarged over its place (`paintZoom`), with the hint below the enlarged card.
+- **All five games:** call `landing.pointer(e.getPoint())` from the battlefield's mouse moves and `pointer(null)` on exit. Replace the hint tick with the three-way choice (pref `CARD_HINT_MODE`), carrying an old "off" over once with `fromOldTick`. Keep the seen count in a pref (`CARD_HINT_SEEN`) through `hintSeen`/`hintSeenSet`. Copy `ui.cardHint.*` into every language. Medieval, Samurai Battles and Neptune have no hint setting yet: add the choice.
+
 ## v0.206.3 (31 Dec 2026): the put-away hint never covers its card (first tagged v0.205.1 by mistake: that tag sits after v0.206.2 and holds the same code)
 Mark, 31 Dec 2026, Medieval tilted: "stop obscuring the card with the hint". In the tilted view the caption under (or over) a landed card was anchored upright at a point of its own, so the foreshortened board closed the 6-unit gap and the caption rode over the card's title. `CardLanding.caption` now draws in the card's own upright frame (anchored at the card's centre, as `drawCard`), and new `captionRect` puts it on the other side when its side would leave the board. Marker cards' caption too. CardLandingTest checks it.
 - **Games:** nothing to do unless you override `caption` (none known); take it with your next bump.
