@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.215.0 (31 Dec 2026): "How do you want to play?" tiles grow to fit their words
+Mark, 31 Dec 2026 (Napoleonics, MacBook): "Against the computer" took two lines and the line under it ("Bernabotte plays the…") was cut off. `PlayModes` now lays its tiles out two to a row with each row as tall as its longer tile needs at the column's real width, so a title or line that wraps (a long word in another language, a larger text size, a narrow column) grows its row instead of being cut. Row "Scenario browser: one question first" says so. `PlayModesTest` checks every tile fits at four widths.
+**Games:** bump; nothing else is needed. A game whose own title is long may still shorten it (Napoleonics: "Against computer", Mark's wording).
+
 ## v0.214.1 (31 Dec 2026): standards for the card manifest button (code in v0.214.0)
 The code below shipped in v0.214.0; its row, register line and this entry follow here. Bump to v0.214.1.
 
