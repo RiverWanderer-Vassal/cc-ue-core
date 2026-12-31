@@ -32,6 +32,56 @@ public class HandServiceTest {
     check(w.check(r, mine, k -> k == 4, 12).isEmpty(), "watch: once");
     f = w.check(r.replace("PUBN", "OTHER"), mine, k -> true, 13);
     check(f.size() == 1 && f.get(0).kind == HandWatch.Kind.SEAT_TAKEN && f.get(0).seat.equals("N"), "watch: another key on this player's seat is reported " + f);
+    // news instead of the whole record: heard once, looked at again as the game goes on, asked for only when quiet
+    w = new HandWatch(); String head = "{\"deck\":[\"A\"],\"news\":{", claims = "\"claims\":[{\"seat\":\"N\",\"pub\":\"PUBN\"}]}}";
+    check(w.due(0, 0) && w.since() == -1, "news: asked for when the game comes up");
+    check(w.hear(head + "\"upto\":7,\"events\":[]," + claims, mine, k -> false, 10, 1000).isEmpty() && w.since() == 7 && !w.due(1000 + HandWatch.QUIET_MS - 1, 20), "news: nothing yet, and not asked for again soon");
+    check(!w.due(1000 + HandWatch.QUIET_MS, 10) && w.due(1000 + HandWatch.QUIET_MS, 11), "news: asked for again when the game went on for long without any");
+    w.hear("{\"news\":{\"upto\":9,\"events\":[{\"kind\":\"revealed\",\"seat\":\"N\",\"detail\":\"card 3\",\"asker\":\"S\",\"k\":3},{\"kind\":\"revealed\",\"seat\":\"N\",\"detail\":\"card 4\",\"asker\":\"S\",\"k\":4}]," + claims, mine, k -> false, 12, 2000);
+    f = w.look(mine, k -> k == 4, 13);
+    List<HandWatch.Finding> f2 = w.hear("{\"news\":{\"upto\":9,\"events\":[],\"claims\":[{\"seat\":\"N\",\"pub\":\"PUBN\"},{\"seat\":\"S\",\"pub\":\"PUBS\",\"was\":\"N\"}]}}", mine, k -> true, 13, 2000);
+    check(f2.size() == 1 && f2.get(0).kind == HandWatch.Kind.SEEN && f2.get(0).by.equals("S"), "news: the other player held this seat before " + f2);
+    check(w.since() == 9 && f.size() == 1 && f.get(0).k == 3 && w.look(mine, k -> k == 4, 14).isEmpty(), "news: heard once, reported when the game has gone on without showing the card " + f);
+  }
+  /** An older service answers with the whole record and sends nothing with a deal: asked every minute, as before. */
+  static void older() {
+    HandWatch w = new HandWatch(); w.hear("{\"proof\":true,\"claims\":[],\"events\":[]}", java.util.Collections.singletonMap("N", "PUBN"), k -> false, 1, 0);
+    check(!w.due(59_000, 2) && w.due(60_000, 2) && w.since() == 0, "news: an older service is asked every minute");
+  }
+  /** A game whose cards are tied to the dice (service 0.6.72), its light news, and a seat left for someone else. */
+  static void tied() throws Exception {
+    String M = Fair.SERVICE_MODULE = "CCNue", P = Hands.OPENING;
+    List<String> deck = new ArrayList<>(); for (int i = 1; i <= 40; i++) deck.add("CARD_" + i);
+    List<HandService.Seat> seats = Arrays.asList(new HandService.Seat("TOP", "TOP", false), new HandService.Seat("BOTTOM", "BOTTOM", false));
+    String g = DiceService.newGame("hand service test"), st = HandService.newStarter();
+    if (!HandService.registerByRoll(g, deck, seats, st, null)) { System.out.println("SKIPPED  cards tied to the dice (an older service)"); return; }
+    Hands.SeatKey kt = Hands.seatKey("root of the top player, 32 byte".getBytes(StandardCharsets.UTF_8), M, g), kb = Hands.seatKey("root of the bottom player, 32b.".getBytes(StandardCharsets.UTF_8), M, g), kn = Hands.seatKey("root of a new player, 32 bytes.".getBytes(StandardCharsets.UTF_8), M, g);
+    HandService.claim(g, "TOP", kt); HandService.claim(g, "BOTTOM", kb);
+    HandService.Caller top = HandService.Caller.seat("TOP", kt), bottom = HandService.Caller.seat("BOTTOM", kb);
+    String h = Fair.actionHash("START"), e = Fair.actionHash("END_TURN"), p = Hands.nextPlace(P, "START|");
+    HandService.Deal d1 = HandService.deal(g, P, h, "TOP", 4, "", "", 0, -1, HandService.Caller.starter(st));
+    check(Hands.dealSigned(M, g, d1.d, P, h, "TOP", d1.cards, "", "", 0, d1.sig) && !Hands.dealSigned(M, g, d1.d, P, h, "TOP", d1.cards, "", "", d1.sig) && d1.news == null, "a deal signed with its roll, and no other way");
+    check(refused(409, () -> HandService.deal(g, p, e, "TOP", 3, "1", "", 1, -1, top)), "no deal after a roll not made yet");
+    DiceService.roll(g, 1, Fair.actionHash("a")); DiceService.roll(g, 2, Fair.actionHash("b"));
+    HandService.Deal early = HandService.deal(g, Hands.nextPlace(p, "peek"), e, "TOP", 3, "1", "", 1, -1, top), real = HandService.deal(g, p, e, "TOP", 3, "1", "", 2, -1, top);
+    List<String> a = new ArrayList<>(), b = new ArrayList<>();
+    for (Hands.Slot s : early.cards) a.add(Hands.unlock(kt, s, Hands.context(M, g, s.k, "TOP")).card);
+    for (Hands.Slot s : real.cards) b.add(Hands.unlock(kt, s, Hands.context(M, g, s.k, "TOP")).card);
+    check(!a.equals(b), "cards looked at before the dice are not the ones dealt after them");
+    HandWatch w = new HandWatch(); java.util.Map<String, String> mine = java.util.Collections.singletonMap("TOP", kt.pub);
+    String n = HandService.news(g, 0); w.hear(n, mine, k -> false, 5, 0);
+    check(HandWatch.deckMatches(n, deck) && !HandWatch.deckMatches(n, deck.subList(1, 40)) && w.since() > 0, "the first news has the deck");
+    HandService.reveal(g, d1.cards.get(0).k, h, "a look", bottom);
+    HandService.Deal d = HandService.deal(g, Hands.nextPlace(p, "z"), e, "TOP", 1, "1," + real.d, "", 2, w.since(), top);
+    w.hear(d.news, mine, k -> false, 6, 0); List<HandWatch.Finding> f = w.look(mine, k -> false, 7);
+    check(d.cards.size() == 1 && f.size() == 1 && f.get(0).k == d1.cards.get(0).k, "a deal's reply brings the news of a card shown " + f);
+    check(refused(409, () -> HandService.claim(g, "TOP", kn)) && refused(403, () -> { HandService.release(g, "TOP", kb); return null; }), "a seat can't be taken or given up by someone else");
+    HandService.release(g, "TOP", kt);
+    HandService.Claim c = HandService.claim(g, "TOP", kn);
+    check(c.held.size() >= 4 && deck.contains(Hands.unlock(kn, c.held.get(0), Hands.context(M, g, c.held.get(0).k, "TOP")).card), "left by its player, it is the next player's, cards and all");
+    HandService.release(g, "BOTTOM", kb); HandService.claim(g, "BOTTOM", kt);   // the player who left TOP takes the other side
+    f = new HandWatch().hear(HandService.news(g, 0), java.util.Collections.singletonMap("TOP", kn.pub), k -> true, 8, 0);
+    check(f.size() == 1 && f.get(0).kind == HandWatch.Kind.SEEN && f.get(0).by.equals("BOTTOM"), "whoever holds it now learns that the other side's player has seen its cards " + f);
   }
   /** A game registered with proof: the module's calls, and what the service refuses. */
   static void proved() throws Exception {
@@ -76,9 +126,9 @@ public class HandServiceTest {
     HandService.finish(g, "TOP", kt); check(HandService.finish(g, "BOTTOM", kb), "End game from both: over");
   }
   public static void main(String[] a) throws Exception {
-    watch();
+    watch(); older();
     if (System.getProperty("ccue.diceUrl") == null || System.getProperty("ccue.diceKey") == null) { System.out.println("online part SKIPPED (no -Dccue.diceUrl / -Dccue.diceKey)"); System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED"); if (fails > 0) System.exit(1); return; }
-    proved();
+    proved(); tied();
     Fair.SERVICE_MODULE = "WeimarXE";   // a game registered without proof, as the modules that have not moved over
     String M = Fair.SERVICE_MODULE;
     List<String> deck = Arrays.asList("ORDER_ONE", "ORDER_TWO", "ORDER_THREE", "LEFT_FLANK", "CENTRE", "RIGHT_FLANK", "LEADERSHIP_ANY", "FIRST_STRIKE", "COUNTER_ATTACK", "I_AM_SPARTACUS");
