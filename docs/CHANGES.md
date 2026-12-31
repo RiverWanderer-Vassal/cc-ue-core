@@ -5,6 +5,9 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 ## Next release: privacy notice says "game data", 12 months after the end, 90 days
 Mark, 31 Dec 2026 (service 0.6.69): a game's stored data goes 12 months after the game ends (not after it began), and a quiet by-email game after 90 days (not 60). English in `PrivacyNotice` (`ui.privacy.sum.dice`, `ui.privacy.sum.discord`), `docs/privacy.md`, `docs/rooms.md`. **Games:** nothing to do: `ui.privacy.sum.dice`, `.fair`, `.sum.discord` and `.why` were changed in all five games, in all 11 languages, the same day.
 
+## v0.211.3 (31 Dec 2026): standards row "A click is never held silently"
+Ancients found that a click made while a card was being dealt in a hidden-hands game waited for ever, and every later click queued behind it. The deal's retry never emptied the queue (fixed in Ancients 0.1.397, CCA PR 174). New row, register `clicks.neverHeld` (screen). **Games:** check your act() queue. Empty it after the service's retry and after a refusal, clear it when a deal fails, or refuse clicks while busy with a note, as Napoleonics does (it doesn't have this fault). Samurai Battles, Medieval and Neptune share the design.
+
 ## v0.211.2 (31 Dec 2026): Back never lands on an empty combat step (standards only)
 Mark (Medieval, Fire & Close): Back took back a move and the Finish combat press, leaving him at a ranged combat step with nothing left. Row "Combat ends by itself when it is over": Back and Reset never stop at a combat step with nothing left to do, ranged combat before movement included. **Games:** make the skip part of the last attack's own step (no Finish combat recorded), as a new-game option (Medieval `COMBAT_ENDS`).
 
