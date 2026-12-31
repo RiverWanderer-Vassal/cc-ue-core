@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.208.0 (31 Dec 2026): Unit details with the Shift key
+Mark, 31 Dec 2026, "Build as shown" on the mock-up (small label at rest, full details with Shift, clear of the unit). Register item `pieces.unitDetails`.
+- `ccue.ui.UnitDetails`: `Mode` SHIFT (default) / HOVER / OFF, `full()` (the full details now?), `any()`, `install()` (watches Shift on its own for the whole app, never consumes a key), `listen(Runnable)` (re-show the hover when Shift goes down or up), `used()` (call from the board's press and wheel handlers: Shift-click and Shift+wheel keep their jobs), `place(size, unitCentre, hexR, windowBounds)` (beside the unit's hex and neighbours), `migrateOnce(get, put, oldFullSummaryNone)` (None stays Off, the rest move to With Shift key once), words `EN` (`ui.unitDetails.*`).
+- **All five games:** replace the hover-over-pieces choice (Full / Summary / None, `HoverLevel`) with Unit details (pref `UNIT_DETAILS_MODE`): the small label is the old Summary, the full details the old Full card, placed with `place` when shown for Shift. Same in the bot's turn. Copy `ui.unitDetails.*` into every language. Objective hovers keep their own option.
+
 ## v0.207.0 (31 Dec 2026): the put-away hint on hover; a landed card enlarges when too small to read
 Mark, 31 Dec 2026, yes to the coordinator's proposal: the hint shows below the card when the pointer rests on it, one setting in all five games (On hover, the default / Always / Off), shown for a player's first few cards too; "not forgetting card zoom - in that case the hint goes below the ZOOMed card". Register item `cards.hintOnHover`.
 - `CardLanding.Hint` HOVER / ALWAYS / OFF, static `hint`, `HINT_MODES`, `parseHint`, `HINT_PREF` / `HINT_SEEN_PREF`, `FIRST_CARDS` 3, `hintSeen` / `hintSeenSet` (the game keeps the count across sessions), `fromOldTick(Boolean)`, words `HINT_EN` (`ui.cardHint.*`). The game's `hints()` still turns the hint off.
