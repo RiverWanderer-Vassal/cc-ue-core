@@ -103,3 +103,4 @@ banners.strengthAtStart	An eliminated unit's banner shows its strength at the st
 manifest.core	Card manifest: deck, card, each copy's place in colour; unseen copies read Hidden (core CardManifest)	code	CardManifest\b	v0.209.1
 manifest.walk	Card manifest: an opponent's hand and the deck both read Hidden	screen	Open the Card manifest mid-game: no line names a card in the other player's hand	v0.209.1
 classicLook.core	Classic Vassal look setting, filter and Quick setup bridge (core ClassicLook)	code	ClassicLook\.	v0.209.1	ccnue,ccaue,ccmue,ccsbue
+battleBack.decline	Battle back or decline: asked at every battle back (Battle Back (+1 die) / Battle Back / Decline), new games only	screen	Attack a unit that can battle back at Standard: the three buttons show, Decline is red, nothing is rolled until one is pressed	v0.209.2
