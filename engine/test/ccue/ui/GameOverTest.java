@@ -107,6 +107,14 @@ public class GameOverTest {
     f.chance = 5.0 / 16; check(GameOver.overModel(go).sub().contains("about one chance in 3"), "about one chance in 3");
     f.chance = 0.9; check(GameOver.overModel(go).sub().matches("(?s).*(overwhelming attack|no escaping it): Lancastrian Longbowmen.*"), "overwhelming");
     f.chance = 0.6; check(GameOver.overModel(go).sub().contains("It fell to Lancastrian Longbowmen."), "plain attack");
+    // Mark, 31 Dec 2026, on "It fell to a British Light Infantry unit in melee.": "what fell?"
+    GameOver.Finish ot = new GameOver.Finish(GameOver.Finish.Kind.OTHER); ot.unit = "a French Foot Artillery unit"; ot.attackers = "a British Light Infantry unit in melee"; ot.chance = 0.6; h.fin = ot;
+    sub = GameOver.overModel(go).sub();
+    check(sub.matches("(?s).*(The last to fall was|The last loss was) a French Foot Artillery unit\\. It fell to a British Light Infantry unit in melee\\..*"), "plain last attack names what fell: " + sub);
+    GameOver.Finish st = new GameOver.Finish(GameOver.Finish.Kind.STORM); st.banners = 3; st.unit = "a French Foot Artillery unit"; st.attackers = "a British Light Infantry unit in melee"; st.chance = 0.6; h.fin = st;
+    sub = GameOver.overModel(go).sub(); check(sub.contains("a French Foot Artillery unit.") && sub.indexOf("Foot Artillery") < sub.indexOf("It fell to"), "storm names what fell before it: " + sub);
+    GameOver.Finish nu = new GameOver.Finish(GameOver.Finish.Kind.OTHER); nu.attackers = "a British Light Infantry unit in melee"; nu.chance = 0.2; h.fin = nu;
+    sub = GameOver.overModel(go).sub(); check(sub.contains("The last blow came from a British Light Infantry unit in melee.") && !sub.contains("fell to") && !sub.contains("potshot"), "nothing named: no \"it\": " + sub);
     GameOver.Finish o = new GameOver.Finish(GameOver.Finish.Kind.OBJECTIVE); o.place = "the bridge"; o.attackers = "x"; h.fin = o;
     sub = GameOver.overModel(go).sub(); check(sub.contains("the bridge") && !sub.contains("fell to x"), "objective: no attack line: " + sub);
     // a Match's window has no Log result button
