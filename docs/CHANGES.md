@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.200.0 (31 Dec 2026): the hand's own window scales its cards
+Mark, 31 Dec 2026: "the CCM detached hand does not auto scale like the CCN one does". New `CardSizes.winFit(n, w, h, extraW, rowExtra, gapX, gapY, cw0, ch0[, maxCh, minCh])` = Napoleonics' HandBar.winFit (returns card height, rows, cards per row, step); limits WIN_MAX_CH 560, WIN_MIN_CH 60. Standards row and register screen item `hand.windowFit`. Test HandWindowFitTest (identical to Napoleonics' on 200,000 rooms).
+- **Games:** Napoleonics switches (no change). Ancients and Samurai Battles have their own copy (extraW 0, maxCh = zoomed card height): switch to the core call with those limits. Neptune's window keeps one row sized by height only, and Medieval's one column: lay the window's cards out with winFit.
+
 ## v0.199.9 (30 Dec 2026): no "?" on Command cards (core rule)
 Mark, 31 Dec 2026, on Medieval's Tactic cards: "there is no requirement for "?" tips on command cards of any type and such things - where required - are to be placed on the bottom right corner" (core rule). The standards row now says it; register `cards.help` reworded, new screen item `cards.noHelpOnCommand`.
 - **Games:** no "?" on any Command card (Tactic, Leadership, Scout and the like); a special card's "?" (Tactician, Dragon) only with core `CardHelp`, at the bottom right. Napoleonics (Tactician cards only), Samurai Battles (Dragon cards only, CardHelp), Ancients and Neptune (none) already meet it. Medieval: take the top-right coin off its Tactic, Leadership and Scout cards.
