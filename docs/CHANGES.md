@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.205.0 (31 Dec 2026): Enlarge cards on hover (Automatic / Always / Never)
+Mark, 31 Dec 2026: "add an auto-zoom setting, so that zoom is always available when the card is at an unreadable size on screen. this becomes the new default", then "zoom - yes happy". New `ccue.ui.CardZoom`: `Mode` AUTO (default) / ALWAYS / NEVER, `enlarge(shownW)` (Automatic: under `READABLE_W` 200 px; never at or above `CardSizes.ZOOM_W`), `parse`, `migrateOnce(get, put)` (everyone moved to Automatic once, mark `CARD_ZOOM_MODE_MOVED`), words `EN` (`ui.cardZoom.*`). Register item `cards.zoomSetting`.
+- **All five games:** replace the boolean `Opt.CARD_ZOOM` tick with the three-way choice (pref `CARD_ZOOM_MODE`, Settings' hover group, label `ui.cardZoom.label`), call `migrateOnce` at start-up, and at each card hover ask `CardZoom.enlarge(width the card is drawn)`: hand cards, the card table (In Play, discard), prompt card buttons, card lists and choosers, a landed card on the battlefield. Quick setup's "clean" no longer turns it off. Copy the `ui.cardZoom.*` keys into every language. Napoleonics' part stays out of the 12 Days build.
+
 ## v0.204.0 (31 Dec 2026): played cards readable on a laptop, and cleared at a turn's end
 Mark, 31 Dec 2026: played cards "are so hard to read on a laptop. Maybe they need to be much larger?" He picked "about twice today" from pictures at the MacBook's 1283 x 720 window. Also: "played cards should clear from all player screens at a turn end, the bot should pause for 5 seconds before ending a turn if a card is still displayed on any other player screen".
 - `CardSizes.LANDED_R` 3.6 -> 7.56 hex radii, `LANDED_MAX_SHARE` 0.48 -> 0.6, new `LANDED_MIN_PX` 284 and `landedH(hexR, boardH, scale)`: the card is never drawn under 284 px tall on screen. `CardLanding.cardH()` passes `scaleAt(board middle)`. In Play and the hand are unchanged.
