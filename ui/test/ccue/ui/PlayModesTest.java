@@ -37,6 +37,23 @@ public final class PlayModesTest {
       g.choose(PlayModes.Mode.COMPUTER);
       check(g.mode() == null, "no tile: not chosen");
     });
+    // a title that wraps grows its row: every tile's words fit at the width it is given, narrow or wide (Mark, 31 Dec 2026)
+    SwingUtilities.invokeAndWait(() -> {
+      PlayModes p = new PlayModes(k -> k.equals("browser.mode.COMPUTER") ? "Against the computer" : k.equals("browser.mode.COMPUTER.tip") ? "Bernabotte plays the other army" : k.endsWith(".tip") ? "a line" : "Solo", EnumSet.allOf(PlayModes.Mode.class), m -> { });
+      for (int w : new int[] { 220, 300, 420, 700 }) {
+        JPanel holder = new JPanel(new java.awt.BorderLayout()); holder.add(p, java.awt.BorderLayout.NORTH);
+        holder.setSize(w, 2000); holder.doLayout(); p.doLayout();
+        for (PlayModes.Mode m : PlayModes.Mode.values()) {
+          JToggleButton b = p.tile(m);
+          int need = PlayModes.tall(b, b.getWidth());
+          check(b.getHeight() >= need, "width " + w + ": " + m + " is " + b.getHeight() + " tall, needs " + need);
+        }
+        JToggleButton c = p.tile(PlayModes.Mode.COMPUTER), s = p.tile(PlayModes.Mode.SOLO);
+        check(c.getHeight() == p.tile(PlayModes.Mode.TWO).getHeight(), "width " + w + ": a row's tiles match");
+        if (w == 220) check(c.getHeight() > s.getHeight(), "width 220: the wrapped row is taller (" + c.getHeight() + " v " + s.getHeight() + ")");
+        check(p.getPreferredSize().height >= c.getHeight() + s.getHeight() + 6, "width " + w + ": the panel asks for both rows");
+      }
+    });
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     System.exit(fails == 0 ? 0 : 1);
   }
