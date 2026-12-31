@@ -54,6 +54,9 @@ public final class CardManifest {
     List<Deck> decks();
     /** A word in the player's language, or null for core's English ({@link #EN}). */
     default String text(String key, Object... args) { return null; }
+    /** Who is looking now (a seat, a side, "observer"; any words that change when the viewer does). When it changes the
+     *  list is rebuilt at once with every twisty shut, so nothing of the last viewer's list stays on screen. */
+    default String viewer() { return ""; }
   }
 
   /** One line of the list: its words, its role (null for a deck or card line) and its key for keeping twisties open. */
@@ -129,7 +132,12 @@ public final class CardManifest {
       refresh();
     }
     /** Rebuilt only when something changed; open twisties kept, decks open the first time. */
+    String lastViewer;
     public void refresh() {
+      String who = String.valueOf(host.viewer());
+      boolean newViewer = lastViewer != null && !lastViewer.equals(who);
+      lastViewer = who;
+      if (newViewer) { shown = ""; root.removeAllChildren(); model.reload(); }   // a new viewer: no open twisty, nothing kept
       List<Line> lines = build(host);
       StringBuilder sig = new StringBuilder(); for (Line l : lines) sig.append(l.level).append(l.role).append(l.text).append('\n');
       if (sig.toString().equals(shown)) return;
@@ -172,12 +180,21 @@ public final class CardManifest {
     ((RootPaneContainer) win).setContentPane(cp);
     Rectangle at = owner != null ? owner.getBounds() : new Rectangle(80, 80, 1000, 700);
     OwnWindow.keepPlace(win, prefsNode, new Rectangle(at.x + Math.max(0, at.width - 500), at.y + 120, 460, 600));
-    javax.swing.Timer tick = new javax.swing.Timer(1000, e -> v.refresh());
-    win.addWindowListener(new java.awt.event.WindowAdapter() { @Override public void windowClosed(java.awt.event.WindowEvent e) { tick.stop(); open.remove(prefsNode, win); } });
-    tick.start(); open.put(prefsNode, win);
+    // a quarter-second tick: a change of viewer the game didn't report (refreshAll) is still caught at once
+    javax.swing.Timer tick = new javax.swing.Timer(250, e -> v.refresh());
+    win.addWindowListener(new java.awt.event.WindowAdapter() { @Override public void windowClosed(java.awt.event.WindowEvent e) { tick.stop(); open.remove(prefsNode, win); views.remove(v); } });
+    tick.start(); open.put(prefsNode, win); views.add(v);
     win.setVisible(true);
     return win;
   }
+  private static final List<View> views = new ArrayList<>();
+  /**
+   * Every open manifest follows the game now, not at its next tick: call it whenever the viewer changes (pass and play's
+   * hand-over, a solo change of side, Choose side, a seat taken or left) and when another game is opened. On the event thread.
+   */
+  public static void refreshAll() { for (View v : new ArrayList<>(views)) v.refresh(); }
+  /** Closes every manifest window (a game closed). */
+  public static void closeAll() { for (Window w : new ArrayList<>(open.values())) w.dispose(); open.clear(); }
   /** Whether the window kept under this node is open (also while minimised). */
   public static boolean isOpen(String prefsNode) { Window d = open.get(prefsNode); return d != null && d.isDisplayable(); }
 
