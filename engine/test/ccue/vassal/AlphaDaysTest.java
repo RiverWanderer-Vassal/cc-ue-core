@@ -89,7 +89,7 @@ public final class AlphaDaysTest {
     // Help › Privacy gains the alpha's section (before "Your data") once a days alpha runs (v0.106.0)
     { String h = ccue.ui.PrivacyNotice.html(q -> q.equals("ui.privacy.rightsHead") ? "Your data" : q);
       int i = h.indexOf("The 12 days alpha"), j = h.indexOf("Your data");
-      check(i > 0 && j > i && h.contains("6 April 2027"), "privacy notice has the alpha section, with its deletion date"); }
+      check(i > 0 && j > i && h.contains("after a year in which you have not used it"), "privacy notice has the alpha section, with its deletion rule (a year after last use; Mark, 24 Dec 2026)"); }
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     System.exit(fails == 0 ? 0 : 1);
   }

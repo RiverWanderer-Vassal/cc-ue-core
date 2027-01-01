@@ -46,9 +46,16 @@ public final class BannerTrackTest {
     won.set(0, BannerTrack.Slot.unit(null, null, null, null, "x"));
     out = new BufferedImage(t.getWidth(), 168, BufferedImage.TYPE_INT_ARGB); g = out.createGraphics(); t.paint(g); g.dispose();
     check(out.getRGB(c0.x + c0.width / 2, c0.y + c0.height / 2) != Color.YELLOW.getRGB(), "a unit without art never shows the banner");
-    // headless: toggle does nothing
+    // headless: toggle does nothing; with a display: the window opens, and a second toggle closes it
     BannerTrack.toggle(null, null, ccue.engine.Side.TOP, h);
-    check(!BannerTrack.isOpen(ccue.engine.Side.TOP), "headless: no window");
+    if (GraphicsEnvironment.isHeadless()) check(!BannerTrack.isOpen(ccue.engine.Side.TOP), "headless: no window");
+    else {
+      check(BannerTrack.isOpen(ccue.engine.Side.TOP), "a display: the window opens");
+      BannerTrack.toggle(null, null, ccue.engine.Side.TOP, h);
+      check(!BannerTrack.isOpen(ccue.engine.Side.TOP), "a second toggle closes it");
+      BannerTrack.closeAll();
+    }
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
+    System.exit(fails == 0 ? 0 : 1);   // never left running on a window (review, 1 Jan 2027)
   }
 }

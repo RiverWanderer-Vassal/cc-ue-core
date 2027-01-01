@@ -22,6 +22,11 @@ public final class ChatWindowWmTest {
   static Color at(int x, int y) throws Exception { return new Robot().getPixelColor(x, y); }
 
   public static void main(String[] a) throws Exception {
+    for (String tool : new String[] { "xdotool", "wmctrl" }) {   // without them the test used to throw and hang (review, 1 Jan 2027)
+      boolean found = false;
+      for (String d : System.getenv().getOrDefault("PATH", "").split(java.io.File.pathSeparator)) if (new java.io.File(d, tool).canExecute()) found = true;
+      if (!found) { System.out.println("SKIPPED (no " + tool + " on this machine); ALL OK"); System.exit(0); }
+    }
     ChatPlace.prefsNode = "ccue-test/chatWm";
     java.util.prefs.Preferences.userRoot().node(ChatPlace.prefsNode).removeNode();
     JFrame[] f = new JFrame[1]; JTextField[] in = new JTextField[1];
