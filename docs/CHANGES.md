@@ -2,6 +2,15 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.218.0 (1 Jan 2027): hand detach button on the strip; docking needs Shift
+Mark (31 Dec 2026, on Ancients' hand strip): "where is the detach hand button ??? also while we are here, re-docking should occur by shift-drag of the hand window to the docking zone. I can't recall do the detach hands have normal window ornamention ?" New `ccue.ui.HandDock`, row "The hand in a window of its own" rewritten, register `hand.detachButton` and `hand.shiftDock`. **Games:**
+- Draw the button on the hand's strip at `HandDock.place()` with `HandDock.paintButton(g, r)`, tooltip `HandDock.tip(words)`; a press opens the window, or `OwnWindow.front(win)` when it is open (minimised too). Keep the More… item too if you like.
+- Make the window with `HandDock.window(owner, title)` (normal title bar, minimisable; the field type becomes `Window`) and keep "closing puts the hand back".
+- Replace your hold-to-dock timer with `new HandDock.Docker(win, host).dragByContent()`: the host gives the game's area on screen, lights the zone (`HandDock.dockText(words, layoutName)` in place of "Hold here to dock") and docks. A plain drag must never dock.
+- Shift-dragging inside the window consumes the press: hand components should ignore a mouse event with `e.isConsumed()`.
+- New keys, in every language: `ui.hand.detachTip`, `ui.hand.dockShift` ({0} = layout name), `ui.hand.windowTip` (English in `HandDock`).
+- Mac: Shift pressed before dragging the title bar is seen (the key goes to the module first); a Shift pressed or let go in the middle of a title-bar drag may not be, so the in-window Shift-drag is the sure way. Not yet tried on a real Mac.
+
 ## v0.217.0 (1 Jan 2027): a minimised window comes back from its button
 Mark (31 Dec 2026): "Card manifest button should bring back the window if it is minimised." On a Mac the manifest is a dialog with the yellow button; Java has no minimised state for a dialog and still counts it as showing, so the button closed it instead. `OwnWindow` now notes the yellow button (`minimised(w)`), and `front(w)` swaps a minimised Mac dialog for a new one in the same place with the same contents and listeners (Java can't restore it), restores a frame elsewhere, and returns the window now showing. `CardManifest.toggle` uses it; `BattlefieldWindow.toFront` now restores a minimised battlefield window too. The other separate windows (dice tray, off-board units, lessons, scenario list) can't be minimised or already come back (`OneWindow.front`); the chat has its own F4 path. Test `ccue.ui.OwnWindowTest` (xvfb-run). **Games:** version bump only.
 
