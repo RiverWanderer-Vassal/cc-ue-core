@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.238.0 (1 Jan 2027): every One block piece at 85%, its thickness in proportion
+- `PieceSizes.Kind.oneW()/oneH()` are now 85% of the Labels sizes for every piece (`ONE_FIT`; Mark, 12:16, "ok - go with 85%"), and `Kind.oneD()` is the block's thickness in proportion to its face (11/79 of its shorter side). Draw One block faces at `oneW/oneH` and their top and side `oneD` deep (the strength icons on the side face use that depth). `onePairScale` is now always 1 (kept so v0.237.0 code still builds): take it out.
+- **Napoleonics, Ancients, Medieval, Samurai Battles:** align One block on this version (not v0.237.0), with a rendered picture of a Leader beside foot, cavalry and artillery.
+
 ## v0.237.0 (1 Jan 2027): One block tilts, not Labels; a Leader shows beside a big unit; a card play is taken back with hidden hands too
 **Pieces (do these first; Ancients, Medieval and Samurai Battles align One block and Labels with Napoleonics on this version):**
 - `PieceSizes.tiltFor(view)` is now true for every view but Labels (Mark, 12:06: One block may tilt "just not for labels"). A One block piece on the tilted board keeps its thickness and stands with its bottom edge on the board.
