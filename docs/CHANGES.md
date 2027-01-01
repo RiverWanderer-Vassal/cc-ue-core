@@ -2,14 +2,27 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
-## v0.231.0 (1 Jan 2027): quick tests on every merge
+## v0.235.0 (1 Jan 2027): quick tests on every merge
 - `tools/test-all.sh --quick` runs only the tests marked `| quick` in `tools/tests.txt` (with its `quick-build:` line when there is one); `--build-only` only builds.
 - `.github/workflows/quick-tests.yml` (templates/repo; `tools/align-repo.sh` copies it): on every pull request and merge to main, the quick set, or only the build when the repository has no `ART_GMT_TOKEN` secret. Core runs its whole suite (`.github/workflows/tests.yml`).
 - **Games:** run `tools/align-repo.sh`, mark about two minutes of fast tests `| quick` (no art, window manager or server), and add a `quick-build:` line if the full build does more than the quick tests need. Docs: `docs/workflow.md`, "Quick tests on every merge".
 
+## v0.234.0 (1 Jan 2027): Back and Reset take back a card play (standard row)
+Mark, 1 Jan 2027, 11:35. No code change: the card play is a step like any other for `BackReset` and `Undo.limit`.
+- **Games:** check (a harness or test) that with Touch move off, in an open-hands game, Back right after a Command card play puts the card back in the hand and returns to the card play; that a play that drew a card or rolled stays; and that with hidden hands the play stays (its face was shown). Napoleonics: 218 of 252 opening card plays in the Base, Epic, Grand Battle and Tactician scenarios can be taken back; the other 34 drew or shuffled at once (some plays of Counter-Attack, First Strike, Give them Cold Steel and Rally), so they stay. Register `cards.takeBack` (screen walk).
+
+## v0.233.0 (1 Jan 2027): One block: the unit's bottom edge level with or below its Leader's
+`PieceSizes.onePlaces` no longer lets the Leader's block reach lower than his unit's (it did beside foot, cavalry and artillery, so the unit in front looked hung on him, as in Mark's 11:09 picture). **Games:** nothing to do beyond taking it (the places come from core).
+
+## v0.232.0 (1 Jan 2027): One block keeps its block thickness; the tilted board only in Blocks and Figures
+Mark, 1 Jan 2027, 11:34, correcting v0.230.0: "When I say blocks I mean drawn 3d isomorphic. 3d, I have been using to refer to the tilted board - which only applies to multiblock and figures."
+- **One block keeps its drawn thickness** at the Labels sizes: `PieceSizes.onePlaces(unit, leader)` now counts the block's sides (it was the Labels places), and a large block is `ONE_LARGE_FIT` (97%) of its label so it, its Leader and their sides stay inside the hex. Draw One block with depth again, at `Kind.oneW`/`oneH`. Its bottom edge sits on the board: no shadow in flat views, no offset shadow under it.
+- **The tilted board only in Blocks and Figures:** `PieceSizes.tiltFor(view)` (true for ids starting BLOCKS or FIGURES). While One block or Labels is chosen, draw the flat board and grey or hide the tilt choice. Register `tilt.blocksFigures` (list it in `standards-owed.txt` until done).
+- **Games:** everything else in v0.230.0 stands (hand window, Escape). 12 Days unchanged.
+
 ## v0.230.0 (1 Jan 2027): One block at the Labels sizes; closing the hand window only closes it; Escape toggles it
 Mark, 1 Jan 2027, 11:09, 11:12 and 11:17 (standards rows "One block at the Labels sizes, standing on the board", "Closing the hand window only closes it", "Escape opens and closes the hand window").
-- **One block:** `PieceSizes.Kind.oneW()`/`oneH()` (the Labels sizes: foot 24 mm, mounted 29.3 mm, the rest in proportion) and `PieceSizes.onePlaces(unit, leader)` (the Labels places). Draw the One block view at these sizes and places, with **no block depth, flat or tilted**: the block stands flat on the board and a tilted view's shadow starts at its bottom edge (never offset below it, never a block hanging in front of the Leader's). `Kind.blockMm()` and `places(..., true)` stay for the Blocks view. Register `one.sizes`.
+- **One block:** `PieceSizes.Kind.oneW()`/`oneH()` (the Labels sizes: foot 24 mm, mounted 29.3 mm, the rest in proportion) and `PieceSizes.onePlaces(unit, leader)` (the Labels places). Draw the One block view at these sizes and places, (**corrected in v0.232.0:** One block keeps its block thickness, and One block and Labels get no tilted board). `Kind.blockMm()` and `places(..., true)` stay for the Blocks view. Register `one.sizes`.
 - **Hand window:** closing it no longer docks the hand. `HandWin.away()` is true while the window is open or the player closed it: lay the battlefield out by `away()` (not `isOpen()`), so closing it leaves the strip as it was. Make the hand icon with the card count call `open()` (it also brings a minimised window back). Call `cardNeeded(boolean)` on each refresh with whether a prompt needs a card from this hand: the window reopens once if the player had closed it. `dock()` (Shift-drag) and a new game (`sync(false)`) reset it. Register `hand.closeOnly`.
 - **Escape:** bind Escape, at the game's lowest priority (after dialogues, tours, a picked card, line of sight), to `HandWin.escape(activeHand, otherHands...)`: it closes the other hands' windows that are open (solo) and opens or closes the active hand's, never docking. Remove any Escape that opens the Player Aids (Ancients). Pass null as the active hand when this player has none to show. Register `hand.escape`.
 - **Games:** switch all three (12 Days unchanged), with a rendered check of the One block view flat and tilted; until then list `one.sizes`, `hand.closeOnly` and `hand.escape` in `standards-owed.txt`.
