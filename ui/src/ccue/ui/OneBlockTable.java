@@ -5,6 +5,8 @@ final class OneBlockTable {
   private OneBlockTable() {}
   /** mix (unit|leader|marker N/S/R|flat counter|base block|tilted), then unit, leader, marker, flat counter, base block, mm from the hex's centre. */
   static final String[] ROWS = {
+    "-|0|N|0|1|0\t-\t-\t-\t-\t0.00 0.00",
+    "-|0|N|0|1|1\t-\t-\t-\t-\t0.00 12.45",
     "-|1|N|0|0|0\t-\t-2.00 2.00\t-\t-\t-",
     "-|1|N|0|0|1\t-\t-2.00 17.42\t-\t-\t-",
     "-|1|N|0|1|0\t-\t-2.00 -2.00\t-\t-\t0.00 12.48",

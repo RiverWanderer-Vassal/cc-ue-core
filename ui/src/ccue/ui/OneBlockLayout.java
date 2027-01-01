@@ -149,7 +149,11 @@ public final class OneBlockLayout {
       if (m.tilted) h = OneBlockTilt.tilted(h);
       return h == null ? null : fromHex(p, h, m);
     }
-    if (u == null && !m.leader) return null;
+    if (u == null && !m.leader) {   // a base block on its own (Ancients' Baggage Wagon or Wagon Laager): in the hex's middle
+      if (!m.base || m.marker != Marker.NONE || m.flat) return null;
+      p.base = m.tilted ? new double[] { 0, baseH() / 2 } : new double[] { 0, 0 };
+      return p;
+    }
     if (u == null && m.marker != Marker.NONE) return null;
     if (!m.tilted && u != null && m.leader && !m.base && u != PieceSizes.Kind.LARGE) {   // the approved Napoleonics sheet's search
       List<double[]> cs = OneBlockSolver.solve(u, L);
@@ -204,7 +208,7 @@ public final class OneBlockLayout {
     for (boolean t : new boolean[] { false, true }) {
       for (PieceSizes.Kind u : units) for (boolean lead : new boolean[] { false, true }) for (boolean base : new boolean[] { false, true })
         for (Marker mk : new Marker[] { Marker.NONE, Marker.SQUARE }) {
-          if (u == null && (mk != Marker.NONE || !lead)) continue;
+          if (u == null && (mk != Marker.NONE || !lead && !base)) continue;
           l.add(new Mix(u, lead, mk, false, base, t));
         }
       for (PieceSizes.Kind u : new PieceSizes.Kind[] { PieceSizes.Kind.FOOT, PieceSizes.Kind.MOUNTED, PieceSizes.Kind.WIDE }) {

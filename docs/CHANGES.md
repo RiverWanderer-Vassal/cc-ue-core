@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.243.2 (1 Jan 2027): a base block on its own in the One block table
+- `OneBlockLayout.get(new Mix(null, false, NONE, false, true, tilted))`, a Baggage Wagon or Wagon Laager with nothing on it, now has its own entry: the hex's middle (flat: its top's centre at the middle; tilted: its near edge half its depth in front of the middle). Before, the nearest match gave null.
+- **Ancients:** bump and drop any stand-in for it. Nobody else has a base block.
+
 ## v0.243.1 (1 Jan 2027): markerShowShare keeps each piece in the hex
 - `FlatBlocks.Spec.markerShowShare`: the group's move is measured piece by piece, so no block and not the Leader ends further past the hex's edge than it stood. Before, a Leader already over the edge (a mounted file's, at the upper left) let the blocks follow him out (Medieval: the front block of a mounted file of 3 or 4 crossed the lower-left edge by about 6.5 mm).
 - **Medieval:** bump and render your sheet again. Nobody else uses the option.
