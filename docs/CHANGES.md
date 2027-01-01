@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.224.1 (1 Jan 2027): register: handWindow.core accepts HandWin
+The register line `handWindow.core` now passes for a game that uses `HandWin(` alone (HandWin sets the "<army> hand" title and band through HandWindow itself); before it looked only for `HandWindow.`. **Games:** version bump only.
+
 ## v0.224.0 (1 Jan 2027): Unit summary on hover (one setting), Shift always, a hint to find Shift
 Mark (1 Jan 2027): "leave on/off for the simple summary (on by default), Shift for the full popup is always on. How to help players discover shift ?" This replaces v0.223.0's "no setting". One setting, **Unit summary on hover** (`ui.unitDetails.summary`, description `ui.unitDetails.summaryTip`), on by default, under the new preference name `UnitDetails.SUMMARY_PREF` so no older choice is read: call `UnitDetails.setSummary(pref)` at start and on change; `any()` follows it. `full()` is Shift alone, whatever the setting, so the full card never comes on hover. Hint: while `UnitDetails.hint()`, draw a faint second line under the label, `ui.unitDetails.hint` ("Hold Shift for details"); call `UnitDetails.shownFull()` each time you show the full details (counted once a Shift press; after `HINT_USES` = 3, on any UE module on the computer, the hint goes for good). The hint is the coordinator's proposal and may change.
 **Games (all five):** replace the three-way Unit details choice (Settings, Display menu, Quick setup) with the on/off Unit summary on hover; drop the old `ui.unitDetails.SHIFT/HOVER/OFF/label/tip` keys and add the three new ones in every language; draw the hint; call `shownFull()`. The register line `unitDetails.noSetting` (no-code) fails the build while the old calls or keys remain; `pieces.unitDetails` now looks for `UnitDetails.shownFull` or `setSummary`. The scenario browser's map keeps its full card on hover. Test `ccue.ui.UnitDetailsTest`.
