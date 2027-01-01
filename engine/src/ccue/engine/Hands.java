@@ -110,7 +110,7 @@ public final class Hands {
 
   // ---------------------------------------------------------------- card rules fixed at registration (service 0.6.73)
 
-  /** A scenario's card rules, fixed when the game is registered and never named again (docs/fair-play.md rule 14): cards a
+  /** A scenario's card rules, fixed when the game is registered and never named again (docs/fair-play.md rule 13; core v0.222.0): cards a
    *  seat starts with face up, cards out of the deck, and cards a seat may not hold in its opening hand. fp is
    *  {@link #sha256} of the scenario's card-rule text, which both players have: each computer works the lists out again
    *  from its own scenario and refuses the game when they differ. Lists of {seat, card} pairs keep their order. */

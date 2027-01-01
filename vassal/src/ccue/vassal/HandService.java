@@ -66,7 +66,7 @@ public final class HandService {
     public String sig;
   }
   /** Registers a game with proof, as {@link #register(String, List, List, String, String)} or {@link #registerByRoll}
-   *  when byRoll, together with its scenario's card rules (service 0.6.73; docs/fair-play.md rule 14), fixed now and
+   *  when byRoll, together with its scenario's card rules (service 0.6.73, core v0.222.0; docs/fair-play.md rule 13), fixed now and
    *  never named again. null or empty rules register as before. Throws when the service gives cards or a signature
    *  the rules do not explain, or when it does not know card rules (an older service): the game is then played
    *  without hidden hands, never with the rules' cards open. */
