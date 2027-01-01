@@ -93,6 +93,19 @@ public class FlatBlocksTest {
     // base block alone
     FlatBlocks.Ask ba = new FlatBlocks.Ask(); ba.base = true; check(anc.solve(ba).base != null && anc.solve(ba).leader == null, "base block alone");
 
+    // markerShowShare (Medieval, Mark 18:35): a mounted file of 3 or 4 with a Leader hides the usual spot; with the option
+    // on the marker shows, the group no further out of the hex than it stood
+    for (int n : new int[] { 1, 2, 3, 4 }) for (boolean mounted : new boolean[] { false, true }) {
+      FlatBlocks.Spec sp = napoleonics(); sp.markerShowShare = 0.8; FlatBlocks rev = new FlatBlocks(sp);
+      FlatBlocks.Ask q = ask(n, mounted ? 22 : 18, false, mounted); q.marker = true; q.leaderW = 24; q.leaderH = 30;
+      FlatBlocks.Layout plain = nap.solve(q), shown = rev.solve(q);
+      String w = "reveal " + (mounted ? "mounted " : "foot ") + n;
+      double before = nap.shows(q, plain, plain.marker, nap.spec.markerMm), after = rev.shows(q, shown, shown.marker, sp.markerMm);
+      check(after >= Math.min(0.8, before) - 1e-9 && after >= before - 1e-9, w + ": marker shows (" + Math.round(before * 100) + "% -> " + Math.round(after * 100) + "%)");
+      check(rev.inside(shown.marker[0], shown.marker[1], sp.markerMm / 2, sp.markerMm / 2, sp.markerMarginMm - 1e-6), w + ": marker inside the hex");
+      if (before >= 0.8) check(shown.marker[0] == plain.marker[0] && shown.blocks[0][0] == plain.blocks[0][0], w + ": nothing moves when it already shows");
+    }
+
     // Bevel: lighter at the top left, darker at the bottom right, the middle as it was
     BufferedImage im = new BufferedImage(60, 60, BufferedImage.TYPE_INT_ARGB);
     java.awt.Graphics2D g = im.createGraphics(); g.setColor(new Color(160, 30, 30)); g.fillRect(0, 0, 60, 60); g.dispose();
