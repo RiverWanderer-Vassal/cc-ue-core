@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.243.4 (1 Jan 2027): a piece alone stands no further forward than the mounted block (tilted One block)
+- `OneBlockLayout.LONE_FOOT_MAX` (14.45 mm): in the tilted view no piece alone in its hex has its foot nearer the front. A Leader alone and a large block alone (an elephant) move about 3 mm back (Mark, 21:15, on the tilted sheet's Leader alone: "bottom edge slightly back"). Foot, mounted and wide blocks alone don't move.
+- **Games whose lone Leader does not use the table yet (Napoleonics, Ancients):** in the tilted One block view, stand a Leader alone at `OneBlockLayout.get(new Mix(null, true, Marker.NONE, false, false, true)).leader`. Before, both stood his block centred on the hex's middle.
+
 ## v0.243.2 (1 Jan 2027): a base block on its own in the One block table
 - `OneBlockLayout.get(new Mix(null, false, NONE, false, true, tilted))`, a Baggage Wagon or Wagon Laager with nothing on it, now has its own entry: the hex's middle (flat: its top's centre at the middle; tilted: its near edge half its depth in front of the middle). Before, the nearest match gave null.
 - **Ancients:** bump and drop any stand-in for it. Nobody else has a base block.
