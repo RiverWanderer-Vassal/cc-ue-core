@@ -33,19 +33,58 @@ public class GraphicsPowerTest {
     check(GraphicsPower.light() && !GraphicsPower.judgedSlow(), "Light: always light");
     check(GraphicsPower.reason().contains("Light"), "the hover names the setting");
 
-    // real frames: quick ones never judge; slow ones do, once, and are saved for the next opening
+    // real frames: quick ones never judge; one busy spell does not; slow for SUSTAIN_MS does, and quick frames lift it
     GraphicsPower.reset();
-    boolean[] saved = { false };
+    long[] now = { 0 };
+    GraphicsPower.clock = () -> now[0];
+    Boolean[] saved = { null };
     GraphicsPower.setSaver(v -> saved[0] = v);
     for (int i = 0; i < 300; i++) GraphicsPower.frame(8_000_000L);
-    check(!GraphicsPower.light() && !saved[0], "quick frames keep full graphics");
+    check(!GraphicsPower.light(), "quick frames keep full graphics");
     for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(80_000_000L);
-    check(GraphicsPower.light() && saved[0], "slow frames make it light and are saved");
+    check(!GraphicsPower.light(), "one window of slow frames (a busy spell) judges nothing");
+    now[0] += 5_000;
+    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(80_000_000L);
+    check(!GraphicsPower.light(), "slow frames for 5 s: still nothing");
+    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(8_000_000L);
+    now[0] += GraphicsPower.SUSTAIN_MS;
+    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(80_000_000L);
+    check(!GraphicsPower.light(), "a quick window between slow ones starts the wait again");
+    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(80_000_000L);
+    now[0] += GraphicsPower.SUSTAIN_MS;
+    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(80_000_000L);
+    check(GraphicsPower.light(), "slow frames for SUSTAIN_MS make it light");
+    check(saved[0] == null, "nothing saved for the next opening");
     check(GraphicsPower.summary().contains("LIGHT"), "summary: " + GraphicsPower.summary());
+    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(8_000_000L);
+    check(GraphicsPower.light(), "one quick window: still light");
+    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(8_000_000L);
+    check(!GraphicsPower.light(), "quick windows in a row lift it");
 
+    // an earlier version's saved "slow": not used, and cleared through the saver (either order of the game's calls)
     GraphicsPower.reset();
+    Boolean[] cleared = { null };
     GraphicsPower.restore(true);
-    check(GraphicsPower.light(), "a verdict saved in an earlier session starts light");
+    check(!GraphicsPower.light(), "an old saved verdict no longer starts light");
+    GraphicsPower.setSaver(v -> cleared[0] = v);
+    check(Boolean.FALSE.equals(cleared[0]), "the old verdict is cleared once the saver is known");
+    GraphicsPower.reset();
+    Boolean[] cleared2 = { null };
+    GraphicsPower.setSaver(v -> cleared2[0] = v);
+    GraphicsPower.restore(true);
+    check(Boolean.FALSE.equals(cleared2[0]), "cleared when the saver came first");
+    GraphicsPower.reset();
+    Boolean[] none = { null };
+    GraphicsPower.setSaver(v -> none[0] = v); GraphicsPower.restore(false);
+    check(none[0] == null, "nothing stored, nothing written");
+
+    // a slow timed drawing is timed again; a later quick one lifts it
+    GraphicsPower.reset();
+    GraphicsPower.REMEASURE_MS = 50;
+    int[] calls = { 0 };
+    GraphicsPower.measure(40, 30, g -> { if (calls[0]++ < 6) sleep(70); }, null).join(10000);
+    check(!GraphicsPower.light() && calls[0] > 6, "busy at start-up, quick a moment later: full graphics (" + calls[0] + " drawings)");
+    GraphicsPower.REMEASURE_MS = 60_000;
 
     // a drawing that throws says nothing
     GraphicsPower.reset();
