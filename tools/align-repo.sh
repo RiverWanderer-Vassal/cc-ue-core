@@ -78,9 +78,11 @@ if [ -f core/SYNCED_FROM.txt ]; then
   out="$(GAME_ROOT="$PWD" bash "$T/tools/core-drift-check.sh" "$CORE" 2>&1)" || note "core/ differs from its tag: $(echo "$out" | grep -c '^DRIFT') file(s); $(echo "$out" | grep '^DRIFT' | head -3 | sed 's/^DRIFT: //' | paste -sd ';' -)"
 else note "no core/ (run tools/sync-core.sh <tag>)"; fi
 mkdir -p .github/workflows
-if ! cmp -s "$T/.github/workflows/release-tag.yml" .github/workflows/release-tag.yml; then
-  note ".github/workflows/release-tag.yml differs"; [ -z "$CHECK" ] && cp "$T/.github/workflows/release-tag.yml" .github/workflows/
-fi
+for wf in release-tag.yml quick-tests.yml; do   # quick-tests.yml: the quick tests on every merge (docs/workflow.md, "Quick tests")
+  if ! cmp -s "$T/.github/workflows/$wf" ".github/workflows/$wf"; then
+    note ".github/workflows/$wf differs"; [ -z "$CHECK" ] && cp "$T/.github/workflows/$wf" .github/workflows/
+  fi
+done
 
 junk="$(git ls-files | grep -E '(^|/)__pycache__/|\.pyc$|\.class$|\.DS_Store$' || true)"
 if [ -n "$junk" ]; then note "tracked junk: $(echo "$junk" | wc -l) file(s)"; [ -z "$CHECK" ] && echo "$junk" | xargs git rm -q --cached; fi

@@ -1,0 +1,29 @@
+# Core's own tests on every pull request and merge to main: the whole of tools/tests.txt (about two minutes; core
+# needs no private files). Public repository: no Actions minutes.
+name: Tests
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'   # as the tests were measured (Vassal 3.8 bundles Java 21); builds still --release 11
+      - name: Tools for the window tests
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb openbox xdotool wmctrl ffmpeg fonts-dejavu-core fonts-liberation fonts-liberation2 fonts-freefont-ttf fonts-crosextra-carlito fonts-crosextra-caladea fonts-ipafont-gothic fonts-wqy-zenhei fonts-noto-color-emoji fonts-inter > /dev/null   # the fonts the tests were measured with
+      - name: Vassal
+        run: echo "VASSAL_LIB=$(bash templates/repo/tools/vassal-lib.sh)" >> "$GITHUB_ENV"
+      - name: Tests
+        run: bash templates/repo/tools/test-all.sh

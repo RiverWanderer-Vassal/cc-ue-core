@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.239.0 (1 Jan 2027): quick tests on every merge
+- `tools/test-all.sh --quick` runs only the tests marked `| quick` in `tools/tests.txt` (with its `quick-build:` line when there is one); `--build-only` only builds.
+- `.github/workflows/quick-tests.yml` (templates/repo; `tools/align-repo.sh` copies it): on every pull request and merge to main, the quick set, or only the build when the repository has no `ART_GMT_TOKEN` secret. Core runs its whole suite (`.github/workflows/tests.yml`).
+- **Games:** run `tools/align-repo.sh`, mark about two minutes of fast tests `| quick` (no art, window manager or server), and add a `quick-build:` line if the full build does more than the quick tests need. Docs: `docs/workflow.md`, "Quick tests on every merge".
+
 ## v0.238.0 (1 Jan 2027): every One block piece at 85%, its thickness in proportion
 - `PieceSizes.Kind.oneW()/oneH()` are now 85% of the Labels sizes for every piece (`ONE_FIT`; Mark, 12:16, "ok - go with 85%"), and `Kind.oneD()` is the block's thickness in proportion to its face (11/79 of its shorter side). Draw One block faces at `oneW/oneH` and their top and side `oneD` deep (the strength icons on the side face use that depth). `onePairScale` is now always 1 (kept so v0.237.0 code still builds): take it out.
 - **Napoleonics, Ancients, Medieval, Samurai Battles:** align One block on this version (not v0.237.0), with a rendered picture of a Leader beside foot, cavalry and artillery.

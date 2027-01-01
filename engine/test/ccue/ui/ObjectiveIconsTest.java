@@ -27,7 +27,7 @@ public final class ObjectiveIconsTest {
     Graphics2D tg = tile.createGraphics(); tg.setColor(Color.GREEN); tg.fillRect(0, 0, 10, 10); tg.dispose();
     Graphics2D g = im.createGraphics(); ObjectiveIcons.paint(g, 10, 10, 40, tile, Color.RED, true, "ALL 2", 1f); g.dispose();
     check(new Color(im.getRGB(30, 30)).getGreen() > 200, "terrain in the middle");
-    check(new Color(im.getRGB(30, 17)).getRed() > 200, "side colour round it");
+    check(new Color(im.getRGB(30, 45)).getRed() > 200, "side colour round it");   // (below the middle: the tag at the top is as wide as the font makes it)
     check(HoverLevel.of(true, false) == HoverLevel.FULL && HoverLevel.of(true, true) == HoverLevel.SUMMARY && HoverLevel.of(false, false) == HoverLevel.NONE, "hover from ticks");
     check(HoverLevel.FULL.next() == HoverLevel.SUMMARY && HoverLevel.SUMMARY.next() == HoverLevel.NONE && HoverLevel.NONE.next() == HoverLevel.FULL, "hover cycle");
     check(HoverLevel.at(1) == HoverLevel.SUMMARY && HoverLevel.at(2) == HoverLevel.NONE && HoverLevel.at(0) == HoverLevel.FULL, "hover index");
