@@ -33,16 +33,15 @@ public class GraphicsPowerTest {
     check(GraphicsPower.light() && !GraphicsPower.judgedSlow(), "Light: always light");
     check(GraphicsPower.reason().contains("Light"), "the hover names the setting");
 
-    // frames in play never change the graphics, either way (Mark, 23:25: decided at set-up only)
+    // nothing during play changes the graphics, either way (Mark, 23:25-23:26)
     GraphicsPower.reset();
     Boolean[] saved = { null };
     GraphicsPower.setSaver(v -> saved[0] = v);
     for (int i = 0; i < 20 * GraphicsPower.FRAMES; i++) GraphicsPower.frame(200_000_000L);
     check(!GraphicsPower.light(), "slow frames during play never bring light graphics on");
-    check(saved[0] == null, "nothing saved for the next opening");
-    check(GraphicsPower.summary().contains("frames 200 ms"), "summary still shows the frames: " + GraphicsPower.summary());
+    check(saved[0] == null, "nothing saved in the game's preference");
     GraphicsPower.measureNow(40, 30, g -> sleep(70));
-    check(GraphicsPower.light(), "set up as slow");
+    check(GraphicsPower.light(), "judged slow");
     for (int i = 0; i < 20 * GraphicsPower.FRAMES; i++) GraphicsPower.frame(2_000_000L);
     check(GraphicsPower.light(), "quick frames during play never lift it");
 
@@ -63,22 +62,36 @@ public class GraphicsPowerTest {
     GraphicsPower.setSaver(v -> none[0] = v); GraphicsPower.restore(false);
     check(none[0] == null, "nothing stored, nothing written");
 
-    // set-up: a busy moment is timed again; quick once: full; slow every time: light; decided once
-    GraphicsPower.reset();
+    // the one check, the first time on this computer: a busy moment is timed again; kept; never again
+    GraphicsPower.PREF_NODE = "ccue/graphicsPowerTest";
+    GraphicsPower.forgetCheck(); GraphicsPower.reset();
     GraphicsPower.REMEASURE_MS = 20;
     int[] calls = { 0 };
     GraphicsPower.measure(40, 30, g -> { if (calls[0]++ < 6) sleep(70); }, null).join(10000);
-    check(!GraphicsPower.light() && calls[0] > 6, "busy at set-up, quick a moment later: full graphics (" + calls[0] + " drawings)");
-    check(GraphicsPower.measure(40, 30, g -> sleep(70), null) == null && !GraphicsPower.light(), "decided once: a later timing changes nothing");
-    GraphicsPower.reset();
-    GraphicsPower.REMEASURE_MS = 20;
+    check(!GraphicsPower.light() && calls[0] > 6, "busy at the first opening, quick a moment later: full graphics (" + calls[0] + " drawings)");
+    check(GraphicsPower.measure(40, 30, g -> sleep(70), null) == null && !GraphicsPower.light(), "later in the session: not checked again");
+    GraphicsPower.reset();   // the next opening
+    int[] again = { 0 };
+    check(GraphicsPower.measure(40, 30, g -> { again[0]++; sleep(70); }, null) == null && again[0] == 0 && !GraphicsPower.light(), "next opening: the kept answer, no timing");
+    GraphicsPower.forgetCheck(); GraphicsPower.reset();
     GraphicsPower.measure(40, 30, g -> sleep(70), null).join(20000);
-    check(GraphicsPower.light(), "slow at every timing during set-up: light");
-    GraphicsPower.REMEASURE_MS = 2_000;
+    check(GraphicsPower.light(), "slow at every timing of the first check: light");
+    GraphicsPower.reset();
+    check(GraphicsPower.measure(40, 30, g -> {}, null) == null && GraphicsPower.light(), "next opening: still light from the kept answer");
+    GraphicsPower.setMode(GraphicsPower.Mode.FULL);
+    check(!GraphicsPower.light(), "the player's Full wins");
+    GraphicsPower.forgetCheck(); GraphicsPower.reset();
+    GraphicsPower.REMEASURE_MS = 2_000; GraphicsPower.PREF_NODE = "ccue/graphicsPower";
 
     // a drawing that throws says nothing
     GraphicsPower.reset();
+    GraphicsPower.PREF_NODE = "ccue/graphicsPowerTest"; GraphicsPower.forgetCheck();
     GraphicsPower.measure(10, 10, g -> { throw new IllegalStateException(); }, null).join(5000);
+    GraphicsPower.reset();
+    Thread th = GraphicsPower.measure(10, 10, g -> {}, null);
+    check(th != null, "a failed check is not kept: checked again next time");
+    if (th != null) th.join(5000);
+    GraphicsPower.forgetCheck(); GraphicsPower.PREF_NODE = "ccue/graphicsPower";
     check(!GraphicsPower.light(), "a failing drawing judges nothing");
 
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
