@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.227.0 (1 Jan 2027): register checks from the Samurai Battles bump
+From Samurai Battles 0.0.103 (PR 165).
+- **`vassal.oneDoor` looks only at the Vassal side:** new kinds `ui-code` / `no-ui-code` (vassal/src only) in `tools/standards_check.py`; the row is now `no-ui-code`. The engine never touches Vassal, so an engine copying its own game by reflection (Samurai Battles `GameCopy`, `Game`) is not a door into Vassal. **Games:** run `tools/align-repo.sh` (or take the game's align PR) for the new `standards_check.py`; a game that owed `vassal.oneDoor` only for engine code then drops it from `standards-owed.txt` (Samurai Battles). With the old script the row reads as before.
+- **`log.window` matches the real part:** pattern `\bLogWindow\(` (was `LogWindow\(`, which `syncLogWindow(` also matched).
+- **New row `browser.groupTournament`:** Group by › 🏆 Tournament while the module knows a schedule (core `TournamentBar.groupChoice`, `ScenarioGroups.BY_TOURNAMENT`, since v0.164.0). All five games already pass it; the row keeps it from slipping.
+- New kinds `test-code` / `no-test-code` (harness/, */test): for rows whose check is a test or harness class, such as `HiddenCardsCheck` and `ManifestPrivacy`. No row uses them yet; the rows move once every game has the new script.
+
 ## v0.226.1 (1 Jan 2027): no "report service" in player text
 
 - `TestReportPrompt` EN `ui.testPrompt.queued` is now "No connection just now ({0}): your test report is kept on this computer and goes by itself the next time the module is online." and `IssueReporter` EN `ui.report.tooBigRelay` is "{0} is larger than a report can carry ({1} MB), so it was left out." (Mark's no-jargon rule; overnight review). **Games:** copy both into every language file where yours still says "report service" (Ancients and Samurai Battles have the queued text; Samurai Battles and Neptune have the too-big text in 11 languages). Napoleonics did both in the same round.

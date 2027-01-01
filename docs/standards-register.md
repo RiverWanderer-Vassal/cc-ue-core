@@ -24,6 +24,8 @@ A standard written only in prose gets lost; one in this register is checked at e
 | `no-text <regex>` | no English text that the code uses (its key named in game or core code) matches: a banned word or form |
 | `code <regex>` | the game's own code (`vassal/src`, `engine/src`) matches: a core part is in use |
 | `no-code <regex>` | the game's own code does not match |
+| `ui-code` / `no-ui-code <regex>` | the same over `vassal/src` only (the Vassal side; v0.227.0) |
+| `test-code` / `no-test-code <regex>` | the same over the game's tests and checks (`harness/`, `*/test`; v0.227.0) |
 | `screen <what>` | not checked in the build: the screen walk (review tools `UiDump`, project files `claude/review-2026-12-30/tools`) checks menus and places. Listed so nothing is forgotten |
 
 ## Adding an item
