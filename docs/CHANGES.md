@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.242.0 (1 Jan 2027): FlatBlocks can move a group so its marker shows
+- `FlatBlocks.Spec.markerShowShare` (new, off by default; Mark 18:35: "the unit should shift down to reveal more of the marker"): the share of a marker that must show. A marked hex whose marker is hidden more than that moves its blocks and Leader down and left, by up to `markerShiftMaxMm` (6), no further out of the hex than they stood; where no such move shows it, the marker takes the nearest spot inside the hex where it shows (below or left of a Leader behind a mounted file of 3 or 4). `FlatBlocks.shows(ask, layout, marker, size)` gives the share that shows.
+- **Medieval:** set `markerShowShare` (0.8 shows 81-86% for foot and mounted files of 1 to 4 with a Leader in the test) and drop the game-side shift.
+- **Napoleonics, Ancients:** nothing to do (off; their approved sheets unchanged).
+
 ## v0.241.1 (1 Jan 2027): ServerPlay keeps a game's army names and opens its own Discord invite
 - `ServerPlay.Host.armyName(army)` (new, default as before: "FRENCH" reads "French"): the army's name in the chat's seat names, the waiting list and the open game's line. A game whose armies are the scenario's own side names ("Sassanid Persian", "House of York") returns it unchanged.
 - The sign-in dialog's "Join the Discord server" link now names the module (`Fair.SERVICE_MODULE`, service 0.6.59), as `FairPlaySignIn` already did, so it leads to the game's own invite and role.
