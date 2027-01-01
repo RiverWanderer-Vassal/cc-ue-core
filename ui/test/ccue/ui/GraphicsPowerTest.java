@@ -9,6 +9,8 @@ public class GraphicsPowerTest {
   static void check(boolean ok, String what) { if (!ok) { fails++; System.out.println("FAIL " + what); } }
 
   public static void main(String[] a) throws Exception {
+    // the module's own work is what counts: a fake processor clock that each drawing moves on by its cost
+    GraphicsPower.clock = () -> cpu.get() * 1_000_000L;
     AtomicInteger told = new AtomicInteger();
     GraphicsPower.addListener(told::incrementAndGet);
 
@@ -17,7 +19,7 @@ public class GraphicsPowerTest {
     check(fast < GraphicsPower.SLOW_MEASURE_MS && !GraphicsPower.light(), "a quick drawing keeps full graphics (" + fast + " ms)");
     check(told.get() == 0, "no change, no news");
 
-    double slow = GraphicsPower.measureNow(40, 30, g -> sleep(70));
+    double slow = GraphicsPower.measureNow(40, 30, g -> work(70));
     check(slow >= 70 && GraphicsPower.light(), "a slow drawing makes it light (" + slow + " ms)");
     check(told.get() == 1, "listeners told once");
     check(GraphicsPower.reason().contains(ccue.setup.Settings.name()), "the hover says where to change it");
@@ -40,7 +42,7 @@ public class GraphicsPowerTest {
     for (int i = 0; i < 20 * GraphicsPower.FRAMES; i++) GraphicsPower.frame(200_000_000L);
     check(!GraphicsPower.light(), "slow frames during play never bring light graphics on");
     check(saved[0] == null, "nothing saved in the game's preference");
-    GraphicsPower.measureNow(40, 30, g -> sleep(70));
+    GraphicsPower.measureNow(40, 30, g -> work(70));
     check(GraphicsPower.light(), "judged slow");
     for (int i = 0; i < 20 * GraphicsPower.FRAMES; i++) GraphicsPower.frame(2_000_000L);
     check(GraphicsPower.light(), "quick frames during play never lift it");
@@ -67,21 +69,21 @@ public class GraphicsPowerTest {
     GraphicsPower.forgetCheck(); GraphicsPower.reset();
     GraphicsPower.REMEASURE_MS = 20;
     int[] calls = { 0 };
-    GraphicsPower.measure(40, 30, g -> { if (calls[0]++ < 6) sleep(70); }, null).join(10000);
+    GraphicsPower.measure(40, 30, g -> { if (calls[0]++ < 6) work(70); }, null).join(10000);
     check(!GraphicsPower.light() && calls[0] > 6, "busy at the first opening, quick a moment later: full graphics (" + calls[0] + " drawings)");
-    check(GraphicsPower.measure(40, 30, g -> sleep(70), null) == null && !GraphicsPower.light(), "later in the session: not checked again");
+    check(GraphicsPower.measure(40, 30, g -> work(70), null) == null && !GraphicsPower.light(), "later in the session: not checked again");
     GraphicsPower.reset();   // the next opening
     int[] again = { 0 };
-    check(GraphicsPower.measure(40, 30, g -> { again[0]++; sleep(70); }, null) == null && again[0] == 0 && !GraphicsPower.light(), "next opening: the kept answer, no timing");
+    check(GraphicsPower.measure(40, 30, g -> { again[0]++; work(70); }, null) == null && again[0] == 0 && !GraphicsPower.light(), "next opening: the kept answer, no timing");
     GraphicsPower.forgetCheck(); GraphicsPower.reset();
-    GraphicsPower.measure(40, 30, g -> sleep(70), null).join(20000);
+    GraphicsPower.measure(40, 30, g -> work(70), null).join(20000);
     check(GraphicsPower.light(), "slow at every timing of the first check: light");
     GraphicsPower.reset();
     check(GraphicsPower.measure(40, 30, g -> {}, null) == null && GraphicsPower.light(), "next opening: still light from the kept answer");
     GraphicsPower.setMode(GraphicsPower.Mode.FULL);
     check(!GraphicsPower.light(), "the player's Full wins");
     GraphicsPower.forgetCheck(); GraphicsPower.reset();
-    GraphicsPower.REMEASURE_MS = 2_000; GraphicsPower.PREF_NODE = "ccue/graphicsPower";
+    GraphicsPower.REMEASURE_MS = 2_000; GraphicsPower.PREF_NODE = "ccue/graphicsPower2";
 
     // a drawing that throws says nothing
     GraphicsPower.reset();
@@ -91,11 +93,30 @@ public class GraphicsPowerTest {
     Thread th = GraphicsPower.measure(10, 10, g -> {}, null);
     check(th != null, "a failed check is not kept: checked again next time");
     if (th != null) th.join(5000);
-    GraphicsPower.forgetCheck(); GraphicsPower.PREF_NODE = "ccue/graphicsPower";
+    GraphicsPower.forgetCheck(); GraphicsPower.PREF_NODE = "ccue/graphicsPower2";
     check(!GraphicsPower.light(), "a failing drawing judges nothing");
+
+    // the real clock (v0.247.0): time the computer spends on other programs is not the module's work
+    GraphicsPower.clock = oldClock; GraphicsPower.reset();
+    if (GraphicsPower.countsOwnWork()) {
+      double waited = GraphicsPower.measureNow(40, 30, g -> sleep(70));
+      check(waited < GraphicsPower.SLOW_MEASURE_MS && !GraphicsPower.light(), "a drawing held up 70 ms by other work, doing little itself: full graphics (" + waited + " ms)");
+      java.util.List<Thread> hogs = new java.util.ArrayList<>(); volatile_stop = false;
+      int n = Runtime.getRuntime().availableProcessors() * 2;
+      for (int i = 0; i < n; i++) { Thread h = new Thread(() -> { long x = 0; while (!volatile_stop) x += System.nanoTime() % 7; if (x == 42) System.out.print(""); }); h.setDaemon(true); h.start(); hogs.add(h); }
+      double busy = GraphicsPower.measureNow(1440, 875, GraphicsPower.typicalFrame(1440, 875));
+      volatile_stop = true; for (Thread h : hogs) h.join(2000);
+      check(!GraphicsPower.light(), "the typical battlefield on a computer busy with " + n + " other threads: full graphics (" + Math.round(busy) + " ms own work)");
+      System.out.println("  typical battlefield 1440x875, own work: busy " + Math.round(busy) + " ms");
+    } else System.out.println("  (this Java gives no processor time: the clock is used)");
 
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
+  static final java.util.concurrent.atomic.AtomicLong cpu = new java.util.concurrent.atomic.AtomicLong();
+  static final java.util.function.LongSupplier oldClock = GraphicsPower.clock;
+  static volatile boolean volatile_stop;
+  /** A drawing that costs the module ms of its own work (the fake processor clock). */
+  static void work(long ms) { cpu.addAndGet(ms); }
   static void sleep(long ms) { try { Thread.sleep(ms); } catch (InterruptedException e) { throw new RuntimeException(e); } }
 }
