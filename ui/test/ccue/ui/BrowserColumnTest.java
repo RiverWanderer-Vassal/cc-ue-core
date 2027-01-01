@@ -23,7 +23,9 @@ public final class BrowserColumnTest {
       JPanel col = new JPanel(new BrowserColumn()); JSplitPane ns = split(); JLabel nh = head(); JPanel nt = tours(), ne = ends();
       JLabel nbar = new JLabel("tour card"); nbar.setVisible(false);
       col.add(nh, BrowserColumn.HEAD); col.add(ns, BrowserColumn.SPLIT); col.add(nbar, BrowserColumn.BAR); col.add(nt, BrowserColumn.TOURS); col.add(ne, BrowserColumn.ENDS);
-      for (int w : new int[] { 900, 600, 420 }) {
+      // (900 and 600: at 420 whether the tour buttons still fit beside Feedback depends on the font's widths, where
+      // Napoleonics' BorderLayout and the core column part ways; the narrow column's own checks follow)
+      for (int w : new int[] { 900, 600 }) {
         for (int pass = 0; pass < 3; pass++) { old.setSize(w, 700); layoutAll(old); col.setSize(w, 700); layoutAll(col); }
         check(os.getBounds().equals(ns.getBounds()), w + ": split as Napoleonics' " + os.getBounds() + " vs " + ns.getBounds());
         check(oh.getBounds().equals(nh.getBounds()), w + ": heading as Napoleonics'");
