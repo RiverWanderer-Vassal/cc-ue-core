@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.225.1 (1 Jan 2027): HandWin docks only to the layouts a game has
+`HandWin.Host.layouts()` (default null: BAND, the row and COLUMN) lists the docked layouts a game has, in its own names; a Shift-drag to another edge lights nothing and docks nothing (`HandWin.modeFor`). Medieval (column only) lit a band at the top and then docked to the column. **Games with fewer than three docked layouts:** return them from `layouts()`. Core's HandStrip lays out every layout (BAND, ROW, COLUMN), so a game with only one should add the others (Medieval).
+
 ## v0.225.0 (1 Jan 2027): the shared controls every game has (close the gaps)
 Mark (29 Dec 2026): every UE game gets what Napoleonics has, without asking each time. The 1 Jan screen walk of all five games (Claude Doc https://claude.ai/artifact/DybT9NXReTm9J4otJtUR28) found these controls missing in some; each is now a core part with its words in an `EN` table (copy every key into all your languages):
 - `ccue.ui.RulesOffButton` (Host: state ON/ASKED/OFF, usable, other player's name, press): the commands panel's **Turn rules off…** button. Keys `ui.rulesOff.off/on/waiting` + `Tip`. Register `rulesOff.button`.

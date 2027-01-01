@@ -77,6 +77,11 @@ public final class HandWinTest {
     holder.interrupt();
     check(docked.equals(Arrays.asList("ROWS")) && !hw[0].isOpen() && !p.getBoolean("hand.detached", true), "docked: " + docked);
     HandDock.setShift(false);
+    // a game with only some docked layouts: the others light nothing and dock nothing (Medieval: column only)
+    java.util.Set<String> onlyCol = new java.util.HashSet<>(Arrays.asList("COLUMN"));
+    check(HandWin.modeFor("BAND", "ROW", onlyCol) == null && HandWin.modeFor("ROW", "ROW", onlyCol) == null && "COLUMN".equals(HandWin.modeFor("COLUMN", "ROW", onlyCol)), "only the game's layouts");
+    check("ROWS".equals(HandWin.modeFor("ROW", "ROWS", null)) && "BAND".equals(HandWin.modeFor("BAND", "ROWS", null)) && HandWin.modeFor(null, "ROW", null) == null, "null: every layout");
+    check("ROWS".equals(HandWin.modeFor("ROW", "ROWS", new java.util.HashSet<>(Arrays.asList("ROWS")))), "the row under the game's name");
     // the zone picture
     java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(400, 200, java.awt.image.BufferedImage.TYPE_INT_ARGB);
     Graphics2D g = im.createGraphics(); HandWin.paintZone(g, new Rectangle(0, 0, 400, 130), HandDock.dockText(null, "Above the battlefield"), false, null); g.dispose();
