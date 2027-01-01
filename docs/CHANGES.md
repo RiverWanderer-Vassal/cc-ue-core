@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.239.1 (1 Jan 2027): test-all shows why a build failed
+- `tools/test-all.sh`: a failed build with no `error` line now prints the build log's last 15 lines (a CI run showed only "BUILD FAILED"). Games: `tools/align-repo.sh`.
+
 ## v0.239.0 (1 Jan 2027): quick tests on every merge
 - `tools/test-all.sh --quick` runs only the tests marked `| quick` in `tools/tests.txt` (with its `quick-build:` line when there is one); `--build-only` only builds.
 - `.github/workflows/quick-tests.yml` (templates/repo; `tools/align-repo.sh` copies it): on every pull request and merge to main, the quick set, or only the build when the repository has no `ART_GMT_TOKEN` secret. Core runs its whole suite (`.github/workflows/tests.yml`).
