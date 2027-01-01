@@ -61,16 +61,20 @@ public class PieceSizesTest {
       check(ov > 0 && shows <= PieceSizes.LABEL_LEADER_SHOWS + 0.01 && shows >= (u == PieceSizes.Kind.LARGE ? 0.05 : u == PieceSizes.Kind.WIDE ? 0.2 : 0.35), w + ": the Leader tucked in, " + Math.round(shows * 100) + "% shows");
       if (u != PieceSizes.Kind.LARGE) check(PieceSizes.overlap(p.marker.getX(), p.marker.getY(), mk, mk, p.unit.getX(), p.unit.getY(), u.labelW(), u.labelH()) == 0, w + ": the marker never over the unit");
     }
-    // the One block view at the Labels view's absolute sizes and places (Mark, 1 Jan 2027, 11:09), no depth, all inside the hex
-    check(PieceSizes.Kind.FOOT.oneW() == PieceSizes.Kind.FOOT.labelW() && PieceSizes.Kind.MOUNTED.oneH() == PieceSizes.Kind.MOUNTED.labelH(), "One block: the Labels sizes");
+    // the One block view at the Labels view's absolute sizes (Mark, 1 Jan 2027, 11:09), the blocks' thickness counted (11:34), all inside the hex
+    check(PieceSizes.Kind.FOOT.oneW() == PieceSizes.Kind.FOOT.labelW() && PieceSizes.Kind.MOUNTED.oneH() == PieceSizes.Kind.MOUNTED.labelH() && PieceSizes.Kind.WIDE.oneW() == PieceSizes.Kind.WIDE.labelW(), "One block: the Labels sizes");
+    check(Math.abs(PieceSizes.Kind.LARGE.oneW() - PieceSizes.Kind.LARGE.labelW() * 0.97) < 1e-9, "One block: a large block 97% of its label (its thickness and Leader inside the hex)");
     for (PieceSizes.Kind u : units) for (PieceSizes.Kind l : leaders) {
       PieceSizes.Places p = PieceSizes.onePlaces(u, l);
       double[][] boxes = { { p.unit.getX(), p.unit.getY(), u.oneW(), u.oneH() }, { p.leader.getX(), p.leader.getY(), l.oneW(), l.oneH() } };
       boolean in = true;
       for (double[] b : boxes) for (int sx = -1; sx <= 1; sx += 2) for (int sy = -1; sy <= 1; sy += 2)
         if (PieceSizes.margin(b[0] + sx * b[2] / 2, b[1] + sy * b[3] / 2) < PieceSizes.EDGE_MM - 1e-6) in = false;
+      // (boxMargin works turned round: its x is the mirror of the places')
+      in &= PieceSizes.boxMargin(-p.unit.getX(), p.unit.getY(), u.oneW(), u.oneH(), true) >= PieceSizes.EDGE_MM - 1e-6 && PieceSizes.boxMargin(-p.leader.getX(), p.leader.getY(), l.oneW(), l.oneH(), true) >= PieceSizes.EDGE_MM - 1e-6;
       check(in, "One block sizes, " + u + " with " + l + ": inside the hex");
     }
+    check(PieceSizes.tiltFor("BLOCKS") && PieceSizes.tiltFor("FIGURES") && !PieceSizes.tiltFor("ONE_NUMBER") && !PieceSizes.tiltFor("ONE_ICONS") && !PieceSizes.tiltFor("LABELS") && !PieceSizes.tiltFor(null), "the tilted board only in Blocks and Figures");
     // the unit's code: one size on every label
     BufferedImage ci = new BufferedImage(400, 200, BufferedImage.TYPE_INT_ARGB);
     int[] chs = new int[2]; String[] codes = { "LN", "GHC" };
