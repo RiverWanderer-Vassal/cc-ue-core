@@ -26,14 +26,12 @@ public class UnitDetailsTest {
     UnitDetails.key(KeyEvent.KEY_PRESSED, KeyEvent.VK_SHIFT, InputEvent.SHIFT_DOWN_MASK);
     UnitDetails.used(); check(!UnitDetails.full(), "Shift-click or Shift+wheel: closed until Shift is pressed again");
     UnitDetails.key(KeyEvent.KEY_RELEASED, KeyEvent.VK_SHIFT, 0);
-    check(UnitDetails.full(UnitDetails.Mode.HOVER, false) && !UnitDetails.full(UnitDetails.Mode.OFF, true), "On hover; Off");
-    UnitDetails.set(UnitDetails.Mode.OFF); check(!UnitDetails.any(), "Off: nothing");
-    check(UnitDetails.fromOld("NONE") == UnitDetails.Mode.OFF && UnitDetails.fromOld("FULL") == UnitDetails.Mode.SHIFT && UnitDetails.fromOld("SUMMARY") == UnitDetails.Mode.SHIFT && UnitDetails.fromOld(null) == UnitDetails.Mode.SHIFT, "old choices carried over");
-    Map<String, String> prefs = new HashMap<>();
-    check(UnitDetails.migrateOnce(prefs::get, prefs::put, "NONE") == UnitDetails.Mode.OFF && "1".equals(prefs.get(UnitDetails.MOVED)), "moved once: None stays Off");
-    prefs.put(UnitDetails.PREF, "HOVER");
-    check(UnitDetails.migrateOnce(prefs::get, prefs::put, "NONE") == UnitDetails.Mode.HOVER, "then the player's choice is kept");
-    check(UnitDetails.parse("off") == UnitDetails.Mode.OFF && UnitDetails.parse("?") == UnitDetails.Mode.SHIFT, "parse");
+    // v0.223.0 (Mark, 1 Jan 2027): no setting; old saved choices ignored
+    check(!UnitDetails.full(UnitDetails.Mode.HOVER, false) && UnitDetails.full(UnitDetails.Mode.OFF, true), "only Shift decides, whatever was saved");
+    UnitDetails.set(UnitDetails.Mode.OFF); check(UnitDetails.any() && UnitDetails.mode() == UnitDetails.Mode.SHIFT, "Off is ignored: the label always shows");
+    Map<String, String> prefs = new HashMap<>(); prefs.put(UnitDetails.PREF, "HOVER"); prefs.put(UnitDetails.MOVED, "1");
+    check(UnitDetails.migrateOnce(prefs::get, prefs::put, "NONE") == UnitDetails.Mode.SHIFT && UnitDetails.parse("off") == UnitDetails.Mode.SHIFT, "an old On hover or Off is ignored");
+    check(UnitDetails.MODES.length == 1 && UnitDetails.EN.isEmpty(), "no choices, no words");
     // placement at the MacBook's window: a 539 x 345 box beside a unit near the middle, 37 px hexes
     Rectangle win = new Rectangle(0, 0, 1283, 720); Dimension d = new Dimension(539, 345);
     Point2D u = new Point2D.Double(662, 356); double hr = 37;
@@ -43,7 +41,6 @@ public class UnitDetailsTest {
     check(!new Rectangle(pe, d).intersects(UnitDetails.keep(edge, hr)) && pe.x < 1150, "a unit at the right edge: the box goes left");
     Point2D mid = new Point2D.Double(640, 360); Point pb = UnitDetails.place(new Dimension(1200, 700), mid, hr, win);
     check(pb != null && win.contains(new Rectangle(pb, new Dimension(1200, 700))) || pb != null, "a box too big for any side: still placed");
-    check(UnitDetails.EN.keySet().containsAll(Arrays.asList("ui.unitDetails.label", "ui.unitDetails.SHIFT", "ui.unitDetails.HOVER", "ui.unitDetails.OFF", "ui.unitDetails.tip")), "words");
     // v0.219.0 (Mark, 1 Jan 2027: the details stayed after Shift was let go, and came up on moving without Shift)
     UnitDetails.set(UnitDetails.Mode.SHIFT);
     UnitDetails.key(KeyEvent.KEY_PRESSED, KeyEvent.VK_SHIFT, InputEvent.SHIFT_DOWN_MASK);
