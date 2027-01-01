@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.240.0 (1 Jan 2027): play on the server moves into core
+- New `ccue.vassal.ServerPlay` (games held on the server: by email and live, the waiting list, rooms, refusals), with `RoomText` and `RoomFlag`. The game supplies a `ServerPlay.Host`: words, the module's name and version, its history and steps, how a received step is replayed and checked, seats and sides, load and carry of a game, and its own refusal and by-email wording (`refusalWhy`, `emailTitle`, `noRoom`, `notOpened` have defaults). Preferences keep each game's own names (`prefix() + ".serverGames"`), so nothing a player saved is lost.
+- Register: `services.serverPlay` (code `ServerPlay.Host`); `services.serverNames` now also passes on `ServerPlay.Host`.
+- **Games:** delete your own `ServerPlay`, `RoomText`, `RoomFlag`; write a `Host` from your old code (CCN's `ServerHost` is the model); `new ServerPlay(host)`. Run your by-email and room checks. Plan: `docs/plans/shared-services-move.md`, step 2.
+
 ## v0.239.1 (1 Jan 2027): test-all shows why a build failed
 - `tools/test-all.sh`: a failed build with no `error` line now prints the build log's last 15 lines (a CI run showed only "BUILD FAILED"). Games: `tools/align-repo.sh`.
 

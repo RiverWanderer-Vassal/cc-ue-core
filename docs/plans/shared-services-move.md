@@ -1,4 +1,4 @@
-# Plan: the seven copied services into core (step 1, ServerNames, in core v0.236.0)
+# Plan: the seven copied services into core (step 1, ServerNames, in core v0.236.0; step 2, ServerPlay, in v0.240.0)
 
 The overnight review (1 Jan 2027) found seven files copied into every game, 92 to 100% alike. Each game's copy drifts
 (a fix in one reaches the others only by hand), so each moves into core once, with a Host for what is the game's.
