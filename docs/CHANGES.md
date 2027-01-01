@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.243.0 (1 Jan 2027): the One block layout is core
+- New `ccue.ui.OneBlockLayout` (standards "One block layout"; Mark approved the flat sheets 15:51 and the tilted, half lean and 3.5 mm base block views 17:15): `get(new Mix(unitKind, leader, marker NONE/SQUARE/ROUND, flatCounter, baseBlock, tilted))` gives `Places` (unit, leader, marker, flat counter, base block), mm from the hex's centre. Flat: block face centres (depth drawn up and right), counter centres, the base block's top's centre (`baseTop(cx, cy)` its outline). Tilted (ground before the tilt): a block's x and its front face's foot, counter centres on the ground, the base block's x and near edge; a block standing on it is carried right by `onBase(places, foot, cosTilt)` (`LEAN` 0.5). Sizes are `Kind.oneW/oneH/oneD`; markers `Kind.MARKER.wMm`, round counters 19.05 mm.
+- Answers for every mix are carried in `OneBlockTable` (the search behind them, `OneBlockLayout.main`, takes about 25 minutes); a mix without one takes the nearest (flat counter dropped, round marker as square, marker, base block, Leader). Only tilted chariot/artillery with Battalion Mass and Iconic +1 stands in today.
+- Register: `one.layout` (code `OneBlockLayout.get(`). Test `OneBlockLayoutTest`.
+- **Napoleonics:** switched in its own PR (12 Days unchanged).
+- **Ancients, Medieval, Samurai Battles, Neptune:** place your One block pieces with `OneBlockLayout.get` (unit kind from `PieceSizes.Kind`; Ancients' Baggage Wagon / Wagon Laager is the base block, its special unit marker the square marker), draw counters face-on with `Bevel.of` in the flat view and on the board when tilted, and render your hex mixes for Mark.
+
 ## v0.242.0 (1 Jan 2027): FlatBlocks can move a group so its marker shows
 - `FlatBlocks.Spec.markerShowShare` (new, off by default; Mark 18:35: "the unit should shift down to reveal more of the marker"): the share of a marker that must show. A marked hex whose marker is hidden more than that moves its blocks and Leader down and left, by up to `markerShiftMaxMm` (6), no further out of the hex than they stood; where no such move shows it, the marker takes the nearest spot inside the hex where it shows (below or left of a Leader behind a mounted file of 3 or 4). `FlatBlocks.shows(ask, layout, marker, size)` gives the share that shows.
 - **Medieval:** set `markerShowShare` (0.8 shows 81-86% for foot and mounted files of 1 to 4 with a Leader in the test) and drop the game-side shift.
