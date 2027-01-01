@@ -2,6 +2,16 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.237.0 (1 Jan 2027): One block tilts, not Labels; a Leader shows beside a big unit; a card play is taken back with hidden hands too
+**Pieces (do these first; Ancients, Medieval and Samurai Battles align One block and Labels with Napoleonics on this version):**
+- `PieceSizes.tiltFor(view)` is now true for every view but Labels (Mark, 12:06: One block may tilt "just not for labels"). A One block piece on the tilted board keeps its thickness and stands with its bottom edge on the board.
+- `PieceSizes.onePairScale(unit)`: in One block a cavalry, artillery or large unit with a Leader, and the Leader, are drawn at 85% (`ONE_PAIR_FIT`) so the Leader can be recognised; `onePlaces` uses those sizes. Draw both at `oneW/oneH * onePairScale(unit)` when a Leader is with the unit.
+- The One block and Labels sizes are Napoleonics': foot 24 mm, mounted 29.3 mm, the rest in proportion (Labels `Kind.labelW/labelH` + `labelPlaces`; One block `Kind.oneW/oneH` + `onePlaces`), so the pieces make full use of the hex.
+
+**Card take-back with hidden hands:**
+Mark, 1 Jan 2027, 12:01: "a played card is revealed. However, that should not stop the card from being taken back to hand and hidden again!" (corrects v0.234.0). No core code: the service is never told of a play (the card's face and salt travel in the action), so nothing changes there.
+- **Games:** a step that is a Command card play whose only hidden part is the played card's own reveal no longer counts as revealed for Back and Reset (Napoleonics: `Action.onlyPlayedCardShown()` in `Game.stepRevealed`; not in 12 Days). Prove it between two computers with the hidden-hands stand-in dealer: play a card, take it back (each computer replays with its own view), check it is a stand-in again on the other computer, play another card, then the first later, with no refusal and the same game on both (Napoleonics: `CardTakeBackHiddenTest`).
+
 ## v0.236.0 (1 Jan 2027): ServerNames in core (shared services, step 1)
 `ccue.vassal.ServerNames` replaces each game's identical copy (docs/plans/shared-services-move.md). **Games:** delete `vassal/src/<pkg>/vassal/ServerNames.java`, make one `new ServerNames(host)` in ServerPlay (Host: your prefix such as "ccaue", `I18n::t`, `capNames()` false where armies are named as the scenario names them (Medieval, Samurai Battles), and ServerPlay's playerSecret/reason/fail/when/showCode/chooseLocal/open/enterCode), and call its `whoAreYouPlaying(id, seat, near)`, `list(near)`, `rename(...)`, `fetch()`, `last`. Register `services.serverNames`. Nothing a player sees changes; wire and keys are as before.
 
