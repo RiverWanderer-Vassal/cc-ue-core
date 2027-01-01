@@ -57,7 +57,7 @@ fi
 if ! cmp -s "$T/tools/jdk-check.sh" tools/jdk-check.sh; then
   note "tools/jdk-check.sh differs"; [ -z "$CHECK" ] && { cp "$T/tools/jdk-check.sh" tools/jdk-check.sh; chmod +x tools/jdk-check.sh; }
 fi
-for f in mac-build.sh deliver.sh; do   # Mac builds outside iCloud, scratch removed; only finished files into CCUE (docs/workflow.md)
+for f in mac-build.sh deliver.sh test-all.sh; do   # Mac builds outside iCloud (docs/workflow.md); test-all.sh, one test command (workflow.md, "Tests")
   if ! cmp -s "$T/tools/$f" "tools/$f"; then note "tools/$f differs"; [ -z "$CHECK" ] && { cp "$T/tools/$f" "tools/$f"; chmod +x "tools/$f"; }; fi
 done
 if [ -z "$CHECK" ]; then mkdir -p tools/i18n; fi
