@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'   # as the tests were measured (Vassal 3.8 bundles Java 21); builds still --release 11
       - name: Tools for the window tests
         run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb openbox xdotool wmctrl ffmpeg fonts-dejavu-core fonts-liberation fonts-liberation2 fonts-freefont-ttf fonts-crosextra-carlito fonts-crosextra-caladea fonts-ipafont-gothic fonts-wqy-zenhei fonts-noto-color-emoji fonts-inter > /dev/null   # the fonts the tests were measured with
       - name: Vassal
