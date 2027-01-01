@@ -66,16 +66,19 @@ public class PieceSizesTest {
     check(Math.abs(PieceSizes.Kind.LARGE.oneW() - PieceSizes.Kind.LARGE.labelW() * 0.97) < 1e-9, "One block: a large block 97% of its label (its thickness and Leader inside the hex)");
     for (PieceSizes.Kind u : units) for (PieceSizes.Kind l : leaders) {
       PieceSizes.Places p = PieceSizes.onePlaces(u, l);
-      double[][] boxes = { { p.unit.getX(), p.unit.getY(), u.oneW(), u.oneH() }, { p.leader.getX(), p.leader.getY(), l.oneW(), l.oneH() } };
+      double f = PieceSizes.onePairScale(u), uw = u.oneW() * f, uh = u.oneH() * f, lw = l.oneW() * f, lh = l.oneH() * f;
+      double[][] boxes = { { p.unit.getX(), p.unit.getY(), uw, uh }, { p.leader.getX(), p.leader.getY(), lw, lh } };
       boolean in = true;
       for (double[] b : boxes) for (int sx = -1; sx <= 1; sx += 2) for (int sy = -1; sy <= 1; sy += 2)
         if (PieceSizes.margin(b[0] + sx * b[2] / 2, b[1] + sy * b[3] / 2) < PieceSizes.EDGE_MM - 1e-6) in = false;
       // (boxMargin works turned round: its x is the mirror of the places')
-      in &= PieceSizes.boxMargin(-p.unit.getX(), p.unit.getY(), u.oneW(), u.oneH(), true) >= PieceSizes.EDGE_MM - 1e-6 && PieceSizes.boxMargin(-p.leader.getX(), p.leader.getY(), l.oneW(), l.oneH(), true) >= PieceSizes.EDGE_MM - 1e-6;
+      in &= PieceSizes.boxMargin(-p.unit.getX(), p.unit.getY(), uw, uh, true) >= PieceSizes.EDGE_MM - 1e-6 && PieceSizes.boxMargin(-p.leader.getX(), p.leader.getY(), lw, lh, true) >= PieceSizes.EDGE_MM - 1e-6;
       check(in, "One block sizes, " + u + " with " + l + ": inside the hex");
-      check(p.leader.getY() + l.oneH() / 2 <= p.unit.getY() + u.oneH() / 2 + 1e-9, "One block sizes, " + u + " with " + l + ": the unit's bottom edge level with or below the Leader's (it stands, not hangs)");
+      double shows = 1 - PieceSizes.overlap(p.leader.getX(), p.leader.getY(), lw, lh, p.unit.getX(), p.unit.getY(), uw, uh) / (lw * lh);
+      check(shows >= (u == PieceSizes.Kind.LARGE ? 0.3 : 0.5), "One block sizes, " + u + " with " + l + ": enough of the Leader shows to know him (" + Math.round(shows * 100) + "%)");
+      check(p.leader.getY() + lh / 2 <= p.unit.getY() + uh / 2 + 1e-9, "One block sizes, " + u + " with " + l + ": the unit's bottom edge level with or below the Leader's (it stands, not hangs)");
     }
-    check(PieceSizes.tiltFor("BLOCKS") && PieceSizes.tiltFor("FIGURES") && !PieceSizes.tiltFor("ONE_NUMBER") && !PieceSizes.tiltFor("ONE_ICONS") && !PieceSizes.tiltFor("LABELS") && !PieceSizes.tiltFor(null), "the tilted board only in Blocks and Figures");
+    check(PieceSizes.tiltFor("BLOCKS") && PieceSizes.tiltFor("FIGURES") && PieceSizes.tiltFor("ONE_NUMBER") && PieceSizes.tiltFor("ONE_ICONS") && !PieceSizes.tiltFor("LABELS") && !PieceSizes.tiltFor("LABELS_UE") && !PieceSizes.tiltFor(null), "the tilted board in Blocks, Figures and One block, never Labels");
     // the unit's code: one size on every label
     BufferedImage ci = new BufferedImage(400, 200, BufferedImage.TYPE_INT_ARGB);
     int[] chs = new int[2]; String[] codes = { "LN", "GHC" };
