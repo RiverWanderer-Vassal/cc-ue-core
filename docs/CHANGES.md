@@ -2,6 +2,15 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.244.0 (1 Jan 2027): the Labels layout is core
+- New `ccue.ui.LabelLayout` (standards "Labels layout"; Mark approved the labels sheet for all five games, 21:48): `get(new OneBlockLayout.Mix(unitKind, leader, marker, flatCounter, baseBlock, tilted))` gives each piece's place in the Labels view, in mm from the hex's centre: a label's centre, a counter's centre, the base block's centre (`LabelLayout.baseW()` x `baseH()`, a Leader label laid flat). Labels are never tilted: `tilted` is ignored.
+- `Places.markerUnder` / `flatUnder`: that counter lies partly under the labels, so draw it before them (Paper Strength, tucked left and up). Draw order: base block, counters marked under, then the rest back to front by their bottom edges.
+- New `PieceLook.labelCounterBevelled` (same arguments as `labelCounter`): the label face-on with core `Bevel`'s bevel in place of the drop shadow, drawn at the screen's resolution and kept. Counters (square, Battalion Mass, round counters) face-on with `Bevel.of`, as in One block; the base block as the One block flat view's black block with its sticker inset.
+- Answers for every flat mix are carried in `LabelTable`; a mix without one takes the nearest, as in One block. The One block search now also runs at the Labels sizes (`OneBlockSolver.labels`, table writers only); the One block table is unchanged.
+- Register: `labels.layout` (code `LabelLayout.get(`), `labels.bevel` (code `labelCounterBevelled(`). Test `LabelLayoutTest`.
+- **Napoleonics:** switched in its own PR (12 Days unchanged).
+- **Ancients, Medieval, Samurai Battles, Neptune:** place your Labels pieces with `LabelLayout.get` (the same `Mix` you give `OneBlockLayout.get`; Ancients' Baggage Wagon / Wagon Laager is the base block, its special unit marker the square marker), draw them face-on with `Bevel.of`, and render your hex mixes against the approved sheet (`/mnt/project-files/one-block/labels-bevelled-v4.png`). Add `labels.layout` and `labels.bevel` to `standards-owed.txt` until you do.
+
 ## v0.243.4 (1 Jan 2027): a piece alone stands no further forward than the mounted block (tilted One block); markers.bevel only for games with counters on hexes
 - `OneBlockLayout.LONE_FOOT_MAX` (14.45 mm): in the tilted view no piece alone in its hex has its foot nearer the front. A Leader alone and a large block alone (an elephant) move about 3 mm back (Mark, 21:15, on the tilted sheet's Leader alone: "bottom edge slightly back"). Foot, mounted and wide blocks alone don't move.
 - **Games whose lone Leader does not use the table yet (Napoleonics, Ancients):** in the tilted One block view, stand a Leader alone at `OneBlockLayout.get(new Mix(null, true, Marker.NONE, false, false, true)).leader`. Before, both stood his block centred on the hex's middle.
