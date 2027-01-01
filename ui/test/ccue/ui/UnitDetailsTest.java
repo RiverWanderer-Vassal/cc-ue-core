@@ -44,6 +44,28 @@ public class UnitDetailsTest {
     Point2D mid = new Point2D.Double(640, 360); Point pb = UnitDetails.place(new Dimension(1200, 700), mid, hr, win);
     check(pb != null && win.contains(new Rectangle(pb, new Dimension(1200, 700))) || pb != null, "a box too big for any side: still placed");
     check(UnitDetails.EN.keySet().containsAll(Arrays.asList("ui.unitDetails.label", "ui.unitDetails.SHIFT", "ui.unitDetails.HOVER", "ui.unitDetails.OFF", "ui.unitDetails.tip")), "words");
+    // v0.219.0 (Mark, 1 Jan 2027: the details stayed after Shift was let go, and came up on moving without Shift)
+    UnitDetails.set(UnitDetails.Mode.SHIFT);
+    UnitDetails.key(KeyEvent.KEY_PRESSED, KeyEvent.VK_SHIFT, InputEvent.SHIFT_DOWN_MASK);
+    UnitDetails.input(InputEvent.SHIFT_DOWN_MASK);
+    check(UnitDetails.full(), "the pointer moving with Shift down keeps the details");
+    UnitDetails.input(0);
+    check(!UnitDetails.full(), "the pointer moving without Shift closes them, though no release was seen");
+    UnitDetails.key(KeyEvent.KEY_PRESSED, KeyEvent.VK_SHIFT, InputEvent.SHIFT_DOWN_MASK);
+    UnitDetails.key(KeyEvent.KEY_RELEASED, KeyEvent.VK_A, 0);
+    check(!UnitDetails.full(), "any key event without Shift in its modifiers closes them");
+    boolean[] sys = { true }; UnitDetails.KeyState.override = () -> sys[0];
+    UnitDetails.key(KeyEvent.KEY_PRESSED, KeyEvent.VK_SHIFT, InputEvent.SHIFT_DOWN_MASK);
+    check(UnitDetails.full(), "Shift down, and the system agrees: the details");
+    sys[0] = false;
+    check(!UnitDetails.full(), "the system says Shift is up (its release reached no window): closed at the next look, pointer still");
+    UnitDetails.key(KeyEvent.KEY_PRESSED, KeyEvent.VK_SHIFT, InputEvent.SHIFT_DOWN_MASK);
+    check(!UnitDetails.shiftHeld(), "a stale Shift press the system says is up does not open them");
+    UnitDetails.KeyState.override = () -> null; sys[0] = true;
+    UnitDetails.key(KeyEvent.KEY_PRESSED, KeyEvent.VK_SHIFT, InputEvent.SHIFT_DOWN_MASK);
+    check(UnitDetails.full(), "where the system cannot be asked, the events decide");
+    UnitDetails.input(0); UnitDetails.KeyState.override = null;
+    check(!UnitDetails.full(), "and close it");
     UnitDetails.set(UnitDetails.Mode.SHIFT); UnitDetails.unlisten(r);
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     System.exit(fails == 0 ? 0 : 1);
