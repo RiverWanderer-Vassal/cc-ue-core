@@ -2,6 +2,11 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.231.0 (1 Jan 2027): quick tests on every merge
+- `tools/test-all.sh --quick` runs only the tests marked `| quick` in `tools/tests.txt` (with its `quick-build:` line when there is one); `--build-only` only builds.
+- `.github/workflows/quick-tests.yml` (templates/repo; `tools/align-repo.sh` copies it): on every pull request and merge to main, the quick set, or only the build when the repository has no `ART_GMT_TOKEN` secret. Core runs its whole suite (`.github/workflows/tests.yml`).
+- **Games:** run `tools/align-repo.sh`, mark about two minutes of fast tests `| quick` (no art, window manager or server), and add a `quick-build:` line if the full build does more than the quick tests need. Docs: `docs/workflow.md`, "Quick tests on every merge".
+
 ## v0.230.0 (1 Jan 2027): One block at the Labels sizes; closing the hand window only closes it; Escape toggles it
 Mark, 1 Jan 2027, 11:09, 11:12 and 11:17 (standards rows "One block at the Labels sizes, standing on the board", "Closing the hand window only closes it", "Escape opens and closes the hand window").
 - **One block:** `PieceSizes.Kind.oneW()`/`oneH()` (the Labels sizes: foot 24 mm, mounted 29.3 mm, the rest in proportion) and `PieceSizes.onePlaces(unit, leader)` (the Labels places). Draw the One block view at these sizes and places, with **no block depth, flat or tilted**: the block stands flat on the board and a tilted view's shadow starts at its bottom edge (never offset below it, never a block hanging in front of the Leader's). `Kind.blockMm()` and `places(..., true)` stay for the Blocks view. Register `one.sizes`.
