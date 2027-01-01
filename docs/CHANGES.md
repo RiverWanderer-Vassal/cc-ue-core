@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.227.1 (1 Jan 2027): test-all names checks with no package correctly
+`tools/test-all.sh` read a check with no `package` line (Napoleonics' `harness/TourCheck.java` and others) as ".TourCheck", so the "every test is listed" pass failed it even when `tools/tests.txt` listed it. It now uses the bare name. **Games:** take `tools/align-repo.sh` (no change to `tests.txt`).
+
 ## v0.227.0 (1 Jan 2027): register checks from the Samurai Battles bump
 From Samurai Battles 0.0.103 (PR 165).
 - **`vassal.oneDoor` looks only at the Vassal side:** new kinds `ui-code` / `no-ui-code` (vassal/src only) in `tools/standards_check.py`; the row is now `no-ui-code`. The engine never touches Vassal, so an engine copying its own game by reflection (Samurai Battles `GameCopy`, `Game`) is not a door into Vassal. **Games:** run `tools/align-repo.sh` (or take the game's align PR) for the new `standards_check.py`; a game that owed `vassal.oneDoor` only for engine code then drops it from `standards-owed.txt` (Samurai Battles). With the old script the row reads as before.
