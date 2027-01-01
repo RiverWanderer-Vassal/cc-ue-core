@@ -28,10 +28,17 @@ public class UnitDetailsTest {
     UnitDetails.key(KeyEvent.KEY_RELEASED, KeyEvent.VK_SHIFT, 0);
     // v0.223.0 (Mark, 1 Jan 2027): no setting; old saved choices ignored
     check(!UnitDetails.full(UnitDetails.Mode.HOVER, false) && UnitDetails.full(UnitDetails.Mode.OFF, true), "only Shift decides, whatever was saved");
-    UnitDetails.set(UnitDetails.Mode.OFF); check(UnitDetails.any() && UnitDetails.mode() == UnitDetails.Mode.SHIFT, "Off is ignored: the label always shows");
+    UnitDetails.set(UnitDetails.Mode.OFF); check(UnitDetails.any() && UnitDetails.mode() == UnitDetails.Mode.SHIFT, "an old Off is ignored: the label shows by default");
+    UnitDetails.setSummary(false); check(!UnitDetails.any() && UnitDetails.full(UnitDetails.Mode.SHIFT, true), "summary off: no label, Shift still gives the details"); UnitDetails.setSummary(true);
     Map<String, String> prefs = new HashMap<>(); prefs.put(UnitDetails.PREF, "HOVER"); prefs.put(UnitDetails.MOVED, "1");
     check(UnitDetails.migrateOnce(prefs::get, prefs::put, "NONE") == UnitDetails.Mode.SHIFT && UnitDetails.parse("off") == UnitDetails.Mode.SHIFT, "an old On hover or Off is ignored");
-    check(UnitDetails.MODES.length == 1 && UnitDetails.EN.isEmpty(), "no choices, no words");
+    check(UnitDetails.MODES.length == 1 && UnitDetails.EN.keySet().equals(new java.util.LinkedHashSet<>(Arrays.asList("ui.unitDetails.summary", "ui.unitDetails.summaryTip", "ui.unitDetails.hint"))), "one setting, its words and the hint");
+    UnitDetails.usesForTest(0); check(UnitDetails.hint(), "the hint at first");
+    UnitDetails.usesForTest(2); UnitDetails.key(KeyEvent.KEY_PRESSED, KeyEvent.VK_SHIFT, InputEvent.SHIFT_DOWN_MASK);
+    UnitDetails.shownFull(); UnitDetails.shownFull(); check(!UnitDetails.hint(), "the third use, counted once a press: the hint goes");
+    UnitDetails.key(KeyEvent.KEY_RELEASED, KeyEvent.VK_SHIFT, 0); UnitDetails.usesForTest(1);
+    UnitDetails.key(KeyEvent.KEY_PRESSED, KeyEvent.VK_SHIFT, InputEvent.SHIFT_DOWN_MASK); UnitDetails.shownFull(); UnitDetails.shownFull();
+    check(UnitDetails.hint(), "two showings in one press count once"); UnitDetails.key(KeyEvent.KEY_RELEASED, KeyEvent.VK_SHIFT, 0);
     // placement at the MacBook's window: a 539 x 345 box beside a unit near the middle, 37 px hexes
     Rectangle win = new Rectangle(0, 0, 1283, 720); Dimension d = new Dimension(539, 345);
     Point2D u = new Point2D.Double(662, 356); double hr = 37;
