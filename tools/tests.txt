@@ -24,6 +24,7 @@ ccue.vassal.TestReportTest
 ccue.vassal.TestReportPromptTest
 ccue.vassal.FeedbackTest
 ccue.vassal.IssueReporterTest
+ccue.vassal.ServerNamesTest
 ccue.legacy.V4BridgeTest
 ccue.vassal.AiNotebooksTest
 ccue.vassal.RosterScrubTest
