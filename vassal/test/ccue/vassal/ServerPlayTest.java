@@ -60,6 +60,9 @@ public final class ServerPlayTest {
     check("refused".equals(ServerPlay.reason(new DiceService.Refused(409, "refused"))), "the room's refusal as it says it");
     check(!sp.active() && !sp.mayClaim() && !sp.playingBack(), "no room open: nothing to send, claim or play back");
     check(ServerPlay.NAMES != null, "the player names share the host");
+    check("French".equals(f.armyName("FRENCH")), "armyName: a nation's name reads French by default");
+    ServerPlay.Host own = new Fake() { @Override public String armyName(String army) { return army; } };
+    check("Sassanid Persian".equals(own.armyName("Sassanid Persian")), "armyName: a game keeps its scenario's side names");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     System.exit(fails == 0 ? 0 : 1);
   }

@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.241.1 (1 Jan 2027): ServerPlay keeps a game's army names and opens its own Discord invite
+- `ServerPlay.Host.armyName(army)` (new, default as before: "FRENCH" reads "French"): the army's name in the chat's seat names, the waiting list and the open game's line. A game whose armies are the scenario's own side names ("Sassanid Persian", "House of York") returns it unchanged.
+- The sign-in dialog's "Join the Discord server" link now names the module (`Fair.SERVICE_MODULE`, service 0.6.59), as `FairPlaySignIn` already did, so it leads to the game's own invite and role.
+- **Napoleonics:** nothing to do (its nation names read as before; "CCNue" was already sent by `FairPlaySignIn`).
+- **Medieval** (and any game with side names as armies): override `armyName` to return the name unchanged.
+
 ## v0.241.0 (1 Jan 2027): the flat multi-block layout and the marker bevel are core
 - New `ccue.ui.FlatBlocks` (standards "Flat multi-block layout"; Mark, 1 Jan 2027, 18:40): where a hex's pieces stand in the flat Blocks view, in mm from the hex's centre: the unit's blocks (single file or two up, spread as far as the hex allows), an attached Leader, a counter or marker behind them (`Layout.marker`, or `markerNear` for a counter of another size), and Ancients' base block (`Layout.base`). The game gives the pieces' sizes in an `Ask` and its spacing in a `Spec` (which arm stands two up stays the game's); results are cached per mix.
 - New `ccue.ui.Bevel.of(image)`: the one bevel for every counter and marker in the flat views (Napoleonics' counters' bevel), in place of a drop shadow.
