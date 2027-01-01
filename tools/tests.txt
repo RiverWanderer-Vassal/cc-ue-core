@@ -123,6 +123,7 @@ ccue.ui.GuestIntroTest
 ccue.ui.ChatPlaceTest
 ccue.ui.ChatWindowWmTest | wm | may-skip: needs xdotool and wmctrl
 ccue.ui.StandingBlocksTest
+ccue.ui.FlatBlocksTest
 ccue.ui.LeaderMarkTest
 ccue.ui.SheetMapTest
 ccue.ui.BotStepBarTest

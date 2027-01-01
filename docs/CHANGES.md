@@ -2,6 +2,14 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.241.0 (1 Jan 2027): the flat multi-block layout and the marker bevel are core
+- New `ccue.ui.FlatBlocks` (standards "Flat multi-block layout"; Mark, 1 Jan 2027, 18:40): where a hex's pieces stand in the flat Blocks view, in mm from the hex's centre: the unit's blocks (single file or two up, spread as far as the hex allows), an attached Leader, a counter or marker behind them (`Layout.marker`, or `markerNear` for a counter of another size), and Ancients' base block (`Layout.base`). The game gives the pieces' sizes in an `Ask` and its spacing in a `Spec` (which arm stands two up stays the game's); results are cached per mix.
+- New `ccue.ui.Bevel.of(image)`: the one bevel for every counter and marker in the flat views (Napoleonics' counters' bevel), in place of a drop shadow.
+- Register: `blocks.flatLayout` (code `FlatBlocks.`), `markers.bevel` (code `Bevel.of(`).
+- **Napoleonics:** switched in its own PR (12 Days keeps its old spacing: `FlatBlocks` with the classic `Spec`).
+- **Ancients:** take the Spec from `FlatBlocksTest.ancients()` (the approved v12 sheet; checked identical in a scratch build but for the special marker beside a Leader on a base block, 0.15 mm); twoUp stays `foot && blocks >= 2 && !(blocks == 2 && !warMachine)`; draw `Layout.marker` with `Bevel.of` on the v4.3 module's red special star (`marker_special.png`, into the private art repo), before the Leader and the blocks; the base block's face at `Layout.base`, its edges to the bottom and right (`Spec.baseEdgeMm`); a Leader alone on a base block at `Layout.leader`.
+- **Medieval, Samurai Battles:** move your flat block placement onto `FlatBlocks` with a `Spec` of your own, and bevel your counters and markers with `Bevel.of`, with a rendered sheet of your hex mixes for Mark.
+
 ## v0.240.0 (1 Jan 2027): play on the server moves into core
 - New `ccue.vassal.ServerPlay` (games held on the server: by email and live, the waiting list, rooms, refusals), with `RoomText` and `RoomFlag`. The game supplies a `ServerPlay.Host`: words, the module's name and version, its history and steps, how a received step is replayed and checked, seats and sides, load and carry of a game, and its own refusal and by-email wording (`refusalWhy`, `emailTitle`, `noRoom`, `notOpened` have defaults). Preferences keep each game's own names (`prefix() + ".serverGames"`), so nothing a player saved is lost.
 - Register: `services.serverPlay` (code `ServerPlay.Host`); `services.serverNames` now also passes on `ServerPlay.Host`.
