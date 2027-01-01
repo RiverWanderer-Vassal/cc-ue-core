@@ -3,6 +3,8 @@ package ccue.engine;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Collections;
+import java.util.ArrayList;
 
 /** Hidden hands, the module's side (Hands): keys, unlocking a card the real service locked, fingerprints, wire text. */
 public class HandsTest {
@@ -62,6 +64,16 @@ public class HandsTest {
     String ab = Hands.nextPlace(Hands.nextPlace(Hands.OPENING, "A"), "B"), ba = Hands.nextPlace(Hands.nextPlace(Hands.OPENING, "B"), "A");
     check(ab.equals(ba) && ab.length() == 64 && !ab.equals(Hands.nextPlace(Hands.OPENING, "A")) && !ab.equals(Hands.OPENING), "a place counts every action, in any order");
     check(Hands.nextPlace("f".repeat(64), "A").length() == 64, "a place stays 64 digits");
+    // rule steps (service 0.6.74): a deal's kind ends its message; the card rules' choice and new hands; a card put back unseen
+    String plain = Hands.dealMessage("CCAue", G, 4, Hands.OPENING, "AB", "N", slots, "1-3", "", 2);
+    check(Hands.dealMessage("CCAue", G, 4, Hands.OPENING, "AB", "N", slots, "1-3", "", 2, Hands.FRESH).equals(plain + "|fresh") && Hands.dealMessage("CCAue", G, 4, Hands.OPENING, "AB", "N", slots, "1-3", "", 2, Hands.choiceEnding(0)).equals(plain + "|choice:0") && Hands.dealMessage("CCAue", G, 4, Hands.OPENING, "AB", "N", slots, "1-3", "", 2, "").equals(plain), "a new hand and a choice end their deal's message as the service signs them");
+    check(!Hands.dealSigned("CCAue", G, 4, Hands.OPENING, "AB", "N", slots, "1-3", "", 2, "|fresh|choice:1", "x") && !Hands.dealSigned("CCAue", G, 4, Hands.OPENING, "AB", "N", slots, "1-3", "", 2, "|other", "x"), "no other ending is taken");
+    List<String[]> none = new ArrayList<>(), no = new ArrayList<>(); no.add(new String[] { "BOTTOM", "CARD_2" });
+    Hands.Rules r0 = new Hands.Rules("f", none, new ArrayList<>(), no), r1 = new Hands.Rules("f", none, new ArrayList<>(), no, Collections.singletonList(new String[] { "BOTTOM", "CARD_5" }), 2);
+    String m0 = Hands.rulesMessage("CCAue", G, r0, new ArrayList<>());
+    check(m0.equals("cchandr|CCAue|" + G + "|f|||BOTTOM:CARD_2") && Hands.rulesMessage("CCAue", G, r1, new ArrayList<>()).equals(m0 + "|choice:BOTTOM:CARD_5|newHands:2"), "the rules' words carry the choice and new hands only when there are any (as 0.6.73 otherwise)");
+    check(!r0.same(r1) && !r1.isEmpty(), "rules with a choice are other rules");
+    check(Hands.putBackMessage("CCAue", G, "AB", "BOTTOM", 7).equals("cchand1b|CCAue|" + G + "|ab|BOTTOM|7"), "a card put back unseen, as the service signs it");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
