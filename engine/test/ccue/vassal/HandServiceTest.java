@@ -125,10 +125,36 @@ public class HandServiceTest {
     check(refused(403, () -> HandService.relock(g, "TOP", stolen, "BOTTOM", kb)), "the opponent cannot take a seat over");
     HandService.finish(g, "TOP", kt); check(HandService.finish(g, "BOTTOM", kb), "End game from both: over");
   }
+  /** Card rules fixed at registration (service 0.6.73): start cards face up, cards out, cards kept out of one opening hand. */
+  static void rules() throws Exception {
+    String M = Fair.SERVICE_MODULE = "CCNue", P = Hands.OPENING;
+    List<String> deck = new ArrayList<>(); for (int i = 1; i <= 15; i++) deck.add("CARD_" + i);
+    List<HandService.Seat> seats = Arrays.asList(new HandService.Seat("TOP", "TOP", false), new HandService.Seat("BOTTOM", "BOTTOM", false));
+    Hands.Rules r = new Hands.Rules(Hands.sha256("start card CARD_1 for TOP; CARD_3 out; BOTTOM never opens with CARD_2"),
+        java.util.Collections.singletonList(new String[] { "TOP", "CARD_1" }), java.util.Collections.singletonList("CARD_3"), java.util.Collections.singletonList(new String[] { "BOTTOM", "CARD_2" }));
+    String g = DiceService.newGame("hand service test"), st = HandService.newStarter();
+    HandService.Registered reg = HandService.register(g, deck, seats, st, null, false, r);
+    check(reg.faceUp.size() == 1 && reg.faceUp.get(0).k == 1 && reg.faceUp.get(0).card.equals("CARD_1") && reg.faceUp.get(0).seat.equals("TOP"), "rules: the start card is dealt face up as card 1");
+    check(Hands.rulesSigned(M, g, r, reg.faceUp, reg.sig), "rules: signed with the start card");
+    Hands.FaceUp f = reg.faceUp.get(0);
+    check(!Hands.rulesSigned(M, g, r, java.util.Collections.singletonList(new Hands.FaceUp(1, "TOP", "CARD_4", f.salt, f.fp)), reg.sig), "rules: another card in its place does not check out");
+    Hands.Rules other = new Hands.Rules(r.fp, r.faceUp, java.util.Collections.emptyList(), r.notOpening);
+    check(!Hands.rulesSigned(M, g, other, reg.faceUp, reg.sig) && !other.same(r) && r.same(r), "rules: nor other rules");
+    check(HandService.register(g, deck, seats, st, null, false, r).faceUp.size() == 1, "rules: registering again with the same rules gives the same start card");
+    check(refused(409, () -> HandService.register(g, deck, seats, st, null, false, other)), "rules: other rules for the same game refused");
+    Hands.SeatKey kt = Hands.seatKey("root of the top player, 32 byte".getBytes(StandardCharsets.UTF_8), M, g), kb = Hands.seatKey("root of the bottom player, 32b.".getBytes(StandardCharsets.UTF_8), M, g);
+    HandService.claim(g, "TOP", kt); HandService.claim(g, "BOTTOM", kb);
+    HandService.Deal d = HandService.deal(g, P, Fair.actionHash("START"), "BOTTOM", 12, "", "", HandService.Caller.starter(st));
+    List<String> got = new ArrayList<>();
+    for (Hands.Slot sl : d.cards) got.add(Hands.unlock(kb, sl, Hands.context(M, g, sl.k, "BOTTOM")).card);
+    check(got.size() == 12 && !got.contains("CARD_1") && !got.contains("CARD_2") && !got.contains("CARD_3"), "rules: BOTTOM's opening hand takes the other 12 cards: no start card, no card out, not CARD_2 " + got);
+    String rec = HandService.record(g);
+    check(rec.contains("\"rules\"") && rec.contains("CARD_1"), "rules: the public record gives them");
+  }
   public static void main(String[] a) throws Exception {
     watch(); older();
     if (System.getProperty("ccue.diceUrl") == null || System.getProperty("ccue.diceKey") == null) { System.out.println("online part SKIPPED (no -Dccue.diceUrl / -Dccue.diceKey)"); System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED"); if (fails > 0) System.exit(1); return; }
-    proved(); tied();
+    proved(); tied(); rules();
     Fair.SERVICE_MODULE = "WeimarXE";   // a game registered without proof, as the modules that have not moved over
     String M = Fair.SERVICE_MODULE;
     List<String> deck = Arrays.asList("ORDER_ONE", "ORDER_TWO", "ORDER_THREE", "LEFT_FLANK", "CENTRE", "RIGHT_FLANK", "LEADERSHIP_ANY", "FIRST_STRIKE", "COUNTER_ATTACK", "I_AM_SPARTACUS");

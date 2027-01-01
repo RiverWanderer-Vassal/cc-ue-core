@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.221.0 (1 Jan 2027): card rules fixed when hidden hands are registered
+`HandService.register(game, deck, seats, starter, main, byRoll, Hands.Rules)` (service 0.6.73) registers a battle's card rules with its hidden hands: cards a seat starts with face up (`faceUp`, dealt at once as deal 0 and signed), cards out of the deck (`out`), and cards a seat may not hold in its opening hand (`notOpening`). `Hands.Rules` carries `fp`, the SHA-256 of the scenario's card-rule text. The reply's face-up cards come back as `Hands.FaceUp` (k, seat, card, salt, fp), checked with `Hands.rulesSigned`; `register` throws when they do not check out or the service does not know card rules. docs/fair-play.md rule 13, "Card rules fixed at registration". **Games:** version bump only; a game with open hands for card special rules (Ancients START_CARD, HAND_EXCLUDE) can now hide them. Test `ccue.vassal.HandServiceTest` against a local service (its new `rules` part).
+
 ## v0.220.1 (1 Jan 2027): Shift docking asks the key itself
 `HandDock.shiftDown()` asks the Shift key itself where `UnitDetails.KeyState` can (macOS, Windows, Java 22 or later), so Shift pressed or let go in the middle of dragging the hand window by its title bar counts, which the module hears no event for. Elsewhere it goes by events as before. **Games:** version bump only.
 
