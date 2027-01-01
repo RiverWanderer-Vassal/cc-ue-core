@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.233.0 (1 Jan 2027): One block: the unit's bottom edge level with or below its Leader's
+`PieceSizes.onePlaces` no longer lets the Leader's block reach lower than his unit's (it did beside foot, cavalry and artillery, so the unit in front looked hung on him, as in Mark's 11:09 picture). **Games:** nothing to do beyond taking it (the places come from core).
+
 ## v0.232.0 (1 Jan 2027): One block keeps its block thickness; the tilted board only in Blocks and Figures
 Mark, 1 Jan 2027, 11:34, correcting v0.230.0: "When I say blocks I mean drawn 3d isomorphic. 3d, I have been using to refer to the tilted board - which only applies to multiblock and figures."
 - **One block keeps its drawn thickness** at the Labels sizes: `PieceSizes.onePlaces(unit, leader)` now counts the block's sides (it was the Labels places), and a large block is `ONE_LARGE_FIT` (97%) of its label so it, its Leader and their sides stay inside the hex. Draw One block with depth again, at `Kind.oneW`/`oneH`. Its bottom edge sits on the board: no shadow in flat views, no offset shadow under it.
