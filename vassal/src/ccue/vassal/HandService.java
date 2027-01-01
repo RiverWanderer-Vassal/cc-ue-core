@@ -89,11 +89,12 @@ public final class HandService {
   static String rulesJson(Hands.Rules r) {
     StringBuilder b = new StringBuilder("{\"fp\":").append(q(r.fp)).append(",\"faceUp\":[");
     for (int i = 0; i < r.faceUp.size(); i++) { if (i > 0) b.append(','); b.append("{\"seat\":").append(q(r.faceUp.get(i)[0])).append(",\"card\":").append(q(r.faceUp.get(i)[1])).append(",\"when\":\"start\"}"); }
+    for (int i = 0; i < r.choice.size(); i++) { if (i > 0 || !r.faceUp.isEmpty()) b.append(','); b.append("{\"seat\":").append(q(r.choice.get(i)[0])).append(",\"card\":").append(q(r.choice.get(i)[1])).append(",\"when\":\"choice\"}"); }   // rule steps (service 0.6.74): taken at the rule's moment
     b.append("],\"out\":[");
     for (int i = 0; i < r.out.size(); i++) { if (i > 0) b.append(','); b.append(q(r.out.get(i))); }
     b.append("],\"notOpening\":[");
     for (int i = 0; i < r.notOpening.size(); i++) { if (i > 0) b.append(','); b.append("{\"seat\":").append(q(r.notOpening.get(i)[0])).append(",\"card\":").append(q(r.notOpening.get(i)[1])).append('}'); }
-    return b.append("]}").toString();
+    return b.append("]").append(r.newHands > 0 ? ",\"newHands\":" + r.newHands : "").append("}").toString();
   }
   private static String unq(String s) { return s.replace("\\\"", "\"").replace("\\\\", "\\"); }
   /** Registers a game without proof (modules the service still allows it for). */
