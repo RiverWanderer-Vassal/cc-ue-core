@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.226.1 (1 Jan 2027): no "report service" in player text
+
+- `TestReportPrompt` EN `ui.testPrompt.queued` is now "No connection just now ({0}): your test report is kept on this computer and goes by itself the next time the module is online." and `IssueReporter` EN `ui.report.tooBigRelay` is "{0} is larger than a report can carry ({1} MB), so it was left out." (Mark's no-jargon rule; overnight review). **Games:** copy both into every language file where yours still says "report service" (Ancients and Samurai Battles have the queued text; Samurai Battles and Neptune have the too-big text in 11 languages). Napoleonics did both in the same round.
+
 ## v0.226.0 (1 Jan 2027): overnight review fixes: one test command, Settings order, one door, "Quit the module"
 From the overnight consistency review of the five modules.
 - **One test command:** `tools/test-all.sh` (in `templates/repo/tools`, copied by `tools/align-repo.sh`) builds and runs every test listed in the repository's `tools/tests.txt` and fails when a test fails, hangs, prints a "skip" line it isn't allowed (`| may-skip: <reason>`), or has a `main` in a test folder without being listed. Core's list is `tools/tests.txt` (`bash templates/repo/tools/test-all.sh`). Not in CI (Actions minutes). **Games:** write `tools/tests.txt` (a `build:` line and your tests, CCN's EngineTest family included) and run it before each release.
