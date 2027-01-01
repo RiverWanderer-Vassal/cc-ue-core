@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.243.1 (1 Jan 2027): markerShowShare keeps each piece in the hex
+- `FlatBlocks.Spec.markerShowShare`: the group's move is measured piece by piece, so no block and not the Leader ends further past the hex's edge than it stood. Before, a Leader already over the edge (a mounted file's, at the upper left) let the blocks follow him out (Medieval: the front block of a mounted file of 3 or 4 crossed the lower-left edge by about 6.5 mm).
+- **Medieval:** bump and render your sheet again. Nobody else uses the option.
+
 ## v0.243.0 (1 Jan 2027): the One block layout is core
 - New `ccue.ui.OneBlockLayout` (standards "One block layout"; Mark approved the flat sheets 15:51 and the tilted, half lean and 3.5 mm base block views 17:15): `get(new Mix(unitKind, leader, marker NONE/SQUARE/ROUND, flatCounter, baseBlock, tilted))` gives `Places` (unit, leader, marker, flat counter, base block), mm from the hex's centre. Flat: block face centres (depth drawn up and right), counter centres, the base block's top's centre (`baseTop(cx, cy)` its outline). Tilted (ground before the tilt): a block's x and its front face's foot, counter centres on the ground, the base block's x and near edge; a block standing on it is carried right by `onBase(places, foot, cosTilt)` (`LEAN` 0.5). Sizes are `Kind.oneW/oneH/oneD`; markers `Kind.MARKER.wMm`, round counters 19.05 mm.
 - Answers for every mix are carried in `OneBlockTable` (the search behind them, `OneBlockLayout.main`, takes about 25 minutes); a mix without one takes the nearest (flat counter dropped, round marker as square, marker, base block, Leader). Only tilted chariot/artillery with Battalion Mass and Iconic +1 stands in today.
