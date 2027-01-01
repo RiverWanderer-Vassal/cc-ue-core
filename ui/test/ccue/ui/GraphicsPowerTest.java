@@ -33,33 +33,18 @@ public class GraphicsPowerTest {
     check(GraphicsPower.light() && !GraphicsPower.judgedSlow(), "Light: always light");
     check(GraphicsPower.reason().contains("Light"), "the hover names the setting");
 
-    // real frames: quick ones never judge; one busy spell does not; slow for SUSTAIN_MS does, and quick frames lift it
+    // frames in play never change the graphics, either way (Mark, 23:25: decided at set-up only)
     GraphicsPower.reset();
-    long[] now = { 0 };
-    GraphicsPower.clock = () -> now[0];
     Boolean[] saved = { null };
     GraphicsPower.setSaver(v -> saved[0] = v);
-    for (int i = 0; i < 300; i++) GraphicsPower.frame(8_000_000L);
-    check(!GraphicsPower.light(), "quick frames keep full graphics");
-    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(80_000_000L);
-    check(!GraphicsPower.light(), "one window of slow frames (a busy spell) judges nothing");
-    now[0] += 5_000;
-    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(80_000_000L);
-    check(!GraphicsPower.light(), "slow frames for 5 s: still nothing");
-    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(8_000_000L);
-    now[0] += GraphicsPower.SUSTAIN_MS;
-    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(80_000_000L);
-    check(!GraphicsPower.light(), "a quick window between slow ones starts the wait again");
-    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(80_000_000L);
-    now[0] += GraphicsPower.SUSTAIN_MS;
-    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(80_000_000L);
-    check(GraphicsPower.light(), "slow frames for SUSTAIN_MS make it light");
+    for (int i = 0; i < 20 * GraphicsPower.FRAMES; i++) GraphicsPower.frame(200_000_000L);
+    check(!GraphicsPower.light(), "slow frames during play never bring light graphics on");
     check(saved[0] == null, "nothing saved for the next opening");
-    check(GraphicsPower.summary().contains("LIGHT"), "summary: " + GraphicsPower.summary());
-    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(8_000_000L);
-    check(GraphicsPower.light(), "one quick window: still light");
-    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(8_000_000L);
-    check(!GraphicsPower.light(), "quick windows in a row lift it");
+    check(GraphicsPower.summary().contains("frames 200 ms"), "summary still shows the frames: " + GraphicsPower.summary());
+    GraphicsPower.measureNow(40, 30, g -> sleep(70));
+    check(GraphicsPower.light(), "set up as slow");
+    for (int i = 0; i < 20 * GraphicsPower.FRAMES; i++) GraphicsPower.frame(2_000_000L);
+    check(GraphicsPower.light(), "quick frames during play never lift it");
 
     // an earlier version's saved "slow": not used, and cleared through the saver (either order of the game's calls)
     GraphicsPower.reset();
@@ -78,13 +63,18 @@ public class GraphicsPowerTest {
     GraphicsPower.setSaver(v -> none[0] = v); GraphicsPower.restore(false);
     check(none[0] == null, "nothing stored, nothing written");
 
-    // a slow timed drawing is timed again; a later quick one lifts it
+    // set-up: a busy moment is timed again; quick once: full; slow every time: light; decided once
     GraphicsPower.reset();
-    GraphicsPower.REMEASURE_MS = 50;
+    GraphicsPower.REMEASURE_MS = 20;
     int[] calls = { 0 };
     GraphicsPower.measure(40, 30, g -> { if (calls[0]++ < 6) sleep(70); }, null).join(10000);
-    check(!GraphicsPower.light() && calls[0] > 6, "busy at start-up, quick a moment later: full graphics (" + calls[0] + " drawings)");
-    GraphicsPower.REMEASURE_MS = 60_000;
+    check(!GraphicsPower.light() && calls[0] > 6, "busy at set-up, quick a moment later: full graphics (" + calls[0] + " drawings)");
+    check(GraphicsPower.measure(40, 30, g -> sleep(70), null) == null && !GraphicsPower.light(), "decided once: a later timing changes nothing");
+    GraphicsPower.reset();
+    GraphicsPower.REMEASURE_MS = 20;
+    GraphicsPower.measure(40, 30, g -> sleep(70), null).join(20000);
+    check(GraphicsPower.light(), "slow at every timing during set-up: light");
+    GraphicsPower.REMEASURE_MS = 2_000;
 
     // a drawing that throws says nothing
     GraphicsPower.reset();

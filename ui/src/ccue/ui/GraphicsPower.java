@@ -21,11 +21,12 @@ import java.util.function.Consumer;
  *
  * <p>How a computer is judged: {@link #measure} times the game's own drawing of its battlefield on a background thread
  * (no window, nothing on the screen), and {@link #frame} watches the real frames drawn while something moves. Either one
- * that is too slow makes the session light. Every session is judged afresh: no verdict is carried to the next opening, and
- * one busy spell (a build running beside the game) does not decide it, as real frames must be slow in windows at least
- * {@link #SUSTAIN_MS} apart, and fast frames later in the session lift the verdict again (Mark, 1 Jan 2027: Ancients games
- * slowed after a busy spell had saved "slow" for good; core v0.245.0). The player's own choice is the {@link Mode}:
- * Automatic (the default), Full (never light) or Light (always), kept by the game as before.
+ * that is too slow makes the session light. The judgement is made once, at set-up only (Mark, 1 Jan 2027, 23:25: "this
+ * decision was never intended to be a dynamic one. Rather it was for during setup"): the timed drawing while the module
+ * opens decides, a slow result is timed again a few seconds later up to {@link #REMEASURE_TRIES} times, and only a drawing
+ * slow every time makes the session light (unclear: full graphics). Then it stays so for the whole session, whatever the
+ * frames in play do; only the player's own {@link Mode} changes it. Every session is judged afresh and nothing is saved
+ * (core v0.246.0). {@link #frame} only records the frame times for the summary.
  */
 public final class GraphicsPower {
   private GraphicsPower() {}
@@ -41,21 +42,12 @@ public final class GraphicsPower {
    *  took longer than this. */
   public static final double SLOW_FRAME_MS = 60;
   public static final int FRAMES = 90;
-  /** Slow frames decide only when windows of {@link #FRAMES} frames this far apart (ms) are all slow: a short busy spell
-   *  never makes the session light. */
-  public static final long SUSTAIN_MS = 30_000;
-  /** This many windows of quick frames in a row lift a light verdict again within the session. */
-  public static final int RECOVER_WINDOWS = 2;
-  /** A slow timed drawing is timed again this often (ms), this many times, while it stays slow: the last one decides. */
-  static long REMEASURE_MS = 60_000; static int REMEASURE_TRIES = 3;
-  /** The clock (ms); tests replace it. */
-  static java.util.function.LongSupplier clock = System::currentTimeMillis;
-  private static long slowSince = -1;
-  private static int fastWindows;
-  private static volatile boolean clearSaved;
+  /** A slow timed drawing at set-up is timed again this often (ms), this many times; a quick one ends it (full graphics). */
+  static long REMEASURE_MS = 2_000; static int REMEASURE_TRIES = 3;
+  private static volatile boolean clearSaved, decided;
 
   private static volatile Mode mode = Mode.AUTO;
-  private static volatile boolean measuredSlow, framesSlow;
+  private static volatile boolean measuredSlow;
   private static volatile double measuredMs = -1, frameMs = -1;
   private static final List<Runnable> listeners = new ArrayList<>();
   private static Consumer<Boolean> saver;
@@ -71,7 +63,7 @@ public final class GraphicsPower {
     }
   }
   /** Has this computer been judged too slow (whatever the Mode says)? */
-  public static boolean judgedSlow() { return measuredSlow || framesSlow; }
+  public static boolean judgedSlow() { return measuredSlow; }
   public static Mode mode() { return mode; }
   public static void setMode(Mode m) { boolean was = light(); mode = m == null ? Mode.AUTO : m; changed(was); }
   /** The game's stored verdict from earlier sessions (its own preference), read at start-up. */
@@ -95,18 +87,20 @@ public final class GraphicsPower {
   /** What was measured, for the error log and the test report ("drawing 12 ms, frames 9 ms"). */
   public static String summary() {
     return "graphics " + mode + (light() ? " LIGHT" : " full") + ": drawing " + ms(measuredMs) + ", frames " + ms(frameMs)
-        + (framesSlow ? ", frames slow for " + SUSTAIN_MS / 1000 + " s or more" : "");
+        + (decided ? ", decided at set-up" : "");
   }
   private static String ms(double v) { return v < 0 ? "not measured" : Math.round(v) + " ms"; }
 
   /**
    * Time the game's drawing of its battlefield, {@code w}×{@code h}, on a background thread: one drawing to warm up, then
    * five timed; the second quickest decides (other work only slows a drawing, never speeds it). Pass the size in screen
-   * pixels (a Retina screen draws twice each way). A slow result is timed again each minute, up to three times, and the
-   * latest decides (a computer busy at start-up is not judged slow for the session). {@code done} (may be null) runs on that
-   * thread after the first timing's retries. Never on the EDT.
+   * pixels (a Retina screen draws twice each way). Call it once, as the module opens or the battle is set up: later calls
+   * do nothing and return null. A slow result is timed again every {@link #REMEASURE_MS} ms, up to {@link #REMEASURE_TRIES}
+   * times; a quick one ends it with full graphics. {@code done} (may be null) runs on that thread afterwards. Never on the EDT.
    */
   public static Thread measure(int w, int h, Consumer<Graphics2D> paint, Runnable done) {
+    if (decided) return null;   // decided once, at set-up (Mark, 23:25)
+    decided = true;
     Thread t = new Thread(() -> {
       try {
         measureNow(w, h, paint);
@@ -142,9 +136,8 @@ public final class GraphicsPower {
   }
 
   /** A real frame drawn while something moved (an animation, a throw, a walk): its painting time in nanoseconds. Cheap;
-   *  call from the game's paint. Each window of {@link #FRAMES} frames is judged by its median: slow windows at least
-   *  {@link #SUSTAIN_MS} apart, with no quick one between, make the session light; {@link #RECOVER_WINDOWS} quick windows
-   *  in a row lift it (the timed drawing's verdict too). Nothing is saved. */
+   *  call from the game's paint. Recorded for {@link #summary} only: frames in play never change the graphics (Mark, 1 Jan
+   *  2027, 23:25: the decision is made at set-up). */
   public static void frame(long nanos) {
     double med;
     synchronized (frames) {
@@ -153,19 +146,6 @@ public final class GraphicsPower {
       double[] c = frames.clone(); Arrays.sort(c); med = c[FRAMES / 2];
     }
     frameMs = med;
-    boolean was = light();
-    long now = clock.getAsLong();
-    synchronized (frames) {
-      if (med > SLOW_FRAME_MS) {
-        fastWindows = 0;
-        if (slowSince < 0) slowSince = now;
-        else if (now - slowSince >= SUSTAIN_MS) framesSlow = true;
-      } else {
-        slowSince = -1;
-        if (++fastWindows >= RECOVER_WINDOWS && (framesSlow || measuredSlow)) { framesSlow = false; measuredSlow = false; fastWindows = 0; }
-      }
-    }
-    changed(was);
   }
 
   /**
@@ -198,9 +178,9 @@ public final class GraphicsPower {
 
   /** For tests: forget every verdict and the mode. */
   public static void reset() {
-    mode = Mode.AUTO; measuredSlow = framesSlow = false; measuredMs = frameMs = -1;
-    synchronized (frames) { nFrames = 0; slowSince = -1; fastWindows = 0; }
-    saver = null; clearSaved = false; clock = System::currentTimeMillis;
+    mode = Mode.AUTO; measuredSlow = false; measuredMs = frameMs = -1;
+    synchronized (frames) { nFrames = 0; }
+    saver = null; clearSaved = false; decided = false;
   }
 
   private static void changed(boolean was) {
