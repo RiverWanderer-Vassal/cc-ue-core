@@ -49,3 +49,7 @@ Adopted 4 Nov 2026 (Mark: option 2 to start with, managed here in core). It appl
 ## Commit messages
 - **Format:** a short summary line (what, not how), then detail if it helps.
 - **Claude attribution:** Claude sessions end each commit with the attribution lines their session gives them.
+
+## Tests
+
+One command runs every test a repository has: `bash tools/test-all.sh` in a game (`bash templates/repo/tools/test-all.sh` in core), reading `tools/tests.txt`. It fails when a test fails, hangs, skips a part it isn't allowed to skip (`| may-skip: <reason>`), or has a `main` in a test folder without being listed (overnight review, 1 Jan 2027: many tests passed with no arguments while testing nothing). Run it before a release PR; it is not run in CI (Actions minutes). Each test's output is kept in `/tmp/ccue-test-logs/<repo>/`.

@@ -38,7 +38,10 @@ public final class DiceTrayWindowTest {
     BufferedImage im = new BufferedImage(c.getWidth(), c.getHeight(), BufferedImage.TYPE_INT_ARGB);
     Graphics2D g = im.createGraphics(); c.paint(g); g.dispose();
     check(painted.equals(Arrays.asList(2, 8)), "each roll drawn in order: " + painted);
-    t.open(); check(!t.isOpen(), "headless: no window");
+    javax.swing.SwingUtilities.invokeAndWait(t::open);
+    if (java.awt.GraphicsEnvironment.isHeadless()) check(!t.isOpen(), "headless: no window");
+    else { check(t.isOpen(), "a display: the window opens"); javax.swing.SwingUtilities.invokeAndWait(t::close); check(!t.isOpen(), "closed"); }
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
+    System.exit(fails == 0 ? 0 : 1);   // never left running on a window (review, 1 Jan 2027)
   }
 }

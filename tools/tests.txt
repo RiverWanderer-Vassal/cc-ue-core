@@ -1,0 +1,145 @@
+# cc-ue-core tests for tools/test-all.sh (templates/repo/tools/test-all.sh): one command, bash templates/repo/tools/test-all.sh
+build: javac -Xlint:-options --release 11 -cp "$V/*" -d "$OUT" $(find engine ui vassal -name "*.java") && cp -r ui/src/ccue/standards "$OUT/ccue/" 2>/dev/null; true
+
+ccue.results.GameTimesTest
+ccue.results.GameEndTest
+ccue.results.LuckShareTest
+ccue.results.SiteResultsTest
+ccue.ui.TourPhasesTest
+ccue.ui.CoachTest
+ccue.lesson.LessonRunTest
+ccue.ui.AidViewerTest
+ccue.ui.MapButtonsTest
+ccue.engine.EngineSplitTest
+ccue.ai.AiTest
+ccue.vlog.VlogTest
+ccue.vlog.SeatsTest
+ccue.seat.SeatTest
+ccue.engine.UndoTest
+ccue.engine.WorkersTest
+ccue.engine.HandOrderTest
+ccue.engine.ClocksTest
+ccue.engine.RulesNoteTest
+ccue.vassal.TestReportTest
+ccue.vassal.TestReportPromptTest
+ccue.vassal.FeedbackTest
+ccue.vassal.IssueReporterTest
+ccue.legacy.V4BridgeTest
+ccue.vassal.AiNotebooksTest
+ccue.vassal.RosterScrubTest
+ccue.vassal.GameFilesTest
+ccue.ui.GameOverTest
+ccue.ui.CardLandingTest
+ccue.ui.BannerTrackTest
+ccue.engine.DiceEffectTest
+ccue.ui.DiceTrayWindowTest
+ccue.ui.EdgeBandsTest
+ccue.vassal.ChangedSettingsTest
+ccue.ui.UnitStatesTest
+ccue.ui.PieceLookTest
+ccue.ui.RulesOffTest
+ccue.ui.OffBoardPaletteTest
+ccue.ui.DiceLandingTest
+ccue.engine.FlagIgnoreTest
+ccue.ui.CountIconsTest
+ccue.ui.EdgeBannersTest
+ccue.ui.GroupShadowTest
+ccue.ui.ObjectiveIconsTest
+ccue.ui.ChoiceBubbleTest
+ccue.vassal.WindowMenuTest
+ccue.vassal.ModuleMenusTest
+ccue.ui.SettingsTabsTest
+ccue.ui.FixedButtonsTest
+ccue.ui.BrowserMapFitTest
+ccue.ui.HandWindowTest
+ccue.ui.BackResetTest
+ccue.ui.DoubleClickTest
+ccue.ui.CardHelpTest
+ccue.ui.UnitMenuTest
+ccue.ui.BrowserColumnTest
+ccue.ui.CardChooserTest
+ccue.ui.HandWindowFitTest
+ccue.ui.PlayModesTest
+ccue.ui.CardSizesTest
+ccue.ui.CardZoomTest
+ccue.ui.UnitDetailsTest
+ccue.ui.PieceSizesTest
+ccue.ui.GraphicsCardsTest
+ccue.ui.DiceSeenTest
+ccue.engine.PlayFlowTest
+ccue.ui.RuleTagsTest
+ccue.vassal.OfferScreenTest
+ccue.ui.StartHereTest
+ccue.ui.FirstRunTest
+ccue.ui.PrivacyWordsTest
+ccue.ui.FlaresTest
+ccue.ui.LanguageRowTest
+ccue.ai.SeedStep2Test
+ccue.ui.DiceRecordTest
+ccue.show.ShowTest
+ccue.ui.Dice3DTest
+ccue.ui.ClicksTest
+ccue.ui.CloseUpTest
+ccue.ui.TiltViewTest
+ccue.ui.FilePickerTest
+ccue.ui.BrowserPartsTest
+ccue.ui.BoardButtonsTest
+ccue.ui.ReadableButtonTest
+ccue.ui.SharpIconTest
+ccue.table.TableTest
+ccue.engine.HandsTest
+ccue.vassal.FairPlaySignInCheck | may-skip: the service part needs -Dccue.diceUrl and a dev server
+ccue.vassal.AlphaContentTest | may-skip: the service part needs -Dccue.diceUrl, -Dccue.alphaCode, -Dccue.alphaKey
+ccue.vassal.AlphaDaysModelessTest
+ccue.vassal.AlphaRefetchTest
+ccue.vassal.AlphaDaysTest | may-skip: the service part needs -Dccue.diceUrl and -Dccue.alphaKeyD1
+ccue.vassal.AccountIdentityTest
+ccue.vassal.VassalHooksTest
+ccue.vassal.RoomLinkTest
+ccue.setup.ProfileTest
+ccue.tournament.TournamentTest
+ccue.vassal.QuickSetupLinkTest
+ccue.vassal.LogFoldersTest
+ccue.vassal.LogSaverTest
+ccue.vlog.LogChainTest
+ccue.vassal.ModuleUpdateTest
+ccue.ui.ScreenLayoutsTest
+ccue.discord.DiscordTest | may-skip: socket cases need a Java with Unix sockets
+ccue.vassal.UeDiscordStatusTest
+ccue.vassal.DockIconTest
+ccue.vassal.DockNameTest
+ccue.film.FilmTest
+ccue.film.FilmProgressTest
+ccue.film.CombatPanelTest
+ccue.ui.StrideTest
+ccue.ui.GraphicsPowerTest
+ccue.film.FilmRunTest | may-skip: needs ffmpeg | timeout: 900
+ccue.ui.WindowRulesTest
+ccue.ui.TableWindowTest
+ccue.ui.QuickSetupTest
+ccue.ui.GuestIntroTest
+ccue.ui.ChatPlaceTest
+ccue.ui.ChatWindowWmTest | wm | may-skip: needs xdotool and wmctrl
+ccue.ui.StandingBlocksTest
+ccue.ui.LeaderMarkTest
+ccue.ui.SheetMapTest
+ccue.ui.BotStepBarTest
+ccue.ui.HandOverTest | may-skip: key cases need window focus
+ccue.ui.PromptAttentionTest
+ccue.ui.TwelveDaysCoreTest | may-skip: cover part needs a display
+ccue.ui.TerrainByRuleTest
+ccue.ui.ManifestPrivacyTest
+ccue.ui.CardManifestViewerTest
+ccue.ui.OwnWindowTest
+ccue.ui.HandDockTest
+ccue.ui.HandWinTest
+ccue.ui.HandStripTest
+ccue.ui.LevelControlsTest | may-skip: window part needs a display
+# found by test-all.sh, not in the CLAUDE.md list before (1 Jan 2027)
+ccue.results.SummariserTest
+ccue.ui.CardManifestTest
+ccue.vassal.HandServiceTest | may-skip: the online part needs -Dccue.diceUrl and -Dccue.diceKey
+ccue.setup.SettingsTest
+ccue.ui.PromptKitTest
+ccue.ui.HexLabelTest
+# not run: ccue.vassal.DiceServiceCheck: online only, against the service's dev server (-Dccue.diceUrl)
