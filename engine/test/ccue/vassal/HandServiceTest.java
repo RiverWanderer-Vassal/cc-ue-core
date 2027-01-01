@@ -17,6 +17,15 @@ public class HandServiceTest {
   static int fails;
   static void check(boolean ok, String what) { System.out.println((ok ? "ok    " : "FAIL  ") + what); if (!ok) fails++; }
   static boolean refused(int status, java.util.concurrent.Callable<?> c) throws Exception { try { c.call(); return false; } catch (DiceService.Refused e) { return e.status == status; } }
+  /** A deal shown at once (a rule's choice card, service 0.6.74) brings each card's name and salt; a locked deal none. */
+  static void shownDeal() {
+    String fp = "ab".repeat(32);
+    HandService.Deal d = HandService.dealOf("{\"d\":4,\"seat\":\"S\",\"cards\":[{\"k\":7,\"fp\":\"" + fp + "\",\"locked\":null,\"card\":\"MOUNTED_CHARGE\",\"salt\":\"c2FsdA==\"}],\"left\":40,\"sig\":\"x\"}");
+    check(d.d == 4 && d.cards.size() == 1 && d.cards.get(0).k == 7 && d.cards.get(0).locked == null, "shown deal: its slot read");
+    check(d.shown.size() == 1 && d.shown.get(0).card.equals("MOUNTED_CHARGE") && d.shown.get(0).salt.equals("c2FsdA=="), "shown deal: card and salt read");
+    HandService.Deal l = HandService.dealOf("{\"d\":5,\"seat\":\"S\",\"cards\":[{\"k\":8,\"fp\":\"" + fp + "\",\"locked\":\"bG9ja2Vk\"}],\"left\":39,\"sig\":\"x\"}");
+    check(l.cards.size() == 1 && l.cards.get(0).locked.equals("bG9ja2Vk") && l.shown.isEmpty(), "locked deal: no card shown");
+  }
   /** The record's reveals and claims against the game: what it does not explain, once, and not while an action is on its way. */
   static void watch() {
     java.util.Map<String, String> mine = java.util.Collections.singletonMap("N", "PUBN");
@@ -153,6 +162,7 @@ public class HandServiceTest {
   }
   public static void main(String[] a) throws Exception {
     watch(); older();
+    shownDeal();
     if (System.getProperty("ccue.diceUrl") == null || System.getProperty("ccue.diceKey") == null) { System.out.println("online part SKIPPED (no -Dccue.diceUrl / -Dccue.diceKey)"); System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED"); if (fails > 0) System.exit(1); return; }
     proved(); tied(); rules();
     Fair.SERVICE_MODULE = "WeimarXE";   // a game registered without proof, as the modules that have not moved over
