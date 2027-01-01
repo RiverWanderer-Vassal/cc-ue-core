@@ -22,7 +22,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Tools for the window tests
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb openbox xdotool wmctrl ffmpeg > /dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb openbox xdotool wmctrl ffmpeg fonts-dejavu-core fonts-liberation fonts-liberation2 fonts-freefont-ttf fonts-crosextra-carlito fonts-crosextra-caladea fonts-ipafont-gothic fonts-wqy-zenhei fonts-noto-color-emoji fonts-inter > /dev/null   # the fonts the tests were measured with
       - name: Vassal
         run: echo "VASSAL_LIB=$(bash templates/repo/tools/vassal-lib.sh)" >> "$GITHUB_ENV"
       - name: Tests
