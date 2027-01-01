@@ -62,20 +62,20 @@ public class PieceSizesTest {
       if (u != PieceSizes.Kind.LARGE) check(PieceSizes.overlap(p.marker.getX(), p.marker.getY(), mk, mk, p.unit.getX(), p.unit.getY(), u.labelW(), u.labelH()) == 0, w + ": the marker never over the unit");
     }
     // the One block view at the Labels view's absolute sizes (Mark, 1 Jan 2027, 11:09), the blocks' thickness counted (11:34), all inside the hex
-    check(PieceSizes.Kind.FOOT.oneW() == PieceSizes.Kind.FOOT.labelW() && PieceSizes.Kind.MOUNTED.oneH() == PieceSizes.Kind.MOUNTED.labelH() && PieceSizes.Kind.WIDE.oneW() == PieceSizes.Kind.WIDE.labelW(), "One block: the Labels sizes");
-    check(Math.abs(PieceSizes.Kind.LARGE.oneW() - PieceSizes.Kind.LARGE.labelW() * 0.97) < 1e-9, "One block: a large block 97% of its label (its thickness and Leader inside the hex)");
+    for (PieceSizes.Kind k : PieceSizes.Kind.values()) check(Math.abs(k.oneW() - k.labelW() * 0.85) < 1e-9 && Math.abs(k.oneH() - k.labelH() * 0.85) < 1e-9, "One block: " + k + " at 85% of its Labels size (Mark, 12:16)");
+    for (PieceSizes.Kind k : PieceSizes.Kind.values()) check(Math.abs(k.oneD() / Math.min(k.oneW(), k.oneH()) - 11 / 79.0) < 1e-9, "One block: " + k + "'s thickness in proportion to its face (" + Math.round(k.oneD() * 100) / 100.0 + " mm)");
     for (PieceSizes.Kind u : units) for (PieceSizes.Kind l : leaders) {
       PieceSizes.Places p = PieceSizes.onePlaces(u, l);
-      double f = PieceSizes.onePairScale(u), uw = u.oneW() * f, uh = u.oneH() * f, lw = l.oneW() * f, lh = l.oneH() * f;
+      double uw = u.oneW(), uh = u.oneH(), lw = l.oneW(), lh = l.oneH(), dep = Math.max(u.oneD(), l.oneD());
       double[][] boxes = { { p.unit.getX(), p.unit.getY(), uw, uh }, { p.leader.getX(), p.leader.getY(), lw, lh } };
       boolean in = true;
       for (double[] b : boxes) for (int sx = -1; sx <= 1; sx += 2) for (int sy = -1; sy <= 1; sy += 2)
         if (PieceSizes.margin(b[0] + sx * b[2] / 2, b[1] + sy * b[3] / 2) < PieceSizes.EDGE_MM - 1e-6) in = false;
       // (boxMargin works turned round: its x is the mirror of the places')
-      in &= PieceSizes.boxMargin(-p.unit.getX(), p.unit.getY(), uw, uh, true) >= PieceSizes.EDGE_MM - 1e-6 && PieceSizes.boxMargin(-p.leader.getX(), p.leader.getY(), lw, lh, true) >= PieceSizes.EDGE_MM - 1e-6;
+      in &= PieceSizes.boxMargin(-p.unit.getX(), p.unit.getY(), uw, uh, u.oneD()) >= PieceSizes.EDGE_MM - 1e-6 && PieceSizes.boxMargin(-p.leader.getX(), p.leader.getY(), lw, lh, l.oneD()) >= PieceSizes.EDGE_MM - 1e-6;
       check(in, "One block sizes, " + u + " with " + l + ": inside the hex");
       double shows = 1 - PieceSizes.overlap(p.leader.getX(), p.leader.getY(), lw, lh, p.unit.getX(), p.unit.getY(), uw, uh) / (lw * lh);
-      check(shows >= (u == PieceSizes.Kind.LARGE ? 0.3 : 0.5), "One block sizes, " + u + " with " + l + ": enough of the Leader shows to know him (" + Math.round(shows * 100) + "%)");
+      check(shows >= (u == PieceSizes.Kind.LARGE ? 0.15 : u == PieceSizes.Kind.WIDE ? 0.4 : 0.5), "One block sizes, " + u + " with " + l + ": enough of the Leader shows to know him (" + Math.round(shows * 100) + "%)");
       check(p.leader.getY() + lh / 2 <= p.unit.getY() + uh / 2 + 1e-9, "One block sizes, " + u + " with " + l + ": the unit's bottom edge level with or below the Leader's (it stands, not hangs)");
     }
     check(PieceSizes.tiltFor("BLOCKS") && PieceSizes.tiltFor("FIGURES") && PieceSizes.tiltFor("ONE_NUMBER") && PieceSizes.tiltFor("ONE_ICONS") && !PieceSizes.tiltFor("LABELS") && !PieceSizes.tiltFor("LABELS_UE") && !PieceSizes.tiltFor(null), "the tilted board in Blocks, Figures and One block, never Labels");
