@@ -2,6 +2,13 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.230.0 (1 Jan 2027): One block at the Labels sizes; closing the hand window only closes it; Escape toggles it
+Mark, 1 Jan 2027, 11:09, 11:12 and 11:17 (standards rows "One block at the Labels sizes, standing on the board", "Closing the hand window only closes it", "Escape opens and closes the hand window").
+- **One block:** `PieceSizes.Kind.oneW()`/`oneH()` (the Labels sizes: foot 24 mm, mounted 29.3 mm, the rest in proportion) and `PieceSizes.onePlaces(unit, leader)` (the Labels places). Draw the One block view at these sizes and places, with **no block depth, flat or tilted**: the block stands flat on the board and a tilted view's shadow starts at its bottom edge (never offset below it, never a block hanging in front of the Leader's). `Kind.blockMm()` and `places(..., true)` stay for the Blocks view. Register `one.sizes`.
+- **Hand window:** closing it no longer docks the hand. `HandWin.away()` is true while the window is open or the player closed it: lay the battlefield out by `away()` (not `isOpen()`), so closing it leaves the strip as it was. Make the hand icon with the card count call `open()` (it also brings a minimised window back). Call `cardNeeded(boolean)` on each refresh with whether a prompt needs a card from this hand: the window reopens once if the player had closed it. `dock()` (Shift-drag) and a new game (`sync(false)`) reset it. Register `hand.closeOnly`.
+- **Escape:** bind Escape, at the game's lowest priority (after dialogues, tours, a picked card, line of sight), to `HandWin.escape(activeHand, otherHands...)`: it closes the other hands' windows that are open (solo) and opens or closes the active hand's, never docking. Remove any Escape that opens the Player Aids (Ancients). Pass null as the active hand when this player has none to show. Register `hand.escape`.
+- **Games:** switch all three (12 Days unchanged), with a rendered check of the One block view flat and tilted; until then list `one.sizes`, `hand.closeOnly` and `hand.escape` in `standards-owed.txt`.
+
 ## v0.229.0 (1 Jan 2027): dealer client for the rule steps (service 0.6.74)
 - `HandService.deal(..., fresh, by)`: a later new hand of a seat, without its notOpening cards (signed with `Hands.FRESH`).
 - `HandService.choice(game, i, place, actionHash, used, back, rolls, since, by)`: a rule's choice card, dealt shown; `Deal.shown` carries each shown card's name and salt.

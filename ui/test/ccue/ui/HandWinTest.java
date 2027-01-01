@@ -60,12 +60,54 @@ public final class HandWinTest {
     ui(() -> hw[0].sync(true, false));
     Thread.sleep(500);
     ui(() -> check(hw[0].isOpen() && hw[0].window().getWidth() == 900, "sync reopens at the player's size"));
-    // closed by the player: back in
+    // closed by the player: only closed, the hand stays out of the strip (Mark, 1 Jan 2027: "do not re-dock the hand when
+    // closing it"); sync does not reopen it; the hand icon (open) brings it back; a prompt needing a card reopens it once
     ui(() -> hw[0].window().dispatchEvent(new WindowEvent(hw[0].window(), WindowEvent.WINDOW_CLOSING)));
     Thread.sleep(200);
-    check(!hw[0].isOpen() && !p.getBoolean("hand.detached", true), "closing puts the hand back");
+    check(!hw[0].isOpen() && hw[0].away() && hw[0].closedByPlayer() && p.getBoolean("hand.detached", false), "closing only closes: the hand stays out");
+    check(docked.isEmpty(), "not docked by closing");
+    ui(() -> hw[0].sync(true, false)); Thread.sleep(300);
+    check(!hw[0].isOpen(), "a refresh does not reopen a hand the player closed");
+    ui(() -> hw[0].open()); Thread.sleep(300);
+    check(hw[0].isOpen() && !hw[0].closedByPlayer(), "the hand icon brings it back");
+    ui(() -> hw[0].cardNeeded(false));
+    ui(() -> hw[0].window().dispatchEvent(new WindowEvent(hw[0].window(), WindowEvent.WINDOW_CLOSING))); Thread.sleep(200);
+    ui(() -> hw[0].cardNeeded(false)); Thread.sleep(200);
+    check(!hw[0].isOpen(), "no card needed: stays closed");
+    ui(() -> hw[0].cardNeeded(true)); Thread.sleep(300);
+    check(hw[0].isOpen(), "a prompt needs one of its cards: it opens again");
+    ui(() -> hw[0].window().dispatchEvent(new WindowEvent(hw[0].window(), WindowEvent.WINDOW_CLOSING))); Thread.sleep(200);
+    ui(() -> hw[0].cardNeeded(true)); Thread.sleep(300);
+    check(!hw[0].isOpen(), "closed again during the same need: stays closed (the icon brings it)");
+    ui(() -> hw[0].sync(false, false));
+    check(!hw[0].away(), "the game over: the next game opens it again");
+    // Escape (Mark, 1 Jan 2027, 11:17): toggles the active hand's window; in solo closes the other hand's, never docks
+    HandWin[] hw2 = new HandWin[1];
+    ui(() -> hw2[0] = new HandWin(p, "hand2", new HandWin.Host() {
+      public Window owner() { return main[0]; }
+      public JComponent game() { return game[0]; }
+      public JComponent content() { return new JPanel(); }
+      public Strings words() { return null; }
+      public String army() { return "British"; }
+      public Color colour() { return Color.RED; }
+      public void docked(String l) { docked.add("2:" + l); }
+      public void placed() { }
+      public String rowName() { return "ROWS"; }
+      public Object[] need() { return new Object[] { new JPanel(), new Dimension(300, 100) }; }
+      public Point firstPlace() { return new Point(600, 200); }
+    }));
+    ui(() -> hw2[0].open()); Thread.sleep(300);
+    boolean[] did = new boolean[1];
+    ui(() -> did[0] = HandWin.escape(hw[0], hw2[0])); Thread.sleep(300);
+    check(did[0] && hw[0].isOpen() && !hw2[0].isOpen() && hw2[0].closedByPlayer(), "Escape: the active hand opens from the strip, the other side's closes");
+    ui(() -> HandWin.escape(hw[0], hw2[0])); Thread.sleep(300);
+    check(!hw[0].isOpen() && hw[0].closedByPlayer() && hw[0].away() && docked.isEmpty(), "Escape again: the active hand closes, not docked");
+    ui(() -> HandWin.escape(hw[0], hw2[0])); Thread.sleep(300);
+    check(hw[0].isOpen() && !hw2[0].isOpen(), "and again: it comes back, the other stays closed");
+    ui(() -> did[0] = HandWin.escape(null, hw2[0]));
+    check(!did[0], "no hand to show and nothing open: Escape does nothing");
+    ui(() -> { hw2[0].sync(false, false); hw[0].sync(false, false); hw[0].open(); }); Thread.sleep(300);
     // docking with Shift to the bottom: the game's row name
-    ui(() -> hw[0].open());
     Thread.sleep(1000);
     // Shift held: a real pointer sits over the test screen and its events say Shift is up, so keep saying it is down
     Thread holder = new Thread(() -> { try { while (!Thread.interrupted()) { HandDock.setShift(true); Thread.sleep(20); } } catch (InterruptedException e) { } });
