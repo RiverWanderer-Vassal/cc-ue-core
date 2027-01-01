@@ -14,13 +14,10 @@ import java.util.function.Function;
 
 /**
  * Unit details with the Shift key (Mark, 31 Dec 2026, "Build as shown" on the mock-up at the MacBook's 1283 x 720
- * window). One setting in every game, <b>Unit details</b>:
- * <ul>
- * <li>{@link Mode#SHIFT} With Shift key (default): resting on a unit gives a small label (its name and strength); holding
- * Shift gives the full details, placed clear of the unit and its neighbours ({@link #place}).</li>
- * <li>{@link Mode#HOVER} On hover: the full details at once.</li>
- * <li>{@link Mode#OFF} Off: nothing.</li>
- * </ul>
+ * window). <b>No setting</b> (Mark, 1 Jan 2027: "I'm not even sure that we need the old way", and without Off too):
+ * resting on a unit on the battlefield always gives a small label (its name and strength); holding Shift gives the full
+ * details, placed clear of the unit and its neighbours ({@link #place}). A player's old choice (On hover, Off) is ignored.
+ * The scenario browser's map keeps its full card on hover (Mark, 31 Dec 2026); that is not this class.
  * The same in the bot's turn. Shift is "held" only on its own: Shift with any other key (Shift+F8, Cmd+Shift+Z) or a
  * click (Shift-click picks a Leader) or the wheel (Shift+wheel slides the map) does not open the details, and the details
  * box never sits under the pointer, so the click still lands on the board. The label and the box are their own small
@@ -29,39 +26,32 @@ import java.util.function.Function;
  */
 public final class UnitDetails {
   private UnitDetails() {}
-  public enum Mode { SHIFT, HOVER, OFF }
-  /** The setting's choices in Settings' order. */
-  public static final String[] MODES = { "SHIFT", "HOVER", "OFF" };
+  /** Only SHIFT is in force (v0.223.0); HOVER and OFF stay so older callers compile, and are ignored. */
+  public enum Mode { SHIFT, @Deprecated HOVER, @Deprecated OFF }
+  /** The one way (v0.223.0: no setting; games take the Unit details choice out of Settings). */
+  @Deprecated public static final String[] MODES = { "SHIFT" };
   /** The preference that holds the choice, and the one that marks the one-time move to With Shift key. */
   public static final String PREF = "UNIT_DETAILS_MODE", MOVED = "UNIT_DETAILS_MOVED";
 
   private static volatile Mode mode = Mode.SHIFT;
   public static Mode mode() { return mode; }
-  public static void set(Mode m) { Mode was = mode; mode = m == null ? Mode.SHIFT : m; if (was != mode) fire(); }
-  /** The mode named (SHIFT, HOVER, OFF), With Shift key for anything else. */
-  public static Mode parse(String s) {
-    if (s != null) for (Mode m : Mode.values()) if (m.name().equalsIgnoreCase(s.trim())) return m;
-    return Mode.SHIFT;
-  }
-  /** Anything shown when the pointer rests on a unit? */
-  public static boolean any() { return mode != Mode.OFF; }
-  /** The full details now (otherwise the small label)? */
-  public static boolean full() { return full(mode, shiftHeld()); }
-  public static boolean full(Mode m, boolean shiftHeld) { return m == Mode.HOVER || (m == Mode.SHIFT && shiftHeld); }
+  /** Ignored since v0.223.0: it is always With Shift key. */
+  @Deprecated public static void set(Mode m) { mode = Mode.SHIFT; }
+  /** With Shift key, whatever was saved (v0.223.0). */
+  @Deprecated public static Mode parse(String s) { return Mode.SHIFT; }
+  /** Anything shown when the pointer rests on a unit? Always (v0.223.0: no Off). */
+  public static boolean any() { return true; }
+  /** The full details now (otherwise the small label)? While Shift is held on its own. */
+  public static boolean full() { return shiftHeld(); }
+  /** Whether the full details show with Shift held or not: only Shift decides (v0.223.0; the mode is ignored). */
+  public static boolean full(Mode m, boolean shiftHeld) { return shiftHeld; }
 
   /**
-   * A game's old three-way hover choice (Full / Summary / None) as the new setting, once: an old "None" stays Off; Full
-   * and Summary both become With Shift key, the new default (Mark's pick).
+   * A game's old hover choice: always With Shift key now (v0.223.0; before, an old "None" stayed Off).
    */
-  public static Mode fromOld(String oldFullSummaryNone) {
-    return oldFullSummaryNone != null && oldFullSummaryNone.trim().equalsIgnoreCase("NONE") ? Mode.OFF : Mode.SHIFT;
-  }
-  /** Once per player: the choice is set from the old one ({@link #fromOld}) and a mark says it was done. {@code old} is
-   *  the game's old choice as FULL, SUMMARY or NONE (null when it had none). Returns the mode in force. */
-  public static Mode migrateOnce(Function<String, String> get, BiConsumer<String, String> put, String old) {
-    if (get.apply(MOVED) == null || get.apply(MOVED).isEmpty()) { Mode m = fromOld(old); put.accept(PREF, m.name()); put.accept(MOVED, "1"); set(m); return mode; }
-    set(parse(get.apply(PREF))); return mode;
-  }
+  @Deprecated public static Mode fromOld(String oldFullSummaryNone) { return Mode.SHIFT; }
+  /** Was the one-time move of a player's old choice; now always With Shift key, reads and writes nothing (v0.223.0). */
+  @Deprecated public static Mode migrateOnce(Function<String, String> get, BiConsumer<String, String> put, String old) { return Mode.SHIFT; }
 
   // ---------------------------------------------------------------- the Shift key, on its own
 
@@ -224,15 +214,6 @@ public final class UnitDetails {
     return new Point(Math.max(b.x + 4, Math.min(p.x, b.x + b.width - d.width - 4)), Math.max(b.y + 4, Math.min(p.y, b.y + b.height - d.height - 4)));
   }
 
-  /** The setting's words in English (keys {@code ui.unitDetails.*}); games copy them into every language. */
-  public static final Map<String, String> EN;
-  static {
-    Map<String, String> m = new LinkedHashMap<>();
-    m.put("ui.unitDetails.label", "Unit details");
-    m.put("ui.unitDetails.SHIFT", "With Shift key");
-    m.put("ui.unitDetails.HOVER", "On hover");
-    m.put("ui.unitDetails.OFF", "Off");
-    m.put("ui.unitDetails.tip", "Rest the pointer on a unit for its name and strength; hold Shift for its full details. On hover shows the full details at once.");
-    EN = Collections.unmodifiableMap(m);
-  }
+  /** The setting's words: none since v0.223.0 (no setting). Games drop their ui.unitDetails.* keys. */
+  @Deprecated public static final Map<String, String> EN = Collections.emptyMap();
 }
