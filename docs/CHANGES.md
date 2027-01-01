@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.243.3 (1 Jan 2027): markers.bevel only for games with counters on hexes
+- The standards check `markers.bevel` now applies to Napoleonics, Ancients and Medieval only, the games with counters or markers lying on hexes. Samurai Battles and Neptune (markers drawn on the blocks themselves) are not checked.
+- **Samurai Battles:** drop `markers.bevel` from `standards-owed.txt` when you bump (the check would now call it stale). Nobody else changes anything.
+
 ## v0.243.2 (1 Jan 2027): a base block on its own in the One block table
 - `OneBlockLayout.get(new Mix(null, false, NONE, false, true, tilted))`, a Baggage Wagon or Wagon Laager with nothing on it, now has its own entry: the hex's middle (flat: its top's centre at the middle; tilted: its near edge half its depth in front of the middle). Before, the nearest match gave null.
 - **Ancients:** bump and drop any stand-in for it. Nobody else has a base block.
