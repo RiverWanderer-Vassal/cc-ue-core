@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.234.0 (1 Jan 2027): Back and Reset take back a card play (standard row)
+Mark, 1 Jan 2027, 11:35. No code change: the card play is a step like any other for `BackReset` and `Undo.limit`.
+- **Games:** check (a harness or test) that with Touch move off, in an open-hands game, Back right after a Command card play puts the card back in the hand and returns to the card play; that a play that drew a card or rolled stays; and that with hidden hands the play stays (its face was shown). Napoleonics: 218 of 252 opening card plays in the Base, Epic, Grand Battle and Tactician scenarios can be taken back; the other 34 drew or shuffled at once (some plays of Counter-Attack, First Strike, Give them Cold Steel and Rally), so they stay. Register `cards.takeBack` (screen walk).
+
 ## v0.233.0 (1 Jan 2027): One block: the unit's bottom edge level with or below its Leader's
 `PieceSizes.onePlaces` no longer lets the Leader's block reach lower than his unit's (it did beside foot, cavalry and artillery, so the unit in front looked hung on him, as in Mark's 11:09 picture). **Games:** nothing to do beyond taking it (the places come from core).
 
