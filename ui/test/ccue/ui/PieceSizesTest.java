@@ -73,6 +73,7 @@ public class PieceSizesTest {
       // (boxMargin works turned round: its x is the mirror of the places')
       in &= PieceSizes.boxMargin(-p.unit.getX(), p.unit.getY(), u.oneW(), u.oneH(), true) >= PieceSizes.EDGE_MM - 1e-6 && PieceSizes.boxMargin(-p.leader.getX(), p.leader.getY(), l.oneW(), l.oneH(), true) >= PieceSizes.EDGE_MM - 1e-6;
       check(in, "One block sizes, " + u + " with " + l + ": inside the hex");
+      check(p.leader.getY() + l.oneH() / 2 <= p.unit.getY() + u.oneH() / 2 + 1e-9, "One block sizes, " + u + " with " + l + ": the unit's bottom edge level with or below the Leader's (it stands, not hangs)");
     }
     check(PieceSizes.tiltFor("BLOCKS") && PieceSizes.tiltFor("FIGURES") && !PieceSizes.tiltFor("ONE_NUMBER") && !PieceSizes.tiltFor("ONE_ICONS") && !PieceSizes.tiltFor("LABELS") && !PieceSizes.tiltFor(null), "the tilted board only in Blocks and Figures");
     // the unit's code: one size on every label
