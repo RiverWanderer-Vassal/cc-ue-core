@@ -133,8 +133,20 @@ public final class OneBlockLayout {
 
   // ---- the search (slow: run by main to write the table) ----
 
+  /** Tilted view: no piece alone in its hex stands with its foot further forward than this (mm in front of the
+   *  middle), the mounted block's place. The tall pieces (a Leader alone, a large block alone) stood about 3 mm nearer the
+   *  front edge than the rest (Mark, 1 Jan 2027, 21:15, on the tilted sheet's Leader alone: "bottom edge slightly back"). */
+  public static final double LONE_FOOT_MAX = 14.45;
   /** Works out the places for one mix (seconds to minutes); null when the search has no answer for it. */
   static Places solve(Mix m) {
+    Places p = solve0(m);
+    if (p != null && m.tilted && !m.base && !m.flat && m.marker == Marker.NONE && (m.unit == null) == m.leader) {   // a piece alone
+      if (p.unit != null && p.unit[1] > LONE_FOOT_MAX) p.unit = new double[] { p.unit[0], LONE_FOOT_MAX };
+      if (p.leader != null && p.leader[1] > LONE_FOOT_MAX) p.leader = new double[] { p.leader[0], LONE_FOOT_MAX };
+    }
+    return p;
+  }
+  static Places solve0(Mix m) {
     PieceSizes.Kind L = PieceSizes.Kind.LEADER, u = m.unit;
     double mk = PieceSizes.Kind.MARKER.wMm;
     OneBlockBase.W = L.oneH(); OneBlockBase.H = L.oneW(); OneBlockBase.T = L.oneD();
