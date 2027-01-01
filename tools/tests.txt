@@ -115,6 +115,7 @@ ccue.film.FilmProgressTest
 ccue.film.CombatPanelTest
 ccue.ui.StrideTest
 ccue.ui.GraphicsPowerTest
+ccue.ui.DiceFlightTest
 ccue.film.FilmRunTest | may-skip: needs ffmpeg | timeout: 900
 ccue.ui.WindowRulesTest
 ccue.ui.TableWindowTest
