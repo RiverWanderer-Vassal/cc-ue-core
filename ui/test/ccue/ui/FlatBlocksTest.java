@@ -103,6 +103,10 @@ public class FlatBlocksTest {
       double before = nap.shows(q, plain, plain.marker, nap.spec.markerMm), after = rev.shows(q, shown, shown.marker, sp.markerMm);
       check(after >= Math.min(0.8, before) - 1e-9 && after >= before - 1e-9, w + ": marker shows (" + Math.round(before * 100) + "% -> " + Math.round(after * 100) + "%)");
       check(rev.inside(shown.marker[0], shown.marker[1], sp.markerMm / 2, sp.markerMm / 2, sp.markerMarginMm - 1e-6), w + ": marker inside the hex");
+      for (int i = 0; i < shown.blocks.length; i++) {   // each block no further out of the hex than it stood (Medieval: mounted 3 and 4 with a Leader)
+        double[] b0 = plain.blocks[i], b1 = shown.blocks[i];
+        check(!rev.inside(b0[0], b0[1], q.picW / 2, q.picH / 2, 0) || rev.inside(b1[0], b1[1], q.picW / 2, q.picH / 2, -1e-6), w + ": block " + i + " stays inside the hex");
+      }
       if (before >= 0.8) check(shown.marker[0] == plain.marker[0] && shown.blocks[0][0] == plain.blocks[0][0], w + ": nothing moves when it already shows");
     }
 
