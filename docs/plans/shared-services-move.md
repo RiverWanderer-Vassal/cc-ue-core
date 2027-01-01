@@ -1,4 +1,4 @@
-# Plan: the seven copied services into core (not started)
+# Plan: the seven copied services into core (step 1, ServerNames, in core v0.236.0)
 
 The overnight review (1 Jan 2027) found seven files copied into every game, 92 to 100% alike. Each game's copy drifts
 (a fix in one reaches the others only by hand), so each moves into core once, with a Host for what is the game's.
@@ -18,3 +18,7 @@ Order: ServerNames first (identical: no Host), then ServerPlay (largest drift ri
 AutoLog. One core tag per file; each game switches in one PR with its own full tests, and a register line
 (`code`, the core class) makes the build fail while a copy remains. 12 Days keeps its own copies until Mark says.
 Wire tags and preference keys keep their present names, so saved games, logs and settings carry on.
+
+**Step 1 done (core v0.236.0, 1 Jan 2027):** `ccue.vassal.ServerNames` with its `Host` (prefix, words, capNames,
+playerSecret, reason, fail, when, showCode, chooseLocal, open, enterCode). A game makes one (`new ServerNames(host)`) and
+deletes its copy; register `services.serverNames`. Nothing a player sees changes, and no saved game or room changes.

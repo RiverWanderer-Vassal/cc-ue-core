@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.236.0 (1 Jan 2027): ServerNames in core (shared services, step 1)
+`ccue.vassal.ServerNames` replaces each game's identical copy (docs/plans/shared-services-move.md). **Games:** delete `vassal/src/<pkg>/vassal/ServerNames.java`, make one `new ServerNames(host)` in ServerPlay (Host: your prefix such as "ccaue", `I18n::t`, `capNames()` false where armies are named as the scenario names them (Medieval, Samurai Battles), and ServerPlay's playerSecret/reason/fail/when/showCode/chooseLocal/open/enterCode), and call its `whoAreYouPlaying(id, seat, near)`, `list(near)`, `rename(...)`, `fetch()`, `last`. Register `services.serverNames`. Nothing a player sees changes; wire and keys are as before.
+
 ## v0.234.0 (1 Jan 2027): Back and Reset take back a card play (standard row)
 Mark, 1 Jan 2027, 11:35. No code change: the card play is a step like any other for `BackReset` and `Undo.limit`.
 - **Games:** check (a harness or test) that with Touch move off, in an open-hands game, Back right after a Command card play puts the card back in the hand and returns to the card play; that a play that drew a card or rolled stays; and that with hidden hands the play stays (its face was shown). Napoleonics: 218 of 252 opening card plays in the Base, Epic, Grand Battle and Tactician scenarios can be taken back; the other 34 drew or shuffled at once (some plays of Counter-Attack, First Strike, Give them Cold Steel and Rally), so they stay. Register `cards.takeBack` (screen walk).
