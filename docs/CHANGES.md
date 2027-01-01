@@ -2,6 +2,9 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.218.1 (1 Jan 2027): OwnWindow.watch public
+A game that keeps its own `JDialog` hand window (Napoleonics' `CardWindow`) makes it minimisable on a Mac with the root pane's `Window.minimizable` and `OwnWindow.watch(dialog)`, so `OwnWindow.front` brings it back when minimised. **Games:** version bump only.
+
 ## v0.218.0 (1 Jan 2027): hand detach button on the strip; docking needs Shift
 Mark (31 Dec 2026, on Ancients' hand strip): "where is the detach hand button ??? also while we are here, re-docking should occur by shift-drag of the hand window to the docking zone. I can't recall do the detach hands have normal window ornamention ?" New `ccue.ui.HandDock`, row "The hand in a window of its own" rewritten, register `hand.detachButton` and `hand.shiftDock`. **Games:**
 - Draw the button on the hand's strip at `HandDock.place()` with `HandDock.paintButton(g, r)`, tooltip `HandDock.tip(words)`; a press opens the window, or `OwnWindow.front(win)` when it is open (minimised too). Keep the More… item too if you like.
