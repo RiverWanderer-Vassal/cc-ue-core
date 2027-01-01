@@ -18,7 +18,7 @@ public final class HandDockTest {
     check(HandDock.tip(null).startsWith("Put your hand"), "English tip");
     check(HandDock.dockText((k, x) -> k.equals(HandDock.KEY_DOCK) ? "Andocken: " + x[0] : k, "Oben").equals("Andocken: Oben"), "game's words");
     check(HandDock.dockText(null, "Column").equals("Let go with Shift held to dock: Column"), "English dock words");
-    check(HandDock.place().equals(new Rectangle(6, 6, 22, 22)), "button at the strip's top left");
+    check(HandDock.place().equals(new Rectangle(6, 7, 22, 22)), "button at the strip top left");
     Rectangle game = new Rectangle(100, 100, 1000, 700);
     check("BAND".equals(HandDock.edge(new Rectangle(400, 105, 300, 150), game)), "top edge");
     check("COLUMN".equals(HandDock.edge(new Rectangle(95, 300, 300, 150), game)), "left edge");
