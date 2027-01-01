@@ -2,6 +2,12 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.229.0 (1 Jan 2027): dealer client for the rule steps (service 0.6.74)
+- `HandService.deal(..., fresh, by)`: a later new hand of a seat, without its notOpening cards (signed with `Hands.FRESH`).
+- `HandService.choice(game, i, place, actionHash, used, back, rolls, since, by)`: a rule's choice card, dealt shown; `Deal.shown` carries each shown card's name and salt.
+- `HandService.putBack(game, k, actionHash, by)`: a held card back into the deck unseen; returns the signature (`Hands.putBackSigned`).
+- Games: nothing to do (Ancients uses them for Cleopatra's battle days and Zama's choice).
+
 ## v0.228.0 (1 Jan 2027): hidden hands rule steps (service 0.6.74, not live yet)
 From Ancients (fairplay-service PR 114, reviewed by the core thread). For the last battles that still play open hands because of their card rules: Cleopatra's battle days (X26/X28: each day's new hand without I Am Spartacus) and Zama's choice (JD31: a named card taken face up at the rule's moment, a random card put back unseen).
 - `Hands.Rules` gains `choice` ({seat, card} pairs) and `newHands` (0-4), with a six-argument constructor; the four-argument one is unchanged. `rulesMessage` adds `|choice:seat:card,...|newHands:n` only when either is there, so older rules sign as before. `HandService.register` sends them (`when: "choice"`, `newHands`).
