@@ -14,9 +14,12 @@ import java.util.function.Function;
 
 /**
  * Unit details with the Shift key (Mark, 31 Dec 2026, "Build as shown" on the mock-up at the MacBook's 1283 x 720
- * window). <b>No setting</b> (Mark, 1 Jan 2027: "I'm not even sure that we need the old way", and without Off too):
- * resting on a unit on the battlefield always gives a small label (its name and strength); holding Shift gives the full
- * details, placed clear of the unit and its neighbours ({@link #place}). A player's old choice (On hover, Off) is ignored.
+ * window), as Mark settled it on 1 Jan 2027 ("leave on/off for the simple summary (on by default), Shift for the full popup
+ * is always on"): resting on a unit on the battlefield gives a small label (its name and strength) unless the player
+ * turned the one setting, <b>Unit summary on hover</b> ({@link #summary()}), off; holding Shift always gives the full
+ * details, placed clear of the unit and its neighbours ({@link #place}). The full card never comes on hover alone: a
+ * player's old choice (On hover, Off) is never read. Until the player has used Shift on a unit {@link #HINT_USES} times,
+ * on any UE module, the label carries a faint second line "Hold Shift for details" ({@link #hint()}, {@link #shownFull()}).
  * The scenario browser's map keeps its full card on hover (Mark, 31 Dec 2026); that is not this class.
  * The same in the bot's turn. Shift is "held" only on its own: Shift with any other key (Shift+F8, Cmd+Shift+Z) or a
  * click (Shift-click picks a Leader) or the wheel (Shift+wheel slides the map) does not open the details, and the details
@@ -39,8 +42,37 @@ public final class UnitDetails {
   @Deprecated public static void set(Mode m) { mode = Mode.SHIFT; }
   /** With Shift key, whatever was saved (v0.223.0). */
   @Deprecated public static Mode parse(String s) { return Mode.SHIFT; }
-  /** Anything shown when the pointer rests on a unit? Always (v0.223.0: no Off). */
-  public static boolean any() { return true; }
+  /** The small label when the pointer rests on a unit? The setting Unit summary on hover (on by default; v0.224.0). */
+  public static boolean any() { return summary(); }
+
+  // ---------------------------------------------------------------- the one setting and the Shift hint (v0.224.0)
+
+  /** The game's preference for Unit summary on hover: a new name, so no older choice is read. On by default. */
+  public static final String SUMMARY_PREF = "UNIT_SUMMARY_ON_HOVER";
+  private static volatile boolean summary = true;
+  /** Whether the small label shows on rest. Shift gives the full details either way. */
+  public static boolean summary() { return summary; }
+  /** The game sets it from its preference (Boolean, default true) and when the player changes it. */
+  public static void setSummary(boolean on) { if (summary != on) { summary = on; fire(); } }
+  /** The label's hint shows until Shift has opened the details this many times (any UE module on the computer). */
+  public static int HINT_USES = 3;
+  private static final String HINT_NODE = "ccue/unitDetails", HINT_KEY = "shiftUses";
+  private static volatile int uses = -1;
+  private static volatile boolean countedThisPress, testing;
+  private static int uses() {
+    if (uses < 0) { try { uses = java.util.prefs.Preferences.userRoot().node(HINT_NODE).getInt(HINT_KEY, 0); } catch (Exception e) { uses = 0; } }
+    return uses;
+  }
+  /** Whether the label carries its second line, {@code ui.unitDetails.hint} ("Hold Shift for details"). */
+  public static boolean hint() { return uses() < HINT_USES; }
+  /** The game calls this each time it shows the full details for a unit: counted once per press of Shift. */
+  public static void shownFull() {
+    if (countedThisPress || uses() >= HINT_USES) return;
+    countedThisPress = true; uses = uses + 1;
+    if (!testing) try { java.util.prefs.Preferences.userRoot().node(HINT_NODE).putInt(HINT_KEY, uses); } catch (Exception ignored) {}
+  }
+  /** For tests: the count as if the player had used Shift n times (not saved). */
+  static void usesForTest(int n) { uses = n; countedThisPress = false; testing = true; }
   /** The full details now (otherwise the small label)? While Shift is held on its own. */
   public static boolean full() { return shiftHeld(); }
   /** Whether the full details show with Shift held or not: only Shift decides (v0.223.0; the mode is ignored). */
@@ -116,7 +148,7 @@ public final class UnitDetails {
   public static void used() { setShift(false); }
   static void setShift(boolean on) {
     if (on && KeyState.down() == Boolean.FALSE) on = false;   // the system says it is already up
-    if (shift != on) { shift = on; if (on) watchStart(); else watchStop(); fire(); }
+    if (shift != on) { shift = on; if (on) watchStart(); else { watchStop(); countedThisPress = false; } fire(); }
   }
   /** While Shift counts as held: the key itself asked every 100 ms (where it can be), so the details go with it. */
   private static final javax.swing.Timer WATCH = new javax.swing.Timer(100, e -> { if (shift && KeyState.down() == Boolean.FALSE) setShift(false); if (!shift) ((javax.swing.Timer) e.getSource()).stop(); });
@@ -214,6 +246,14 @@ public final class UnitDetails {
     return new Point(Math.max(b.x + 4, Math.min(p.x, b.x + b.width - d.width - 4)), Math.max(b.y + 4, Math.min(p.y, b.y + b.height - d.height - 4)));
   }
 
-  /** The setting's words: none since v0.223.0 (no setting). Games drop their ui.unitDetails.* keys. */
-  @Deprecated public static final Map<String, String> EN = Collections.emptyMap();
+  /** The setting's and the hint's words in English (keys {@code ui.unitDetails.*}, new in v0.224.0); games copy them into
+   *  every language. */
+  public static final Map<String, String> EN;
+  static {
+    Map<String, String> m = new LinkedHashMap<>();
+    m.put("ui.unitDetails.summary", "Unit summary on hover");
+    m.put("ui.unitDetails.summaryTip", "Rest the pointer on a unit for its name and strength. Hold Shift at any time for its full details.");
+    m.put("ui.unitDetails.hint", "Hold Shift for details");
+    EN = Collections.unmodifiableMap(m);
+  }
 }
