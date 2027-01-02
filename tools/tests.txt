@@ -141,6 +141,7 @@ ccue.ui.OwnWindowTest
 ccue.ui.HandDockTest
 ccue.ui.HandWinTest
 ccue.ui.HandStripTest
+ccue.ui.HandFitTest
 ccue.ui.LevelControlsTest | may-skip: window part needs a display
 # found by test-all.sh, not in the CLAUDE.md list before (1 Jan 2027)
 ccue.results.SummariserTest
