@@ -63,6 +63,18 @@ public class CardLandingTest {
     check(l.plays.contains(m) && l.rects.get(m) != null && l.rects.get(m).getWidth() < 30, "on its unit, small, until the roll");
     l.rolls = 1; l.tick();
     check(!l.plays.contains(m), "gone after the roll");
+    // held beside its piece: the line to it and the outline round it are drawn through the board's plane (v0.249.2), the card is not
+    int[] ring = { 0, 0 };
+    L f = new L() {
+      @Override protected Shape pieceRing(Point2D c) { return new Ellipse2D.Double(c.getX() - 46, c.getY() - 46, 92, 92); }
+      @Override protected Graphics2D onBoardPlane(Graphics2D g) { ring[0]++; Graphics2D b = (Graphics2D) g.create(); b.translate(0, 200); return b; }
+    };
+    CardLanding.Play<String> k = new CardLanding.Play<>(card, "TOP", false); k.t0 = t3; k.pieceId = 4; k.shrink = true; f.plays.add(k);
+    CardLanding.clock = t3 + CardLanding.FLY_MS + 10;
+    BufferedImage pic = new BufferedImage(1000, 600, BufferedImage.TYPE_INT_ARGB); Graphics2D pg = pic.createGraphics(); f.paint(pg); pg.dispose();
+    check(ring[0] == 1, "the outline asks for the board's plane once: " + ring[0]);
+    check(pic.getRGB(746, 500) != 0 && pic.getRGB(746, 300) == 0, "the outline is drawn where that plane puts it, not upright");
+    CardLanding.clock = t3;
     // a marker card on no piece goes off again
     CardLanding.Play<String> n = new CardLanding.Play<>(card, "TOP", false); n.t0 = t3; l.plays.add(n);
     CardLanding.clock = t3 + CardLanding.FLY_MS + CardLanding.HOLD_MS + CardLanding.OFF_MS + 5; l.tick();
