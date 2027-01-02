@@ -59,6 +59,7 @@ ccue.ui.DoubleClickTest
 ccue.ui.OrderedClickTest
 ccue.ui.PieceHitTest
 ccue.ui.PressCheckTest
+ccue.ui.OpeningCentredTest
 ccue.ui.CardHelpTest
 ccue.ui.UnitMenuTest
 ccue.ui.BrowserColumnTest
