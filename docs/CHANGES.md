@@ -6,6 +6,10 @@ Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 - Mark's Marengo game (vassal-module-issues 226): a Tactician card played on a unit drew the gold outline of its hex, and the dashed line to it, upright on the tilted battlefield, so the outline did not fit the hex. New `CardLanding.onBoardPlane(Graphics2D)` (default: as before) gives the graphics for both. Test `CardLandingTest`.
 - **Every game with a tilted battlefield whose cards landing on units draw an outline (`pieceRing`):** override `onBoardPlane` to return graphics that draw in perspective while the tilted battlefield paints what stands up (Napoleonics: `new ProjectingGraphics(raw.create(), tilt, Mode.PLANE)`, as for the rings of a card being chosen). Nothing to do without `pieceRing` or a tilted view.
 
+## v0.253.0 (2 Jan 2027): room beside the special marker in tilted One block; soft edges on pictures lying on the tilted board
+- `OneBlockLayout` (tilted, a square marker at the upper left of a unit and its Leader): the unit and Leader move left towards the marker, as far as keeps 1.5 mm clear on the drawn board; with a foot unit the marker also moves 4 mm left, 1.5 mm over the hex edge (Mark, 2 Jan 2027, 10:58, on Ancients' special unit + Leader). Foot 2.5 mm, mounted 3 mm; `OneBlockLayout.MARKER_ROOM` keeps the amounts so a fresh table run writes the same rows. Picture: project files `one-block/special-marker-room/`.
+- `ProjectingGraphics` (PLANE): a picture lying on the tilted board gets a 2-pixel clear border and smooth interpolation, so its slanted edges come out soft, not stepped (Ancients' bevelled special marker, Napoleonics' counters, every game's flat counters). Nothing to do in the games but sync; check the tilted views once.
+
 ## v0.252.1 (2 Jan 2027): PressCheck paints the whole board again before pressing
 - `measure` pressed against the last paint, which had one hex's pieces taken away, so a game reading its `PieceHit` saw that hex empty. Nothing to do in the games but sync.
 
