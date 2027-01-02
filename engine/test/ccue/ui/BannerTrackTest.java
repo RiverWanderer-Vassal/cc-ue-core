@@ -55,6 +55,16 @@ public final class BannerTrackTest {
       check(!BannerTrack.isOpen(ccue.engine.Side.TOP), "a second toggle closes it");
       BannerTrack.closeAll();
     }
+    {   // a block lying on the track shows its bottom edge: thickness below the face and on its right, nothing above (Medieval issue 231)
+      java.awt.image.BufferedImage art = new java.awt.image.BufferedImage(100, 100, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+      java.awt.Graphics2D ag = art.createGraphics(); ag.setColor(new java.awt.Color(200, 60, 60)); ag.fillRect(0, 0, 100, 100); ag.setColor(new java.awt.Color(40, 90, 200)); ag.fillRect(0, 12, 88, 88); ag.dispose();
+      java.awt.image.BufferedImage lf = new java.awt.image.BufferedImage(120, 120, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+      java.awt.Graphics2D o = lf.createGraphics(); BannerTrack.drawLaidFlat(o, art, new java.awt.Rectangle(0, 0, 120, 120), 0.12, 0.16); o.dispose();
+      int topY = -1, faceBottom = -1, lowest = -1;
+      for (int y = 0; y < 120; y++) { int c = lf.getRGB(60, y); if ((c >>> 24) == 0) continue; if (topY < 0) topY = y; lowest = y; if ((c & 0xff) > 150) faceBottom = y; }
+      check(topY >= 0 && (lf.getRGB(60, topY) & 0xff) > 150, "laid flat: the face is the topmost thing drawn (no top edge above it)");
+      check(lowest > faceBottom + 3, "laid flat: the thickness shows below the face");
+    }
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     System.exit(fails == 0 ? 0 : 1);   // never left running on a window (review, 1 Jan 2027)
   }
