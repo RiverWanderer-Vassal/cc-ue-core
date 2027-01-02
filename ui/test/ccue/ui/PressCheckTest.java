@@ -26,7 +26,7 @@ public final class PressCheckTest {
       }
       g.dispose(); return im;
     }
-    public List<String> occupied() { return Arrays.asList("front", "back"); }
+    public List<String> occupied() { return Arrays.asList("back", "front"); }   // (the back last: the press must not read a paint with a hex taken away)
     public void hide(String h, boolean on) { if (on) hidden.add(h); else hidden.remove(h); }
     public String ground(int x, int y) { return y < 50 ? "back" : "front"; }
     public String press(int x, int y) {
