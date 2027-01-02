@@ -44,7 +44,7 @@ public final class PieceHitTest {
     PieceHit z = new PieceHit(3);
     z.add(L, PieceHit.Role.LEADER, 10, 10, 10, 10);
     z.add(U, PieceHit.Role.UNIT, 0, 0, 40, 40);
-    check("a Leader hidden wholly: no middle", z.middle(L) == null && z.shownShare(L) == 0);
+    check("a Leader hidden wholly: no middle", z.middle(L) == null && z.shownShare(L) == 0 && z.shownArea(L) == 0);
     check("a click there is the unit's", z.at(15, 15) == U);
 
     // tilted board: outlines given through the tilt (a squash and shear), clicks in the same coordinates
@@ -58,7 +58,35 @@ public final class PieceHitTest {
     Point2D tm = t.middle(L);
     check("tilted: the Leader's middle is his", tm != null && t.at(tm.getX(), tm.getY()) == L);
 
+
+    // one outline per block: a Leader showing through the gap between two blocks is pressed there (never a unit box)
+    PieceHit gp = new PieceHit(3);
+    gp.add(L, PieceHit.Role.LEADER, 0, 0, 60, 30);
+    gp.add(U, PieceHit.Role.UNIT, 0, 10, 25, 30);
+    gp.add(U, PieceHit.Role.UNIT, 35, 10, 25, 30);
+    check("the gap between two blocks: the Leader behind", gp.at(30, 20) == L);
+    check("below the Leader, in the gap: nothing (the game falls back to the hex)", gp.at(30, 35) == -1);
+
+    // a picture: only its drawn pixels count, its clear corners fall through to what is behind
+    java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(20, 20, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+    for (int x = 0; x < 20; x++) for (int y = 0; y < 20; y++) if (x >= 5 && x < 15) im.setRGB(x, y, 0xff336699);   // a staff-like middle band
+    PieceHit pi = new PieceHit(0);
+    pi.add(U, PieceHit.Role.UNIT, 0, 0, 40, 40);
+    pi.addImage(L, PieceHit.Role.LEADER, im, 0, 0, 40, 40);   // drawn 2x: band from x 10 to 30
+    check("a picture: its drawn band is the Leader", pi.at(20, 20) == L);
+    check("a picture: its clear side shows the unit behind", pi.at(4, 20) == U && pi.at(36, 20) == U);
+    double ps = pi.shownShare(L);
+    check("a picture: all of what is drawn shows (" + Math.round(ps * 100) + "%)", ps > 0.97);
+    Point2D pm = pi.middle(L);
+    check("a picture: its middle is in the drawn band", pm != null && pm.getX() > 10 && pm.getX() < 30);
+    AffineTransform tt = new AffineTransform(tilt); tt.translate(0, 0); tt.scale(2, 2);
+    PieceHit pt = new PieceHit(0);
+    pt.addImage(L, PieceHit.Role.LEADER, im, tt);
+    Point2D in = tilt.transform(new Point2D.Double(20, 20), null), out = tilt.transform(new Point2D.Double(4, 20), null);
+    check("a tilted picture: the band hit, the clear side not", pt.at(in.getX(), in.getY()) == L && pt.at(out.getX(), out.getY()) == -1);
     // another piece drawn on top (a marker) takes the click where it is drawn
+    double la = h.shownArea(L);
+    check("the Leader's pressable area about 960 (" + Math.round(la) + ")", la > 900 && la < 1020);
     h.add(OTHER, PieceHit.Role.OTHER, 60, 0, 10, 10);
     check("a counter drawn over the Leader takes its own spot", h.at(65, 5) == OTHER && h.at(50, 5) == L);
     h.clear();
