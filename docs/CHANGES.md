@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.249.1 (2 Jan 2027): builds on a Mac use stock Vassal only
+- Samurai Battles found the iMac compiling against "VASSAL Notes Issue.app" (Mark's rule: stock Vassal only). `tools/vassal-lib.sh` now takes `/Applications/VASSAL.app` alone on a Mac and skips every other `VASSAL*.app` (Big Mac, SNAPSHOT builds, "VASSAL 3.7.30", "VASSAL Notes Issue"). It stops with a plain message when `VASSAL.app` is missing or older than 3.8 (`$VASSAL_LIB` and a 3.8.x under `$VASSAL_HOME` still come first).
+- **Every game:** run `tools/align-repo.sh` (or take it with your next `tools/sync-core.sh`) to pick up the new `tools/vassal-lib.sh`. No code change and no rebuild: Samurai Battles' classes were identical against stock Vassal.
+
 ## v0.249.0 (2 Jan 2027): one checked list of which module a game needs
 - The architecture review (coordinator, 2 Jan 2027) found each game's hand-kept list of rule options by release has gaps: an older module opens a newer game whose new option is unlisted, plays that rule the old way, and the two computers part. Napoleonics lacked 13 options in use, Medieval 5, Neptune 2, Ancients 2; Samurai Battles was not checked. Five copies of the same code; nothing tested the lists; Napoleonics names versions no public build has yet, with no guard.
 - New `ccue.engine.RuleVersions` (engine, no Vassal): `new RuleVersions(baseline).option(name, version)...old(names...)...other(kind, name, version)`; `needs(options, others, ownVersion)` (the highest entry, never newer than the module itself: `capped`); `unlisted(options)` (options with no entry and not marked old); `newerThan(ownVersion)`; `compare`, `max`. An option with a value ("DICE:abc") goes by its name before the colon. Test `RuleVersionsTest`. Standards row "Module versions" item (6); register `versions.core` (code `RuleVersions`).
