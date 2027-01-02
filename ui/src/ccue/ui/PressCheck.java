@@ -65,6 +65,7 @@ public final class PressCheck<H> {
       int[] px1 = wo.getRGB(0, 0, w, h, null, 0, w);
       for (int i = 0; i < w * h; i++) if (owner[i] < 0 && piece(px0[i], px1[i])) owner[i] = k;
     }
+    b.paint();   // the whole board once more: the game's press answer reads what the last paint drew
     Result r = new Result(); r.hexes = occ.size(); r.width = w; r.height = h; r.wrong = new byte[w * h];
     for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
       int i = y * w + x; boolean on = owner[i] >= 0;
