@@ -56,6 +56,7 @@ ccue.ui.BrowserMapFitTest
 ccue.ui.HandWindowTest
 ccue.ui.BackResetTest
 ccue.ui.DoubleClickTest
+ccue.ui.OrderedClickTest
 ccue.ui.CardHelpTest
 ccue.ui.UnitMenuTest
 ccue.ui.BrowserColumnTest
