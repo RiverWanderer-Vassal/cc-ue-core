@@ -2,6 +2,10 @@
 
 Each core release (tag `vX.Y.Z`) lists what a game must do when it bumps to it.
 
+## v0.249.2 (2 Jan 2027): the outline round a marker card's unit lies on a tilted battlefield
+- Mark's Marengo game (vassal-module-issues 226): a Tactician card played on a unit drew the gold outline of its hex, and the dashed line to it, upright on the tilted battlefield, so the outline did not fit the hex. New `CardLanding.onBoardPlane(Graphics2D)` (default: as before) gives the graphics for both. Test `CardLandingTest`.
+- **Every game with a tilted battlefield whose cards landing on units draw an outline (`pieceRing`):** override `onBoardPlane` to return graphics that draw in perspective while the tilted battlefield paints what stands up (Napoleonics: `new ProjectingGraphics(raw.create(), tilt, Mode.PLANE)`, as for the rings of a card being chosen). Nothing to do without `pieceRing` or a tilted view.
+
 ## v0.249.1 (2 Jan 2027): builds on a Mac use stock Vassal only
 - Samurai Battles found the iMac compiling against "VASSAL Notes Issue.app" (Mark's rule: stock Vassal only). `tools/vassal-lib.sh` now takes `/Applications/VASSAL.app` alone on a Mac and skips every other `VASSAL*.app` (Big Mac, SNAPSHOT builds, "VASSAL 3.7.30", "VASSAL Notes Issue"). It stops with a plain message when `VASSAL.app` is missing or older than 3.8 (`$VASSAL_LIB` and a 3.8.x under `$VASSAL_HOME` still come first).
 - **Every game:** run `tools/align-repo.sh` (or take it with your next `tools/sync-core.sh`) to pick up the new `tools/vassal-lib.sh`. No code change and no rebuild: Samurai Battles' classes were identical against stock Vassal.
